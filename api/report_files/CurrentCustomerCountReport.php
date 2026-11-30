@@ -32,8 +32,12 @@ function calculateDuePeriods($dueStartDate, $endDate, $dueMethod, $schemeDueMeth
     }
 
     // WEEKLY calculation
-    // Match Due List logic: use the absolute difference in days.
     if ($schemeDueMethod !== '3') {
+        // If end date is before due start date, no due periods
+        if ($end < $start) {
+            return 0;
+        }
+
         $diffDays = $start->diff($end)->days;
 
         return (int) floor($diffDays / 7) + 1;

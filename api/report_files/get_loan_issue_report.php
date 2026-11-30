@@ -30,6 +30,7 @@ $column = array(
     'li.issue_person',
     'li.relationship'
 );
+
 $query = "SELECT lelc.loan_id, cp.cus_id, cp.aadhar_num, cp.cus_name, fi.fam_name as gaurantor, anc.areaname, lnc.linename, bc.branch_name , cp.mobile1, lc.loan_category, agc.agent_name, li.issue_date, lelc.loan_amnt, lelc.principal_amnt, lelc.interest_amnt, lelc.doc_charge_calculate, lelc.processing_fees_calculate, lelc.total_amnt, li.net_cash, li.issue_person, li.relationship 
 FROM loan_issue li 
 JOIN customer_profile cp ON li.cus_profile_id = cp.id
@@ -45,6 +46,7 @@ LEFT JOIN agent_creation agc ON lelc.agent_id = agc.id
 JOIN users u ON FIND_IN_SET(cp.line, u.line)
 JOIN users us ON FIND_IN_SET(lelc.loan_category, us.loan_category)
 WHERE u.id ='$user_id' AND us.id ='$user_id' AND li.issue_date BETWEEN '$from_date' AND '$to_date'";
+
 if (isset($_POST['search'])) {
     if ($_POST['search'] != "") {
         $search = $_POST['search'];
@@ -71,16 +73,20 @@ if (isset($_POST['search'])) {
         OR li.relationship LIKE '%" . $search . "%' )";
     }
 }
+
 $query .= " GROUP BY li.cus_profile_id ";
+
 if (isset($_POST['order'])) {
     $query .= " ORDER BY " . $column[$_POST['order']['0']['column']] . ' ' . $_POST['order']['0']['dir'];
 } else {
     $query .= ' ';
 }
+
 $query1 = '';
 if (isset($_POST['length']) && $_POST['length'] != -1) {
     $query1 = ' LIMIT ' . intval($_POST['start']) . ', ' . intval($_POST['length']);
 }
+
 $statement = $pdo->prepare($query);
 
 $statement->execute();
@@ -100,7 +106,7 @@ foreach ($result as $row) {
     $sub_array[] = $sno++;
     $sub_array[] = isset($row['loan_id']) ? $row['loan_id'] : '';
     $sub_array[] = isset($row['cus_id']) ? $row['cus_id'] : '';
-    $sub_array[] = isset($row['aadhar_num']) ? $row['aadhar_num'] : ''; 
+    $sub_array[] = isset($row['aadhar_num']) ? $row['aadhar_num'] : '';
     $sub_array[] = isset($row['cus_name']) ? $row['cus_name'] : '';
     $sub_array[] = isset($row['gaurantor']) ? $row['gaurantor'] : '';
     $sub_array[] = isset($row['areaname']) ? $row['areaname'] : '';
@@ -122,17 +128,9 @@ foreach ($result as $row) {
 
     $data[] = $sub_array;
 }
-function count_all_data($pdo)
-{
-    $query = "SELECT COUNT(*) FROM loan_issue";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->fetchColumn();
-}
 
 $output = array(
     'draw' => isset($_POST['draw']) ? intval($_POST['draw']) : 0,
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

@@ -28,7 +28,7 @@ $(document).ready(function () {
       serverSideTable(
         "#cancel_revoke_report_table",
         data,
-        "api/report_files/get_cancel_revoke_report.php",
+        "api/report_files/get_cancel_revoke_report.php","Cancel Revoke Report"
       );
     } else {
       swalError("Please Select All Fields!", "All fields are required.");

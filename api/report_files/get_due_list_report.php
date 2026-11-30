@@ -187,16 +187,9 @@ if ($_POST['length'] != -1) {
 }
 
 $statement = $pdo->prepare($query);
-
 $statement->execute();
 
-$number_filter_row = $statement->rowCount();
-
-$statement = $pdo->prepare($query . $query1);
-
-$statement->execute();
-
-$result = $statement->fetchAll();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $data = array();
 $sno = 1;
@@ -300,12 +293,13 @@ foreach ($result as $row) {
             $start = new DateTime($row['due_startdate']);
             $end   = new DateTime($to_date);
 
-            // difference in days
-            $diff_days = $start->diff($end)->days;
-
-            // each week is a 7-day block
-            // +1 because first week counts immediately (start_date <= end_date)
-            $count = floor($diff_days / 7) + 1;
+            if ($end < $start) {
+                $diff_days = 0;
+                $count = 0;
+            } else {
+                $diff_days = $start->diff($end)->days;
+                $count = floor($diff_days / 7) + 1;
+            }
 
             $months = $count;
             $pending_month = max(0, $count - 1);
@@ -363,8 +357,9 @@ foreach ($result as $row) {
     $payable_amount = max(0, $payable_amount);
     $pending_amount = max(0, $pending_amount);
 
-    if ($payable_amount == 0  && $pending_amount == 0  && $balance_amount == 0) {
-        $sub_array[] = 'Due Nil';
+    // Skip Due Nil customers
+    if ($payable_amount == 0 && $pending_amount == 0 && $balance_amount == 0) {
+        continue;
     } else if ($payable_amount <= $row['due_amnt'] && $pending_amount == 0  &&  ((($row['scheme_due_method'] === '1' || $row['due_method'] === 'Monthly') && date('Y-m', strtotime($row['maturity_date'])) >= date('Y-m', strtotime($to_date))) || (($row['scheme_due_method'] != '1' || $row['due_method'] != 'Monthly') && strtotime($row['maturity_date']) >= strtotime($to_date))) && $balance_amount != 0) {
         $sub_array[] = 'Current';
     } else if ($pending_amount > 0 &&  (
@@ -386,17 +381,24 @@ foreach ($result as $row) {
     $sno = $sno + 1;
 }
 
-function count_all_data($pdo)
-{
-    $query = $pdo->query(" SELECT COUNT(*) AS count_result FROM loan_entry_loan_calculation lelc LEFT JOIN customer_status cs ON lelc.cus_profile_id = cs.cus_profile_id
-    WHERE cs.status >= 7 ");
-    $statement = $query->fetch();
-    return intval($statement['count_result']);
+$number_filter_row = count($data);
+
+// Apply DataTables pagination after excluding Due Nil rows
+if (isset($_POST['length']) && (int)$_POST['length'] != -1) {
+    $start  = max(0, (int)($_POST['start'] ?? 0));
+    $length = max(0, (int)$_POST['length']);
+
+    $data = array_slice($data, $start, $length);
+
+    // Keep serial numbers continuous across pages
+    foreach ($data as $index => &$item) {
+        $item[0] = $start + $index + 1;
+    }
+    unset($item);
 }
 
 $output = array(
     'draw' => intval($_POST['draw']),
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

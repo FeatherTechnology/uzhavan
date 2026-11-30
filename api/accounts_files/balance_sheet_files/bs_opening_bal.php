@@ -1,22 +1,35 @@
 <?php
+
 require "../../../ajaxconfig.php";
 
+@session_start();
+$user_id = $_SESSION['user_id'] ?? '';
+
 $type = $_POST['type'];
-$user_id = ($_POST['user_id'] != '') ? $userwhere = " AND insert_login_id = '" . $_POST['user_id'] . "' " : $userwhere = ''; //for user based
+$screen_name = $_POST['screen_name'] ?? '';
+
+$userwhere = '';
+
+if ($screen_name == 'balance_sheet') {
+    $userwhere = " AND insert_login_id = '$user_id' ";
+} else {
+    // Existing user-based filter for other screens
+    $userwhere = ($_POST['user_id'] != '') ? " AND insert_login_id = '" . $_POST['user_id'] . "' " : '';
+}
 
 if ($type == 'today') {
     $current_date = date('Y-m-d');
     $where = " DATE(created_on) <='$current_date' - INTERVAL 1 DAY $userwhere";
     $bwhere = " DATE(trans_date) <='$current_date' - INTERVAL 1 DAY $userwhere";
     $bhwhere = " DATE(created_date) <='$current_date' - INTERVAL 1 DAY $userwhere";
-} else if ($type == 'day') {
+} elseif ($type == 'day') {
     $from_date = $_POST['from_date'];
     $to_date = $_POST['to_date'];
     //$where = " (DATE(created_on) >= '$from_date' && DATE(created_on) <= '$from_date' ) $userwhere ";
     $where = " DATE(created_on) <= DATE('$from_date') - INTERVAL 1 DAY $userwhere";
     $bwhere = " DATE(trans_date) <= DATE('$from_date') - INTERVAL 1 DAY $userwhere";
     $bhwhere = " DATE(created_date) <= DATE('$from_date') - INTERVAL 1 DAY $userwhere";
-} else if ($type == 'month') {
+} elseif ($type == 'month') {
     // Get the selected month and subtract one month
     $selectedMonth = $_POST['month'];
     $previousMonth = date('Y-m', strtotime('-1 month', strtotime($selectedMonth)));
@@ -70,6 +83,7 @@ if ($c_w_cr_h_qry->rowCount() > 0) {
 // } else {
 //     $c_cr_b = 0;
 // }
+
 // Loan Issue
 $s_db_h_qry = $pdo->query("SELECT COALESCE(SUM(cash),0) AS settlr_cr_amnt FROM loan_issue WHERE  $where "); //Hand Cash
 if ($s_db_h_qry->rowCount() > 0) {
@@ -83,6 +97,7 @@ if ($s_db_h_qry->rowCount() > 0) {
 // } else {
 //     $s_cr_b= 0;
 // }
+
 //Expenses Debit.
 $e_dr_h_qry = $pdo->query("SELECT SUM(amount) AS exp_dr_amnt FROM expenses WHERE coll_mode = 1 AND $where "); //Hand Cash
 if ($e_dr_h_qry->rowCount() > 0) {
@@ -126,8 +141,8 @@ if ($ot_dr_h_qry->rowCount() > 0) {
 // } else {
 //     $ot_dr_b = 0;
 // }
-$bank_qry = $pdo->query("
-    SELECT SUM(balance) AS total_balance
+
+$bank_qry = $pdo->query("SELECT SUM(balance) AS total_balance
     FROM (
         SELECT balance
         FROM bank_clearance bc1
@@ -143,7 +158,7 @@ $bank_qry = $pdo->query("
     ) AS last_balances
 ");
 $total_balance = $bank_qry->fetch()['total_balance'] ?? 0;
-$hand_cr = intval($c_cr_h) + intval($ot_cr_h)+ intval($c_w_cr_h) ;
+$hand_cr = intval($c_cr_h) + intval($ot_cr_h) + intval($c_w_cr_h) ;
 $hand_dr = intval($e_dr_h) + intval($ot_dr_h) + intval($s_db_h);
 // $bank_cr = intval($c_cr_b) + intval($ot_cr_b);
 // $bank_dr = intval($e_dr_b) + intval($ot_dr_b) +intval($s_cr_b);
@@ -170,7 +185,6 @@ $prevClear = $prevClearQry->fetch(PDO::FETCH_ASSOC);
 
 $previous_uncleared_credit = round($prevStmt['stmt_credit'] - $prevClear['clear_credit'], 2);
 $previous_uncleared_debit  = round($prevStmt['stmt_debit']  - $prevClear['clear_debit'], 2);
-
 
 $op_data[0]['hand_cash'] = intval($hand_cr) - intval($hand_dr);
 $op_data[0]['bank_cash'] = ($total_balance);

@@ -1,4 +1,3 @@
-
 const branchChoices = new Choices('#branch_name', {
     removeItemButton: true,
     noChoicesText: 'No branches available',
@@ -21,26 +20,33 @@ $(document).ready(function () {
             $('.repromotion_table_content').hide();
             $('.filter_card').hide();
             getNewPromotionTable();
-
         } else if (customerDataType == 'existing_list') {
             $('.new_table_content').hide();
             $('.existing_table_content').show();
             $('.filter_card').show();
             $('.repromotion_table_content').hide();
-            showPromotionList('api/customer_data_files/get_existing_promotion.php', 'existing_list_table', '14');
-            getBranchDropdown()
-             getLineDropdown()
+            showPromotionList(
+                'api/customer_data_files/get_existing_promotion.php',
+                'existing_list_table',
+                '14',
+            );
+            getBranchDropdown();
+            getLineDropdown();
         } else if (customerDataType == 'repromotion_list') {
             $('.new_table_content').hide();
             $('.existing_table_content').hide();
             $('.repromotion_table_content').show();
             $('.filter_card').show();
-            showPromotionList('api/customer_data_files/get_repromotion_list.php', 'repromotion_list_table', '15');
-              getBranchDropdown()
-             getLineDropdown()
+            showPromotionList(
+                'api/customer_data_files/get_repromotion_list.php',
+                'repromotion_list_table',
+                '15',
+            );
+            getBranchDropdown();
+            getLineDropdown();
         }
     });
-   
+
     $('#followup_search').click(function (event) {
         event.preventDefault();
 
@@ -50,7 +56,7 @@ $(document).ready(function () {
             let toDate = $('#follow_up_todate').val();
 
             if (!fromDate || !toDate) {
-                alert("Please fill the From & To date.");
+                alert('Please fill the From & To date.');
                 return;
             }
         } else {
@@ -60,11 +66,17 @@ $(document).ready(function () {
 
         let btnName = $("input[name='customer_data']:checked").val();
         if (btnName == 'existing_list') {
-            showPromotionList('api/customer_data_files/get_existing_promotion.php', 'existing_list_table', '14');
-
+            showPromotionList(
+                'api/customer_data_files/get_existing_promotion.php',
+                'existing_list_table',
+                '14',
+            );
         } else if (btnName == 'repromotion_list') {
-            showPromotionList('api/customer_data_files/get_repromotion_list.php', 'repromotion_list_table', '15');
-
+            showPromotionList(
+                'api/customer_data_files/get_repromotion_list.php',
+                'repromotion_list_table',
+                '15',
+            );
         }
     });
     $('#submit_new').click(function (event) {
@@ -79,7 +91,13 @@ $(document).ready(function () {
         let new_promotion_id = $('#new_Promotion_id').val();
 
         // Fields to validate
-        var data = ['cust_name', 'cus_area', 'mobile', 'loan_cat', 'loan_amount'];
+        var data = [
+            'cust_name',
+            'cus_area',
+            'mobile',
+            'loan_cat',
+            'loan_amount',
+        ];
 
         // Validate fields
         var isValid = true;
@@ -94,54 +112,114 @@ $(document).ready(function () {
             // If mobile number is empty, return without executing AJAX
             return;
         }
-        $.post('api/customer_data_files/get_existing_mobiles.php', { mobile: mobile }, function (response) {
-            if (response.exists) {
-                // Show an alert with the customer status if the mobile number already exists
-                let statusMsg = "";
+        $.post(
+            'api/customer_data_files/get_existing_mobiles.php',
+            { mobile: mobile },
+            function (response) {
+                if (response.exists) {
+                    // Show an alert with the customer status if the mobile number already exists
+                    let statusMsg = '';
 
-                switch (parseInt(response.status)) {
-                    case 1: statusMsg = "Customer Profile Insert"; break;
-                    case 2: statusMsg = "Loan Calculation Insert"; break;
-                    case 3: statusMsg = "Moved To Approval"; break;
-                    case 4: statusMsg = "Approved"; break;
-                    case 5: statusMsg = "Cancel in Approval"; break;
-                    case 6: statusMsg = "Revoke in Approval"; break;
-                    case 7: statusMsg = "Loan Issued"; break;
-                    case 8: statusMsg = "In Close"; break;
-                    case 9: statusMsg = "Closed"; break;
-                    case 10: statusMsg = "In NOC"; break;
-                    case 11: statusMsg = "NOC Completed"; break;
-                    case 12: statusMsg = "NOC Removed"; break;
-                    case 13: statusMsg = "Cancel in Loan Issue"; break;
-                    case 14: statusMsg = "Revoke in Loan Issue"; break;
-                    case 15: statusMsg = "Collection"; break;
-                    case 16: statusMsg = "Collection"; break;
-                    default: statusMsg = "Unknown Status"; break;
+                    switch (parseInt(response.status)) {
+                        case 1:
+                            statusMsg = 'Customer Profile Insert';
+                            break;
+                        case 2:
+                            statusMsg = 'Loan Calculation Insert';
+                            break;
+                        case 3:
+                            statusMsg = 'Moved To Approval';
+                            break;
+                        case 4:
+                            statusMsg = 'Approved';
+                            break;
+                        case 5:
+                            statusMsg = 'Cancel in Approval';
+                            break;
+                        case 6:
+                            statusMsg = 'Revoke in Approval';
+                            break;
+                        case 7:
+                            statusMsg = 'Loan Issued';
+                            break;
+                        case 8:
+                            statusMsg = 'In Close';
+                            break;
+                        case 9:
+                            statusMsg = 'Closed';
+                            break;
+                        case 10:
+                            statusMsg = 'In NOC';
+                            break;
+                        case 11:
+                            statusMsg = 'NOC Completed';
+                            break;
+                        case 12:
+                            statusMsg = 'NOC Removed';
+                            break;
+                        case 13:
+                            statusMsg = 'Cancel in Loan Issue';
+                            break;
+                        case 14:
+                            statusMsg = 'Revoke in Loan Issue';
+                            break;
+                        case 15:
+                            statusMsg = 'Collection';
+                            break;
+                        case 16:
+                            statusMsg = 'Collection';
+                            break;
+                        default:
+                            statusMsg = 'Unknown Status';
+                            break;
+                    }
+
+                    swalError(
+                        'Warning',
+                        'Mobile number already exists. Customer status: ' +
+                            statusMsg,
+                    );
+                    return;
                 }
 
-                swalError('Warning', 'Mobile number already exists. Customer status: ' + statusMsg);
-                return;
-            }
-
-            // If mobile does not exist and form is valid, proceed with submission
-            if (isValid) {
-                $.post('api/customer_data_files/submit_new.php', {
-                    cust_name, cus_area, mobile, loan_cat, loan_amount, new_promotion_id
-                }, function (response) {
-                    if (response == '1') {
-                        swalSuccess('Success', 'Customer Data Added Successfully!');
-                        $('#new_form input').val('').css('border', '1px solid #cecece');
-                        $('#new_form select').each(function () {
-                            $(this).val($(this).find('option:first').val());
-
-                        });
-                    } else {
-                        swalError('Error', 'Failed to add customer data.');
-                    }
-                });
-            }
-        }, 'json');
-
+                // If mobile does not exist and form is valid, proceed with submission
+                if (isValid) {
+                    $.post(
+                        'api/customer_data_files/submit_new.php',
+                        {
+                            cust_name,
+                            cus_area,
+                            mobile,
+                            loan_cat,
+                            loan_amount,
+                            new_promotion_id,
+                        },
+                        function (response) {
+                            if (response == '1') {
+                                swalSuccess(
+                                    'Success',
+                                    'Customer Data Added Successfully!',
+                                );
+                                $('#new_form input')
+                                    .val('')
+                                    .css('border', '1px solid #cecece');
+                                $('#new_form select').each(function () {
+                                    $(this).val(
+                                        $(this).find('option:first').val(),
+                                    );
+                                });
+                            } else {
+                                swalError(
+                                    'Error',
+                                    'Failed to add customer data.',
+                                );
+                            }
+                        },
+                    );
+                }
+            },
+            'json',
+        );
     });
 
     $('#mobile').change(function () {
@@ -150,7 +228,12 @@ $(document).ready(function () {
 
     $(document).on('click', '.newPromoDeleteBtn', function () {
         var id = $(this).attr('value');
-        swalConfirm('Delete', 'Do you want to Delete the Customer Details?', getNewPromoDelete, id);
+        swalConfirm(
+            'Delete',
+            'Do you want to Delete the Customer Details?',
+            getNewPromoDelete,
+            id,
+        );
         return;
     });
 
@@ -172,22 +255,20 @@ $(document).ready(function () {
         if (validatePromoAdd() == true) {
             submitPromotion();
         }
-    })
+    });
     ////////////////////////////////////Customer Profile start//////////////////////////////
     $(document).on('click', '.customer-profile', function () {
         $('#loan_entry_content').show();
         $('#cus_back_btn').show();
         $('.existing_table_content, .filter_card,.promo-screen').hide();
         let id = $(this).attr('data-cpid');
-        $('#cus_profile_id').val(id)
-        editCustmerProfile(id)
-
+        $('#cus_profile_id').val(id);
+        editCustmerProfile(id);
     });
     $('#cus_back_btn').click(function () {
         $('#cus_back_btn').hide();
         $('#loan_entry_content').hide();
         $('.filter_card, .existing_table_content, .promo-screen').show();
-
     });
     $('#guarantor_name').change(function () {
         var guarantorId = $(this).val();
@@ -196,7 +277,7 @@ $(document).ready(function () {
         } else {
             $('#relationship').val('');
         }
-    })
+    });
 
     $('#area').change(function () {
         var areaId = $(this).val();
@@ -208,25 +289,23 @@ $(document).ready(function () {
     $('#pic').change(function () {
         let pic = $('#pic')[0];
         let img = $('#imgshow');
-        compressImage(this, 200)
+        compressImage(this, 200);
         img.attr('src', URL.createObjectURL(pic.files[0]));
-    })
+    });
 
     $('#gu_pic').change(function () {
         let pic = $('#gu_pic')[0];
         let img = $('#gur_imgshow');
-        compressImage(this, 200)
+        compressImage(this, 200);
         img.attr('src', URL.createObjectURL(pic.files[0]));
-    })
+    });
     ////////////////////////////////////Customer Profile End//////////////////////////////
     ///////////////////////////////////Loan History Start/////////////////////
     $(document).on('click', '.loan-history', function () {
         $('#loan_history_content').show();
         $('.existing_table_content, .filter_card,.promo-screen').hide();
         let cus_id = $(this).attr('data-cusid');
-        getLoanHistoryTable(cus_id)
-
-
+        getLoanHistoryTable(cus_id);
     });
     $('#loan_his_back_btn').click(function () {
         $('.existing_table_content, .filter_card,.promo-screen').show();
@@ -239,8 +318,7 @@ $(document).ready(function () {
         $('#document_history_content').show();
         $('.existing_table_content, .filter_card,.promo-screen').hide();
         let cus_id = $(this).attr('data-cusid');
-        getDocumentHistoryTable(cus_id)
-
+        getDocumentHistoryTable(cus_id);
     });
     $('#doc_his_back_btn').click(function () {
         $('.existing_table_content, .filter_card,.promo-screen').show();
@@ -249,68 +327,84 @@ $(document).ready(function () {
 
     ///////////////////////////////////Document History End/////////////////////
     ///////new promotion///
-    $(document).off('click', '.new_intrest, .new_not-intrest').on('click', '.new_intrest, .new_not-intrest', function () {
-        let value = $(this).find('span').text().trim(); // Get span text
-        let new_id = $(this).data('cpid'); // customer id data-
-        $('#orgin_table').val('')
-        // Set values in modal fields
-        $('#promo_status').val(value);
-        $('#promo_cusprofile_id').val(new_id);
+    $(document)
+        .off('click', '.new_intrest, .new_not-intrest')
+        .on('click', '.new_intrest, .new_not-intrest', function () {
+            let value = $(this).find('span').text().trim(); // Get span text
+            let new_id = $(this).data('cpid'); // customer id data-
+            $('#orgin_table').val('');
+            // Set values in modal fields
+            $('#promo_status').val(value);
+            $('#promo_cusprofile_id').val(new_id);
 
-        // set current date in promo_date
-        let today = new Date();
-        let dd = String(today.getDate()).padStart(2, '0');
-        let mm = String(today.getMonth() + 1).padStart(2, '0');
-        let yyyy = today.getFullYear();
-        let formattedDate = dd + "-" + mm + "-" + yyyy;
-        $('#promo_date').val(formattedDate);
-        $.post('api/customer_data_files/get_usermapped_area.php', {}, function (response) {
-            if (response.length > 0) {
-                $('#promo_user_type').val(response[0].role);
-                $('#promo_user').val(response[0].username);
-
-            }
-        }, 'json');
-    });
-
-
-    $(document).off('click', '.new-promo-chart').on('click', '.new-promo-chart', function () {
-        let promo_id = $(this).attr('value');
-        $.post('api/customer_data_files/resetPromotionChart.php', { promo_id: promo_id }, function (html) {
-            $('#promoChartDiv').empty().html(html);
+            // set current date in promo_date
+            let today = new Date();
+            let dd = String(today.getDate()).padStart(2, '0');
+            let mm = String(today.getMonth() + 1).padStart(2, '0');
+            let yyyy = today.getFullYear();
+            let formattedDate = dd + '-' + mm + '-' + yyyy;
+            $('#promo_date').val(formattedDate);
+            $.post(
+                'api/customer_data_files/get_usermapped_area.php',
+                {},
+                function (response) {
+                    if (response.length > 0) {
+                        $('#promo_user_type').val(response[0].role);
+                        $('#promo_user').val(response[0].username);
+                    }
+                },
+                'json',
+            );
         });
-    });
 
-})
-
+    $(document)
+        .off('click', '.new-promo-chart')
+        .on('click', '.new-promo-chart', function () {
+            let promo_id = $(this).attr('value');
+            $.post(
+                'api/customer_data_files/resetPromotionChart.php',
+                { promo_id: promo_id },
+                function (html) {
+                    $('#promoChartDiv').empty().html(html);
+                },
+            );
+        });
+});
 
 $(function () {
     getNewPromotionTable();
     // getExistingPromotionTable('');
-
-
 });
 function getUsermappedAreaName() {
-    $.post('api/customer_data_files/get_usermapped_area.php', function (response) {
-        let appendAreaOption = "<option value=''>Select Area Name</option>";
-        let editArea = $('#area_edit').val();
+    $.post(
+        'api/customer_data_files/get_usermapped_area.php',
+        function (response) {
+            let appendAreaOption = "<option value=''>Select Area Name</option>";
+            let editArea = $('#area_edit').val();
 
-        // response[0].areas contains your list
-        if (response.length > 0 && response[0].areas) {
-            $.each(response[0].areas, function (index, val) {
-                let selected = (val.area_id == editArea) ? 'selected' : '';
-                appendAreaOption += `<option value="${val.area_id}" ${selected}>${val.areaname}</option>`;
-            });
-        }
+            // response[0].areas contains your list
+            if (response.length > 0 && response[0].areas) {
+                $.each(response[0].areas, function (index, val) {
+                    let selected = val.area_id == editArea ? 'selected' : '';
+                    appendAreaOption += `<option value="${val.area_id}" ${selected}>${val.areaname}</option>`;
+                });
+            }
 
-        $('#cus_area').empty().append(appendAreaOption);
-    }, 'json').fail(function (xhr, status, error) {
-        console.error("Error fetching area list:", error);
+            $('#cus_area').empty().append(appendAreaOption);
+        },
+        'json',
+    ).fail(function (xhr, status, error) {
+        console.error('Error fetching area list:', error);
     });
 }
 
 function getNewPromotionTable() {
-    serverSideTable('#new_list_table', '', 'api/customer_data_files/get_new_promotion.php');
+    serverSideTable(
+        '#new_list_table',
+        '',
+        'api/customer_data_files/get_new_promotion.php',
+        'New Promotion List',
+    );
 
     // Run after every draw (first load, pagination, search, sort)
     $('#new_list_table').on('draw.dt', function () {
@@ -319,14 +413,22 @@ function getNewPromotionTable() {
 }
 
 function getNewPromoDelete(id) {
-    $.post('api/customer_data_files/delete_new_promotion.php', { id }, function (response) {
-        if (response == '1') {
-            swalSuccess('Success', 'Customer Data Deleted Successfully!');
-            getNewPromotionTable()
-        } else {
-            swalError('Error', 'Failed to Delete Customer Data: ' + response);
-        }
-    }, 'json');
+    $.post(
+        'api/customer_data_files/delete_new_promotion.php',
+        { id },
+        function (response) {
+            if (response == '1') {
+                swalSuccess('Success', 'Customer Data Deleted Successfully!');
+                getNewPromotionTable();
+            } else {
+                swalError(
+                    'Error',
+                    'Failed to Delete Customer Data: ' + response,
+                );
+            }
+        },
+        'json',
+    );
 }
 
 function showPromotionList(url, tableid, colNo) {
@@ -334,22 +436,23 @@ function showPromotionList(url, tableid, colNo) {
     let dateType = $('#date_type').val();
     let followUpFromDate = $('#follow_up_fromdate').val();
     let followUpToDate = $('#follow_up_todate').val();
-    let branch = $("#branch_name").val();
-    let line = $("#line").val();
+    let branch = $('#branch_name').val();
+    let line = $('#line').val();
 
     let table = $(`#${tableid}`).DataTable();
     table.destroy();
 
     // assign to variable so we can use it later
     let dataTable = $(`#${tableid}`).DataTable({
-        "order": [[0, "desc"]],
-        "displayStart": getDisplayStart(tableid),
-        'processing': true,
-        'serverSide': true,
-        'serverMethod': 'post',
-        'ajax': {
-            'url': url,
-            'data': function (data) {
+        order: [[0, 'desc']],
+        displayStart: getDisplayStart(tableid),
+        processing: true,
+        serverSide: true,
+        infoCallback: customDataTableInfo,
+        serverMethod: 'post',
+        ajax: {
+            url: url,
+            data: function (data) {
                 var search = $('#' + tableid + '_search').val();
                 data.search = search;
                 data.followUpSts = followUpSts;
@@ -358,42 +461,45 @@ function showPromotionList(url, tableid, colNo) {
                 data.followUpToDate = followUpToDate;
                 data.branch = branch;
                 data.line = line;
-            }
+            },
         },
         dom: 'lBfrtip',
         buttons: [
-            { extend: 'excel', title: "Promotion List" },
-            { extend: 'colvis', collectionLayout: 'fixed four-column' }
+            { extend: 'excel', title: 'Promotion List' },
+            { extend: 'colvis', collectionLayout: 'fixed four-column' },
         ],
-        "lengthMenu": [
+        lengthMenu: [
             [10, 25, 50, -1],
-            [10, 25, 50, "All"]
+            [10, 25, 50, 'All'],
         ],
-        'drawCallback': function () {
+        drawCallback: function () {
             let searchInput = $('#' + tableid + '_filter input');
-            searchInput.attr('id', tableid + '_search').addClass('custo-search');
+            searchInput
+                .attr('id', tableid + '_search')
+                .addClass('custo-search');
             searchFunction(tableid);
             // paginationFunction(tableid);
             intNotintOnclick();
             promoChartOnclick();
             promotionListOnclick();
             promotionChartColor(tableid, colNo);
-        }
+        },
     });
 }
 function searchFunction(table_name) {
-
     $(`#search, #${table_name}_search`).attr({
-        'title': 'Click Outside to search',
-        'autocomplete': 'off'
-    })
-    // new search on keyup event for search by display content
-    $(`#search, #${table_name}_search`).off().on('blur', function (e) {
-        // if (e.which == 10 && e.ctrlKey == true) { //control and enter key pressed then key value will be 10
-        let table = $(`#${table_name}`).DataTable();
-        table.search(this.value).draw();
-        // }
+        title: 'Click Outside to search',
+        autocomplete: 'off',
     });
+    // new search on keyup event for search by display content
+    $(`#search, #${table_name}_search`)
+        .off()
+        .on('blur', function (e) {
+            // if (e.which == 10 && e.ctrlKey == true) { //control and enter key pressed then key value will be 10
+            let table = $(`#${table_name}`).DataTable();
+            table.search(this.value).draw();
+            // }
+        });
 
     $('.dropdown').click(function (event) {
         let linkcheck = $('.dropdown .dropdown-content a').attr('href');
@@ -420,135 +526,155 @@ function searchFunction(table_name) {
         $('.dropdown').removeClass('active');
         window.location.href = 'logout.php'; // Redirect to logout script
     });
-
 }
 function promotionListOnclick() {
-    $('.personal-info').off('click').click(function () {
-        let cus_id = $(this).data('cusid');
-        getPersonalInfo(cus_id);
-    })
+    $('.personal-info')
+        .off('click')
+        .click(function () {
+            let cus_id = $(this).data('cusid');
+            getPersonalInfo(cus_id);
+        });
 }
 function getPersonalInfo(cus_id) {
-    $.post('api/customer_data_files/getPersonalInfo.php', { cus_id }, function (html) {
-        $('#personalInfoDiv').empty().html(html);
-    })
+    $.post(
+        'api/customer_data_files/getPersonalInfo.php',
+        { cus_id },
+        function (html) {
+            $('#personalInfoDiv').empty().html(html);
+        },
+    );
 }
 function promotionChartColor(tableid, colNo) {
+    $(`#${tableid} tbody tr`)
+        .not('th')
+        .each(function () {
+            var element = $(this).find(`td:eq(${colNo})`); // Get the text content of the 15th td element (Follow date)
+            let tddate = element.text();
+            let datecorrection = tddate
+                .split('-')
+                .reverse()
+                .join('-')
+                .replaceAll(/\s/g, ''); // Correct the date format
+            let values = new Date(datecorrection); // Create a Date object from the corrected date
+            values.setHours(0, 0, 0, 0); // Set the time to midnight for accurate date comparison
 
-    $(`#${tableid} tbody tr`).not('th').each(function () {
-        var element = $(this).find(`td:eq(${colNo})`); // Get the text content of the 15th td element (Follow date)
-        let tddate = element.text();
-        let datecorrection = tddate.split("-").reverse().join("-").replaceAll(/\s/g, ''); // Correct the date format
-        let values = new Date(datecorrection); // Create a Date object from the corrected date
-        values.setHours(0, 0, 0, 0); // Set the time to midnight for accurate date comparison
+            let curDate = new Date(); // Get the current date
+            curDate.setHours(0, 0, 0, 0); // Set the time to midnight for accurate date comparison
 
-        let curDate = new Date(); // Get the current date
-        curDate.setHours(0, 0, 0, 0); // Set the time to midnight for accurate date comparison
+            let colors = {
+                past: 'FireBrick',
+                current: 'DarkGreen',
+                future: 'CornflowerBlue',
+            }; // Define colors for different date types
 
-        let colors = {
-            'past': 'FireBrick',
-            'current': 'DarkGreen',
-            'future': 'CornflowerBlue'
-        }; // Define colors for different date types
+            if (tddate != '' && values != 'Invalid Date') {
+                // Check if the extracted date and the created Date object are valid
 
-        if (tddate != '' && values != 'Invalid Date') { // Check if the extracted date and the created Date object are valid
-
-            if (values < curDate) { // Compare the extracted date with the current date
-                element.css({
-                    'background-color': colors.past,
-                    'color': 'white'
-                }); // Apply styling for past dates
-            } else if (values > curDate) {
-                element.css({
-                    'background-color': colors.future,
-                    'color': 'white'
-                }); // Apply styling for future dates
-            } else {
-                element.css({
-                    'background-color': colors.current,
-                    'color': 'white'
-                }); // Apply styling for the current date
+                if (values < curDate) {
+                    // Compare the extracted date with the current date
+                    element.css({
+                        'background-color': colors.past,
+                        color: 'white',
+                    }); // Apply styling for past dates
+                } else if (values > curDate) {
+                    element.css({
+                        'background-color': colors.future,
+                        color: 'white',
+                    }); // Apply styling for future dates
+                } else {
+                    element.css({
+                        'background-color': colors.current,
+                        color: 'white',
+                    }); // Apply styling for the current date
+                }
             }
-        }
-    });
+        });
 }
 
-
-function promoChartOnclick() { // function of on click event for promo chart
-    $(document).off('click', '.promo-chart').on('click', '.promo-chart', function () {
-        let cus_id = $(this).data('id');
-        $.post('api/customer_data_files/resetPromotionChart.php', { cus_id: cus_id }, function (html) {
-            $('#promoChartDiv').empty().html(html);
+function promoChartOnclick() {
+    // function of on click event for promo chart
+    $(document)
+        .off('click', '.promo-chart')
+        .on('click', '.promo-chart', function () {
+            let cus_id = $(this).data('id');
+            $.post(
+                'api/customer_data_files/resetPromotionChart.php',
+                { cus_id: cus_id },
+                function (html) {
+                    $('#promoChartDiv').empty().html(html);
+                },
+            );
         });
-    });
 }
 
 function intNotintOnclick() {
     // click for add promotion modal
-    $(document).off('click', '.intrest, .not-intrest').on('click', '.intrest, .not-intrest', function () {
-        let value = $(this).find('span').text().trim(); // Get span text
-        let cus_id = $(this).data('id'); // customer id
-        let cp_id = $(this).data('cpid'); // customer id 
+    $(document)
+        .off('click', '.intrest, .not-intrest')
+        .on('click', '.intrest, .not-intrest', function () {
+            let value = $(this).find('span').text().trim(); // Get span text
+            let cus_id = $(this).data('id'); // customer id
+            let cp_id = $(this).data('cpid'); // customer id
 
-        // Set values in modal fields
-        $('#promo_status').val(value);
-        $('#promo_cus_id').val(cus_id);
-        $('#promo_cusprofile_id').val(cp_id);
+            // Set values in modal fields
+            $('#promo_status').val(value);
+            $('#promo_cus_id').val(cus_id);
+            $('#promo_cusprofile_id').val(cp_id);
 
-        // set current date in promo_date
-        let today = new Date();
-        let dd = String(today.getDate()).padStart(2, '0');
-        let mm = String(today.getMonth() + 1).padStart(2, '0');
-        let yyyy = today.getFullYear();
-        let formattedDate = dd + "-" + mm + "-" + yyyy;
+            // set current date in promo_date
+            let today = new Date();
+            let dd = String(today.getDate()).padStart(2, '0');
+            let mm = String(today.getMonth() + 1).padStart(2, '0');
+            let yyyy = today.getFullYear();
+            let formattedDate = dd + '-' + mm + '-' + yyyy;
 
-        $('#promo_date').val(formattedDate);
-        $.post('api/customer_data_files/get_usermapped_area.php', {}, function (response) {
-            if (response.length > 0) {
-                $('#promo_user_type').val(response[0].role);
-                $('#promo_user').val(response[0].username);
+            $('#promo_date').val(formattedDate);
+            $.post(
+                'api/customer_data_files/get_usermapped_area.php',
+                {},
+                function (response) {
+                    if (response.length > 0) {
+                        $('#promo_user_type').val(response[0].role);
+                        $('#promo_user').val(response[0].username);
+                    }
+                },
+                'json',
+            );
 
-            }
-        }, 'json');
+            // get table id for reset when modal close
+            let orgin_table = $(this).closest('table').data('id');
 
-
-        // get table id for reset when modal close
-        let orgin_table = $(this).closest('table').data('id');
-
-        $('#orgin_table').val(orgin_table);
-    });
+            $('#orgin_table').val(orgin_table);
+        });
 
     // modal close button click
-    $(document).off('click', '.closeModal').on('click', '.closeModal', function () {
-        let orgin_table = $('#orgin_table').val();
-        console.log(orgin_table)
-        if (orgin_table === 'existing') {
-            $("input[name='customer_data'][value='existing_list']").prop('checked', true).trigger('click');
-        } else if (orgin_table === 'repromotion') {
-            $("input[name='customer_data'][value='repromotion_list']").prop('checked', true).trigger('click');
-        } else {
-            $("input[name='customer_data'][value='new_list']").prop('checked', true).trigger('click');
-            $('#orgin_table').val('')
-        }
-    });
+    $(document)
+        .off('click', '.closeModal')
+        .on('click', '.closeModal', function () {
+            let orgin_table = $('#orgin_table').val();
+            console.log(orgin_table);
+            if (orgin_table === 'existing') {
+                $("input[name='customer_data'][value='existing_list']")
+                    .prop('checked', true)
+                    .trigger('click');
+            } else if (orgin_table === 'repromotion') {
+                $("input[name='customer_data'][value='repromotion_list']")
+                    .prop('checked', true)
+                    .trigger('click');
+            } else {
+                $("input[name='customer_data'][value='new_list']")
+                    .prop('checked', true)
+                    .trigger('click');
+                $('#orgin_table').val('');
+            }
+        });
 }
-
-
-function getDisplayStart(tableId, pageLength = 10) {
-    if (typeof isPageReloaded !== "undefined" && isPageReloaded) {
-        $.removeCookie(`${tableId}_currentPage`); // or localStorage clear
-        localStorage.removeItem(`${tableId}_currentPage`);
-        return 0;
-    }
-
-    let savedPage = localStorage.getItem(`${tableId}_currentPage`);
-    return savedPage ? parseInt(savedPage, 10) * pageLength : 0;
-}
-
 
 function validatePromoAdd() {
     let response = true;
-    let status = $('#promo_status').val(); let label = $('#promo_label').val(); let remark = $('#promo_remark').val();
+    let status = $('#promo_status').val();
+    let label = $('#promo_label').val();
+    let remark = $('#promo_remark').val();
     let follow_date = $('#promo_fdate').val();
 
     validateField(status, '#promo_statusCheck');
@@ -564,125 +690,172 @@ function validatePromoAdd() {
         } else {
             $(fieldId).hide();
         }
-
     }
 
     return response;
 }
 
-
 function submitPromotion() {
     let cus_id = $('#promo_cus_id').val();
     let cus_profile_id = $('#promo_cusprofile_id').val();
     let orgin_table = $('#orgin_table').val();
-    let status = $('#promo_status').val(); let label = $('#promo_label').val(); let remark = $('#promo_remark').val(); let follow_date = $('#promo_fdate').val();
-    let args = { 'cus_id': cus_id, 'cus_profile_id': cus_profile_id, 'status': status, 'label': label, 'remark': remark, 'follow_date': follow_date, 'orgin_table': orgin_table };
+    let status = $('#promo_status').val();
+    let label = $('#promo_label').val();
+    let remark = $('#promo_remark').val();
+    let follow_date = $('#promo_fdate').val();
+    let args = {
+        cus_id: cus_id,
+        cus_profile_id: cus_profile_id,
+        status: status,
+        label: label,
+        remark: remark,
+        follow_date: follow_date,
+        orgin_table: orgin_table,
+    };
 
-    $.post('api/customer_data_files/get_existing_data.php', args, function (response) {
-        if (response == '1') {
-            swalSuccess('Success', 'Customer Data Added Successfully!');
-            $('#closeAddPromotionModal').trigger('click')
-            $('#addPromotion').find('.modal-body input').not('[readonly]').not('#orgin_table').val('');;
-        } else {
-            swalError('Error', 'Failed to add customer data.');
-        }
-    })
+    $.post(
+        'api/customer_data_files/get_existing_data.php',
+        args,
+        function (response) {
+            if (response == '1') {
+                swalSuccess('Success', 'Customer Data Added Successfully!');
+                $('#closeAddPromotionModal').trigger('click');
+                $('#addPromotion')
+                    .find('.modal-body input')
+                    .not('[readonly]')
+                    .not('#orgin_table')
+                    .val('');
+            } else {
+                swalError('Error', 'Failed to add customer data.');
+            }
+        },
+    );
 }
 
 //////////////////////////////////////// Customer Profile//////////////////////////////////////
 function getFamilyInfoTable() {
     let cus_id = $('#cus_id').val();
-    $.post('api/loan_entry/family_creation_list.php', { cus_id }, function (response) {
-        var columnMapping = [
-            'sno',
-            'fam_name',
-            'fam_relationship',
-            'remarks',
-            'fam_age',
-            'fam_live',
-            'fam_occupation',
-            'fam_aadhar',
-            'fam_mobile',
-        ];
-        appendDataToTable('#fam_info_table', response, columnMapping);
-        setdtable('#fam_info_table');
-    }, 'json')
+    $.post(
+        'api/loan_entry/family_creation_list.php',
+        { cus_id },
+        function (response) {
+            var columnMapping = [
+                'sno',
+                'fam_name',
+                'fam_relationship',
+                'remarks',
+                'fam_age',
+                'fam_live',
+                'fam_occupation',
+                'fam_aadhar',
+                'fam_mobile',
+            ];
+            appendDataToTable('#fam_info_table', response, columnMapping);
+            setdtable('#fam_info_table', 'Family List');
+        },
+        'json',
+    );
 }
 function getPropertyInfoTable() {
     let cus_id = $('#cus_id').val();
     let cus_profile_id = $('#customer_profile_id').val();
-    $.post('api/loan_entry/property_creation_list.php', { cus_id, cus_profile_id }, function (response) {
-        var columnMapping = [
-            'sno',
-            'property',
-            'property_detail',
-            'property_holder',
-            'fam_relationship',
-        ];
-        appendDataToTable('#prop_info', response, columnMapping);
-        setdtable('#prop_info');
-    }, 'json')
+    $.post(
+        'api/loan_entry/property_creation_list.php',
+        { cus_id, cus_profile_id },
+        function (response) {
+            var columnMapping = [
+                'sno',
+                'property',
+                'property_detail',
+                'property_holder',
+                'fam_relationship',
+            ];
+            appendDataToTable('#prop_info', response, columnMapping);
+            setdtable('#prop_info', 'Property List');
+        },
+        'json',
+    );
 }
 function getBankInfoTable() {
     let cus_id = $('#cus_id').val();
-    let cus_profile_id = $('#customer_profile_id').val()
-    $.post('api/loan_entry/bank_creation_list.php', { cus_id, cus_profile_id }, function (response) {
-        var columnMapping = [
-            'sno',
-            'bank_name',
-            'branch_name',
-            'acc_holder_name',
-            'acc_number',
-            'ifsc_code',
-        ];
-        appendDataToTable('#bank_info', response, columnMapping);
-        setdtable('#bank_info');
-    }, 'json')
+    let cus_profile_id = $('#customer_profile_id').val();
+    $.post(
+        'api/loan_entry/bank_creation_list.php',
+        { cus_id, cus_profile_id },
+        function (response) {
+            var columnMapping = [
+                'sno',
+                'bank_name',
+                'branch_name',
+                'acc_holder_name',
+                'acc_number',
+                'ifsc_code',
+            ];
+            appendDataToTable('#bank_info', response, columnMapping);
+            setdtable('#bank_info', 'Bank List');
+        },
+        'json',
+    );
 }
 function getKycInfoTable() {
     let cus_id = $('#cus_id').val();
-    $.post('api/loan_entry/kyc_creation_list.php', { cus_id}, function (response) {
-        var columnMapping = [
-            'sno',
-            'proof_of',
-            'fam_relationship',
-            'proof',
-            'proof_detail',
-            'upload',
-        ];
-        appendDataToTable('#kyc_info', response, columnMapping);
-        setdtable('#kyc_info');
-    }, 'json')
+    $.post(
+        'api/loan_entry/kyc_creation_list.php',
+        { cus_id },
+        function (response) {
+            var columnMapping = [
+                'sno',
+                'proof_of',
+                'fam_relationship',
+                'proof',
+                'proof_detail',
+                'upload',
+            ];
+            appendDataToTable('#kyc_info', response, columnMapping);
+            setdtable('#kyc_info', 'KYC List');
+        },
+        'json',
+    );
 }
 function getFeedBackInfoTable() {
     let cus_id = $('#cus_id').val();
-    let cus_profile_id = $('#customer_profile_id').val()
-    $.post('api/loan_entry/feedback_list.php', { cus_id, cus_profile_id }, function (response) {
-        var columnMapping = [
-            'sno',
-            'feedback_label',
-            'feedback_text',
-            'cus_remark'
-        ];
-        appendDataToTable('#feedbackListTable', response, columnMapping);
-        setdtable('#feedbackListTable');
-    }, 'json')
+    let cus_profile_id = $('#customer_profile_id').val();
+    $.post(
+        'api/loan_entry/feedback_list.php',
+        { cus_id, cus_profile_id },
+        function (response) {
+            var columnMapping = [
+                'sno',
+                'feedback_label',
+                'feedback_text',
+                'cus_remark',
+            ];
+            appendDataToTable('#feedbackListTable', response, columnMapping);
+            setdtable('#feedbackListTable', 'Feedback List');
+        },
+        'json',
+    );
 }
 function getAreaName() {
     return new Promise((resolve, reject) => {
-        $.post('api/loan_entry/get_area.php', function (response) {
-            let appendAreaOption = "<option value=''>Select Area Name</option>";
-            let editArea = $('#area_edit').val();
+        $.post(
+            'api/loan_entry/get_area.php',
+            function (response) {
+                let appendAreaOption =
+                    "<option value=''>Select Area Name</option>";
+                let editArea = $('#area_edit').val();
 
-            $.each(response, function (index, val) {
-                let selected = (val.id == editArea) ? 'selected' : '';
-                appendAreaOption += `<option value="${val.id}" ${selected}>${val.areaname}</option>`;
-            });
+                $.each(response, function (index, val) {
+                    let selected = val.id == editArea ? 'selected' : '';
+                    appendAreaOption += `<option value="${val.id}" ${selected}>${val.areaname}</option>`;
+                });
 
-            $('#area').empty().append(appendAreaOption);
-            resolve(); // resolve the promise after appending
-        }, 'json').fail(function (xhr, status, error) {
-            console.error("Error fetching area list:", error);
+                $('#area').empty().append(appendAreaOption);
+                resolve(); // resolve the promise after appending
+            },
+            'json',
+        ).fail(function (xhr, status, error) {
+            console.error('Error fetching area list:', error);
             reject(error); // reject the promise on error
         });
     });
@@ -708,50 +881,96 @@ function getAlineName(areaId) {
 }
 
 function dataCheckList(aadhar_num, cus_name, cus_mble_no) {
-    $.post('api/loan_entry/datacheck_name.php', { aadhar_num }, function (response) {
-        //Name
-        $('#name_check').empty();
-        $('#name_check').append("<option value=''>Select Name</option>");
-        $('#name_check').append('<option value="' + cus_name + '">' + cus_name + '</option>');
-        $.each(response, function (index, val) {
-            $('#name_check').append("<option value='" + val.fam_name + "'>" + val.fam_name + "</option>");
-        });
+    $.post(
+        'api/loan_entry/datacheck_name.php',
+        { aadhar_num },
+        function (response) {
+            //Name
+            $('#name_check').empty();
+            $('#name_check').append("<option value=''>Select Name</option>");
+            $('#name_check').append(
+                '<option value="' + cus_name + '">' + cus_name + '</option>',
+            );
+            $.each(response, function (index, val) {
+                $('#name_check').append(
+                    "<option value='" +
+                        val.fam_name +
+                        "'>" +
+                        val.fam_name +
+                        '</option>',
+                );
+            });
 
-        //Adhar no
-        $('#aadhar_check').empty();
-        $('#aadhar_check').append("<option value=''>Select Aadhar Number</option>");
-        $('#aadhar_check').append('<option value="' + aadhar_num + '">' + aadhar_num + '</option>');
-        $.each(response, function (index, val) {
-            $('#aadhar_check').append("<option value='" + val.fam_aadhar + "'>" + val.fam_aadhar + "</option>");
-        });
+            //Adhar no
+            $('#aadhar_check').empty();
+            $('#aadhar_check').append(
+                "<option value=''>Select Aadhar Number</option>",
+            );
+            $('#aadhar_check').append(
+                '<option value="' +
+                    aadhar_num +
+                    '">' +
+                    aadhar_num +
+                    '</option>',
+            );
+            $.each(response, function (index, val) {
+                $('#aadhar_check').append(
+                    "<option value='" +
+                        val.fam_aadhar +
+                        "'>" +
+                        val.fam_aadhar +
+                        '</option>',
+                );
+            });
 
-        //Mobile no 
-        $('#mobile_check').empty();
-        $('#mobile_check').append("<option value=''>Select Mobile Number</option>");
-        $('#mobile_check').append('<option value="' + cus_mble_no + '">' + cus_mble_no + '</option>');
-        $.each(response, function (index, val) {
-            $('#mobile_check').append("<option value='" + val.fam_mobile + "'>" + val.fam_mobile + "</option>");
-        });
-
-    }, 'json');
+            //Mobile no
+            $('#mobile_check').empty();
+            $('#mobile_check').append(
+                "<option value=''>Select Mobile Number</option>",
+            );
+            $('#mobile_check').append(
+                '<option value="' +
+                    cus_mble_no +
+                    '">' +
+                    cus_mble_no +
+                    '</option>',
+            );
+            $.each(response, function (index, val) {
+                $('#mobile_check').append(
+                    "<option value='" +
+                        val.fam_mobile +
+                        "'>" +
+                        val.fam_mobile +
+                        '</option>',
+                );
+            });
+        },
+        'json',
+    );
 }
 function getGuarantorName() {
     let cus_id = $('#cus_id').val();
 
     return new Promise((resolve, reject) => {
-        $.post('api/loan_entry/get_guarantor_name.php', { cus_id }, function (response) {
-            let appendGuarantorOption = "<option value=''>Select Guarantor Name</option>";
-            let editGId = $('#guarantor_name_edit').val();
+        $.post(
+            'api/loan_entry/get_guarantor_name.php',
+            { cus_id },
+            function (response) {
+                let appendGuarantorOption =
+                    "<option value=''>Select Guarantor Name</option>";
+                let editGId = $('#guarantor_name_edit').val();
 
-            $.each(response, function (index, val) {
-                let selected = (val.id == editGId) ? 'selected' : '';
-                appendGuarantorOption += `<option value="${val.id}" ${selected}>${val.fam_name}</option>`;
-            });
+                $.each(response, function (index, val) {
+                    let selected = val.id == editGId ? 'selected' : '';
+                    appendGuarantorOption += `<option value="${val.id}" ${selected}>${val.fam_name}</option>`;
+                });
 
-            $('#guarantor_name').empty().append(appendGuarantorOption);
-            resolve(); // Fulfill the promise once data is populated
-        }, 'json').fail(function (xhr, status, error) {
-            console.error("Error fetching guarantor name:", error);
+                $('#guarantor_name').empty().append(appendGuarantorOption);
+                resolve(); // Fulfill the promise once data is populated
+            },
+            'json',
+        ).fail(function (xhr, status, error) {
+            console.error('Error fetching guarantor name:', error);
             reject(error); // Reject on error
         });
     });
@@ -769,7 +988,7 @@ function getGrelationshipName(guarantorId) {
         error: function (xhr, status, error) {
             console.error('AJAX error: ' + status, error);
             // Optionally handle errors here, such as displaying an error message to the user
-        }
+        },
     });
 }
 function getLoanCount(cus_id) {
@@ -789,10 +1008,15 @@ function getLoanCount(cus_id) {
 }
 async function editCustmerProfile(id) {
     try {
-        const response = await $.post('api/loan_entry/customer_profile_data.php', { id: id }, null, 'json');
+        const response = await $.post(
+            'api/loan_entry/customer_profile_data.php',
+            { id: id },
+            null,
+            'json',
+        );
 
         if (!response || response.length === 0) {
-            console.error("No customer data returned.");
+            console.error('No customer data returned.');
             return;
         }
 
@@ -829,7 +1053,9 @@ async function editCustmerProfile(id) {
         $('#other_income').val(moneyFormatIndia(data.other_income));
         $('#support_income').val(moneyFormatIndia(data.support_income));
         $('#commitment').val(moneyFormatIndia(data.commitment));
-        $('#monthly_due_capacity').val(moneyFormatIndia(data.monthly_due_capacity));
+        $('#monthly_due_capacity').val(
+            moneyFormatIndia(data.monthly_due_capacity),
+        );
 
         // Handle WhatsApp number radio selection
         if (data.whatsapp_no === data.mobile1) {
@@ -841,7 +1067,12 @@ async function editCustmerProfile(id) {
         }
 
         // Load checklist and dropdowns
-        dataCheckList(data.cus_id, data.cus_name, data.mobile1, data.aadhar_num);
+        dataCheckList(
+            data.cus_id,
+            data.cus_name,
+            data.mobile1,
+            data.aadhar_num,
+        );
         await getGuarantorName();
         await getAreaName();
 
@@ -866,14 +1097,13 @@ async function editCustmerProfile(id) {
             $('.loan_count_div').hide();
         }
 
-
         // Set customer picture
-        let path = "uploads/loan_entry/cus_pic/";
+        let path = 'uploads/loan_entry/cus_pic/';
         $('#per_pic').val(data.pic);
         $('#imgshow').attr('src', path + data.pic);
 
         // Set guarantor picture or fallback
-        let guPath = "uploads/loan_entry/gu_pic/";
+        let guPath = 'uploads/loan_entry/gu_pic/';
         if (data.gu_pic) {
             $('#gur_pic').val(data.gu_pic);
             $('#gur_imgshow').attr('src', guPath + data.gu_pic);
@@ -882,9 +1112,8 @@ async function editCustmerProfile(id) {
         }
 
         // Disable editing
-        $('.personal_info_disble').attr("disabled", true);
+        $('.personal_info_disble').attr('disabled', true);
         $('#submit_personal_info').attr('disabled', true);
-
     } catch (error) {
         console.error('Error in editCustmerProfile:', error);
     }
@@ -892,70 +1121,82 @@ async function editCustmerProfile(id) {
 /////////////////////////////////////////////Customer Profile End/////////////////////////////////////////
 //////////////////////////////////////////////////////////////// Loan History start //////////////////////////////////////////////////////////////////////
 function getLoanHistoryTable(cus_id) {
-    $.post('api/due_followup/loan_history_list.php', { cus_id }, function (response) {
-        var columnMapping = [
-            'sno',
-            'loan_id',
-            'loan_category',
-            'agent_name',
-            'loan_date',
-            'loan_amount',
-            'closed_date',
-            'c_sts',
-            'customer_sub_status',
-
-        ];
-        appendDataToTable('#loan_history_table', response, columnMapping);
-        setdtable('#loan_history_table');
-        //Dropdown in List Screen
-        setDropdownScripts();
-    }, 'json');
+    $.post(
+        'api/due_followup/loan_history_list.php',
+        { cus_id },
+        function (response) {
+            var columnMapping = [
+                'sno',
+                'loan_id',
+                'loan_category',
+                'agent_name',
+                'loan_date',
+                'loan_amount',
+                'closed_date',
+                'c_sts',
+                'customer_sub_status',
+            ];
+            appendDataToTable('#loan_history_table', response, columnMapping);
+            setdtable('#loan_history_table', 'Loan History List');
+            //Dropdown in List Screen
+            setDropdownScripts();
+        },
+        'json',
+    );
 }
 //////////////////////////////////////////////////////////////// Loan History END //////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////// Document History start //////////////////////////////////////////////////////////////////////
 function getDocumentHistoryTable(cus_id) {
-    $.post('api/due_followup/document_history_list.php', { cus_id }, function (response) {
-        var columnMapping = [
-            'sno',
-            'loan_id',
-            'loan_category',
-            'agent_name',
-            'loan_date',
-            'loan_amount',
-            'closed_date',
-            'c_sts',
-            'customer_sub_status',
-            'document_status'
-
-        ];
-        appendDataToTable('#doc_history_table', response, columnMapping);
-        setdtable('#doc_history_table');
-        //Dropdown in List Screen
-        setDropdownScripts();
-    }, 'json');
+    $.post(
+        'api/due_followup/document_history_list.php',
+        { cus_id },
+        function (response) {
+            var columnMapping = [
+                'sno',
+                'loan_id',
+                'loan_category',
+                'agent_name',
+                'loan_date',
+                'loan_amount',
+                'closed_date',
+                'c_sts',
+                'customer_sub_status',
+                'document_status',
+            ];
+            appendDataToTable('#doc_history_table', response, columnMapping);
+            setdtable('#doc_history_table', 'Document History List');
+            //Dropdown in List Screen
+            setDropdownScripts();
+        },
+        'json',
+    );
 }
 //////////////////////////////////////////////////////////////// Document History END //////////////////////////////////////////////////////////////////////
 function getBranchDropdown() {
     let branch_id = $('#branch_name').val();
     let branch_name2 = $('#branch_name2').val();
-    $.post('api/common_files/user_mapped_branches.php', { branch_id }, function (response) {
-        branchChoices.clearStore();
-        $.each(response, function (index, val) {
-            let selected = '';
-            if (branch_name2.includes(val.id)) {
-                selected = 'selected';
-            }
-            let items = [
-                {
-                    value: val.id,
-                    label: val.branch_name,
-                    selected: selected,
+    $.post(
+        'api/common_files/user_mapped_branches.php',
+        { branch_id },
+        function (response) {
+            branchChoices.clearStore();
+            $.each(response, function (index, val) {
+                let selected = '';
+                if (branch_name2.includes(val.id)) {
+                    selected = 'selected';
                 }
-            ];
-            branchChoices.setChoices(items); // Add choices
-
-        });
-    }, 'json');
+                let items = [
+                    {
+                        value: val.id,
+                        label: val.branch_name,
+                        selected: selected,
+                    },
+                ];
+                branchChoices.setChoices(items); // Add choices
+            });
+        },
+        'json',
+    );
 }
 
 function getLineDropdown() {
@@ -969,11 +1210,10 @@ function getLineDropdown() {
             $.each(response, function (index, val) {
                 items.push({
                     value: val.id,
-                    label: val.linename
+                    label: val.linename,
                 });
             });
             lineChoices.setChoices(items, 'value', 'label', true);
-        }
+        },
     });
 }
-

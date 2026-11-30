@@ -67,7 +67,7 @@ JOIN users u ON FIND_IN_SET(cp.line, u.line)
 JOIN users us ON FIND_IN_SET(lelc.loan_category, us.loan_category)
 LEFT JOIN users creator ON lelc.insert_login_id = creator.id
 LEFT JOIN role r ON creator.role = r.id
-WHERE u.id ='$user_id' AND us.id ='$user_id' AND lelc.created_on BETWEEN '$from_date' AND '$to_date' $screenQuery";
+WHERE u.id ='$user_id' AND us.id ='$user_id' AND cs.updated_on BETWEEN '$from_date' AND '$to_date' $screenQuery";
 
 if (isset($_POST['search'])) {
     if ($_POST['search'] != "") {
@@ -141,17 +141,8 @@ foreach ($result as $row) {
     $data[] = $sub_array;
 }
 
-function count_all_data($pdo)
-{
-    $query = "SELECT COUNT(*) FROM loan_entry_loan_calculation";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->fetchColumn();
-}
-
 $output = array(
     'draw' => isset($_POST['draw']) ? intval($_POST['draw']) : 0,
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

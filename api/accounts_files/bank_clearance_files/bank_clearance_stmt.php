@@ -11,8 +11,7 @@ $i = 1;
 $qry = $pdo->query("
     SELECT * 
     FROM bank_clearance 
-    WHERE insert_login_id = '$user_id' 
-    AND bank_id = '$bank_id' 
+    WHERE bank_id = '$bank_id' 
     AND clr_status = 0
 ");
 

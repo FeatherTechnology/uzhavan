@@ -30,20 +30,22 @@ $closing_record = getClosingBalance($pdo, $full_date, $bank_ids);
 $hand_closing_balance = $closing_record['hand_cash_closing'] + $hand_opening_balance;
 
 $records = getOtherTransactionBalance($pdo, $full_date, $bank_ids, $till_now_date);
-$hand = $records['hand_summary'];
 
-$h_collection               = $hand['accounts_collect_entry'];
-$h_issued                   = $hand['loan_issue'];
-$h_hand_expense             = $hand['expenses'];
-$h_deposite                 = $hand['ot_hcr_deposit'] - $hand['ot_hdb_deposit'];
-$h_exchange                 = $hand['ot_hcr_exchange'] - $hand['ot_hdb_exchange'];
-$h_el                       = $hand['ot_hcr_el'] - $hand['ot_hdb_el'];
-$h_invest                   = $hand['ot_hcr_invest'] - $hand['ot_hdb_invest'];
-$h_contra                   = $hand['ot_hcr_bank_withdraw'] - $hand['ot_hcr_bank_deposit'];
-$h_till_now_collection      = $hand['till_now_hand_collection'];
-$h_till_now_loan_issued     = $hand['till_now_hand_loan_issued'];
-$h_till_now_hand_expense    = $hand['till_now_hand_hexpense'];
-$hand_other_income          = $hand['ot_hcr_other_income'];
+$hand = $records['hand_summary'] ?? [];
+
+$h_collection   = (float)($hand['accounts_collect_entry'] ?? 0);
+$h_issued       = (float)($hand['loan_issue'] ?? 0);
+$h_hand_expense = (float)($hand['expenses'] ?? 0);
+$h_deposite     = (float)($hand['ot_hcr_deposit'] ?? 0) - (float)($hand['ot_hdb_deposit'] ?? 0);
+$h_exchange     = (float)($hand['ot_hcr_exchange'] ?? 0) - (float)($hand['ot_hdb_exchange'] ?? 0);
+$h_el           = (float)($hand['ot_hcr_el'] ?? 0) - (float)($hand['ot_hdb_el'] ?? 0);
+$h_invest       = (float)($hand['ot_hcr_invest'] ?? 0) - (float)($hand['ot_hdb_invest'] ?? 0);
+$h_contra       = (float)($hand['ot_hcr_bank_withdraw'] ?? 0) - (float)($hand['ot_hcr_bank_deposit'] ?? 0);
+
+$h_till_now_collection      = (float)($hand['till_now_hand_collection'] ?? 0);
+$h_till_now_loan_issued     = (float)($hand['till_now_hand_loan_issued'] ?? 0);
+$h_till_now_hand_expense    = (float)($hand['till_now_hand_hexpense'] ?? 0);
+$hand_other_income          = (float)($hand['ot_hcr_other_income'] ?? 0);
 
 $bankData = $records['banks'];
 $bank_total_collection = 0;
@@ -194,14 +196,14 @@ $expense_till_now = $h_till_now_hand_expense + $bank_total_expense;
             <td><b>Bank Unbilled</b></td>
             <td><?php echo moneyFormatIndia(0); ?></td>
             <?php
-            $total_exchange = $h_exchange;
+            $total_bank_unbilled = 0;
             foreach ($bankData as $bank):
                 $diff = $bank['cr_bUnBilled'] - $bank['db_bUnBilled'];
-                $total_exchange += $diff;
+                $total_bank_unbilled += $diff;
             ?>
                 <td><?php echo moneyFormatIndia($diff); ?></td>
             <?php endforeach; ?>
-            <td><?php echo moneyFormatIndia($total_exchange); ?></td>
+            <td><?php echo moneyFormatIndia($total_bank_unbilled); ?></td>
             <td></td>
         </tr>
 
@@ -480,6 +482,22 @@ function getClosingBalance($pdo, $full_date, $bank_detail)
 // Function to get other transaction balance
 function getOtherTransactionBalance($pdo, $full_date, $bank_detail, $till_now_date)
 {
+    // Normalize and validate bank IDs.
+    $bank_detail = array_values(array_filter(
+        array_map('intval', $bank_detail),
+        function ($id) {
+            return $id > 0;
+        }
+    ));
+
+    // Handle an empty bank list safely.
+    if (empty($bank_detail)) {
+        return [
+            'hand_summary' => [],
+            'banks' => []
+        ];
+    }
+
     $bank_detail = implode(',', $bank_detail);
 
     $handcollection = $pdo->query("SELECT
@@ -498,11 +516,11 @@ function getOtherTransactionBalance($pdo, $full_date, $bank_detail, $till_now_da
     (SELECT COALESCE(SUM(amount), 0) FROM other_transaction WHERE trans_cat = '6' AND coll_mode = '1' AND type = '1' AND date(created_on) = '$full_date') AS ot_hcr_bank_withdraw,
     (SELECT COALESCE(SUM(amount), 0) FROM other_transaction WHERE trans_cat = '8' AND coll_mode = '1' AND type = '1' AND date(created_on) = '$full_date') AS ot_hcr_other_income,
 
-    (SELECT COALESCE(SUM(collection_amnt), 0) FROM accounts_collect_entry WHERE DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59') AS till_now_hand_collection,
+    (SELECT COALESCE(SUM(collection_amnt), 0) FROM accounts_collect_entry WHERE coll_mode = '1' AND DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59') AS till_now_hand_collection,
 
-    (SELECT COALESCE(SUM(net_cash), 0) FROM loan_issue WHERE DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59') AS till_now_hand_loan_issued,
+    (SELECT COALESCE(SUM(cash), 0) FROM loan_issue WHERE payment_mode = '1' AND DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59') AS till_now_hand_loan_issued,
 
-    (SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59') AS till_now_hand_hexpense
+    (SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE coll_mode = '1' AND DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59') AS till_now_hand_hexpense
     
 ");
 
@@ -534,7 +552,7 @@ FROM bank_creation bn
 
 LEFT JOIN (SELECT bank_id, SUM(CASE WHEN DATE(created_date) = '$full_date' THEN total_paid_track END) AS collection_on_date FROM collection WHERE 1 GROUP BY bank_id ) bc_on    ON bc_on.bank_id = bn.id
 
-LEFT JOIN ( SELECT bank_name, SUM(CASE WHEN DATE(created_on) = '$full_date' THEN COALESCE(cheque_val, 0) + COALESCE(transaction_val, 0) END) AS loan_issue_on_date FROM loan_issue WHERE 1 GROUP BY bank_name ) bi_on ON bi_on.bank_name = bn.id
+LEFT JOIN ( SELECT bank_name, SUM(CASE WHEN DATE(created_on) = '$full_date' THEN COALESCE(cheque_val, 0) + COALESCE(transaction_val, 0) END) AS loan_issue_on_date FROM loan_issue WHERE payment_mode IN ('2', '3') GROUP BY bank_name ) bi_on ON bi_on.bank_name = bn.id
 
 LEFT JOIN ( SELECT bank_id, SUM(CASE WHEN created_on = '$full_date' THEN amount END) AS bexpense_amt FROM expenses WHERE 1 GROUP BY bank_id ) be_on  ON be_on.bank_id = bn.id
 
@@ -559,11 +577,11 @@ LEFT JOIN ( SELECT bank_id AS bank_id, SUM(CASE WHEN created_on = '$full_date' T
 LEFT JOIN ( SELECT bank_id AS bank_id, SUM(CASE WHEN created_on = '$full_date' THEN amount END) AS db_bUnBilled FROM other_transaction WHERE trans_cat = '9' AND coll_mode = '2' AND type = '2' GROUP BY bank_id ) dbunbill_on ON dbunbill_on.bank_id = bn.id
 
 -- cumulative subqueries
-LEFT JOIN ( SELECT bank_id, COALESCE(SUM(total_paid_track),0) AS total_collection FROM collection WHERE 1 AND DATE(created_date) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59' AND bank_id IN ($bank_detail)  GROUP BY bank_id ) total_coll ON total_coll.bank_id = bn.id
+LEFT JOIN ( SELECT bank_id, COALESCE(SUM(total_paid_track),0) AS total_collection FROM collection WHERE DATE(created_date) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59' AND bank_id IN ($bank_detail)  GROUP BY bank_id ) total_coll ON total_coll.bank_id = bn.id
 
-LEFT JOIN ( SELECT bank_name, COALESCE(SUM(COALESCE(cheque_val, 0) + COALESCE(transaction_val, 0)),0) AS total_loan_issued FROM loan_issue WHERE 1 AND DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59'AND bank_name IN ($bank_detail) GROUP BY bank_name ) total_loan  ON total_loan.bank_name = bn.id
+LEFT JOIN ( SELECT bank_name, COALESCE(SUM(COALESCE(cheque_val, 0) + COALESCE(transaction_val, 0)),0) AS total_loan_issued FROM loan_issue WHERE payment_mode IN ('2', '3') AND DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59'AND bank_name IN ($bank_detail) GROUP BY bank_name ) total_loan  ON total_loan.bank_name = bn.id
 
-LEFT JOIN ( SELECT bank_id, COALESCE(SUM(amount),0) AS bexpense_amt_upto_date FROM expenses WHERE 1 AND DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59'AND bank_id IN ($bank_detail) GROUP BY bank_id ) total_bexp  ON total_bexp.bank_id = bn.id
+LEFT JOIN ( SELECT bank_id, COALESCE(SUM(amount),0) AS bexpense_amt_upto_date FROM expenses WHERE DATE(created_on) BETWEEN '$till_now_date 00:00:00 ' AND '$full_date 23:59:59'AND bank_id IN ($bank_detail) GROUP BY bank_id ) total_bexp  ON total_bexp.bank_id = bn.id
 
 WHERE bn.id IN ($bank_detail)
 ORDER BY bn.id;

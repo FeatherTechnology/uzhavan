@@ -353,7 +353,7 @@ function moneyFormatIndia($num1) {
                                     <th>Type</th>
                                     <th>Reference ID</th>
                                     <th>Transaction ID</th>
-                                    <!-- <th>User Name</th> -->
+                                    <th>User Name</th>
                                     <th>Amount</th>
                                     <th>Remark</th>
                                     <th>Action</th>
@@ -580,7 +580,7 @@ function moneyFormatIndia($num1) {
                                         <option value="4">Exchange</option>
                                         <option value="5">Bank Deposit</option>
                                         <option value="6">Bank Withdrawal</option>
-                                        <!-- <option value="7">Loan Advance</option> -->
+                                        <option value="7">Loan Advance</option>
                                         <option value="8">Other Income</option>
                                         <option value="9">Bank Unbilled</option>
                                     </select>
@@ -619,20 +619,20 @@ function moneyFormatIndia($num1) {
                                     <input type="text" class="form-control" name="other_trans_id" id="other_trans_id" tabindex="10" >
                                 </div>
                             </div>
-                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_trans_div" style="display: none;">
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_trans_div" style="display: none;">
                                 <div class="form-group">
                                     <label for="other_trans_date">Transaction Date</label><span class="text-danger">*</span>
                                     <input type="date" class="form-control" name="other_trans_date" id="other_trans_date" tabindex="11" readonly>
                                 </div>
                             </div>
-                            <!-- <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_user_name_div" style="display: none;">
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_user_name_div" style="display: none;">
                                 <div class="form-group">
                                     <label for="other_user_name">User Name</label><span class="text-danger">*</span>
                                     <select class="form-control" name="other_user_name" id="other_user_name" tabindex="11" disabled>
                                         <option value="">Select User Name</option>
                                     </select>
                                 </div>
-                            </div> -->
+                            </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="other_amnt">Amount</label><span class="text-danger">*</span>
@@ -668,7 +668,7 @@ function moneyFormatIndia($num1) {
                                     <th>Type</th>
                                     <th>Reference ID</th>
                                     <th>Transaction ID</th>
-                                    <!-- <th>User Name</th> -->
+                                    <th>User Name</th>
                                     <th>Amount</th>
                                     <th>Remark</th>
                                     <th>Action</th>

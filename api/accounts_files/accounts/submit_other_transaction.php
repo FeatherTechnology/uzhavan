@@ -1,4 +1,5 @@
 <?php
+
 require "../../../ajaxconfig.php";
 @session_start();
 $user_id = $_SESSION['user_id'];
@@ -10,7 +11,7 @@ $other_trans_name = $_POST['other_trans_name'];
 $cat_type = $_POST['cat_type'];
 $other_ref_id = $_POST['other_ref_id'];
 $other_trans_id = $_POST['other_trans_id'];
-// $other_user_name = $_POST['other_user_name'];
+$other_user_name = $_POST['other_user_name'];
 $other_amnt = $_POST['other_amnt'];
 $other_remark = $_POST['other_remark'];
 $other_trans_date = !empty($_POST['other_trans_date'])
@@ -68,8 +69,7 @@ try {
             $screen = '';
         }
         // 🔍 Check available amount
-        $chkStmt = $pdo->prepare("
-            SELECT transaction_amount, id 
+        $chkStmt = $pdo->prepare("SELECT transaction_amount, id 
             FROM bank_clearance 
             WHERE bank_id = :bank_id 
             AND trans_id = :trans_id 
@@ -98,8 +98,7 @@ try {
         $new_amount = $available_amt - $other_amnt;
 
         // ✅ Update bank statement
-        $updateStmt = $pdo->prepare("
-            UPDATE bank_clearance 
+        $updateStmt = $pdo->prepare("UPDATE bank_clearance 
             SET transaction_amount = :new_amount,
                 clr_status = CASE WHEN ROUND(:new_amount,2)=0 THEN 1 ELSE clr_status END,
                 update_login_id = :user_id,
@@ -116,8 +115,7 @@ try {
         ]);
 
         // ✅ History Insert
-        $historyStmt = $pdo->prepare("
-            INSERT INTO cleared_bank_stmt_history
+        $historyStmt = $pdo->prepare("INSERT INTO cleared_bank_stmt_history
             (bank_stmt_id, transaction_amount, type, screens,insert_login_id, created_date)
             VALUES (:bank_stmt_id, :transaction_amount, :cat_type, :screen, :user_id, NOW())
         ");
@@ -133,13 +131,12 @@ try {
     }
 
     /* ================= INSERT EXPENSE ================= */
-    $insertStmt = $pdo->prepare("
-        INSERT INTO other_transaction
+    $insertStmt = $pdo->prepare("INSERT INTO other_transaction
         (coll_mode, bank_id, trans_cat, name, type,
-         ref_id, trans_id, trans_date,amount, history_id,remark, insert_login_id, created_on)
+         ref_id, trans_id, trans_date, user_name, amount, history_id, remark, insert_login_id, created_on)
         VALUES
         (:coll_mode, :bank_id, :trans_cat, :name, :type,
-         :ref_id, :trans_id, :trans_date, :amount, :history_id, :remark, :user_id, :created_on)
+         :ref_id, :trans_id, :trans_date, :user_name, :amount, :history_id, :remark, :user_id, :created_on)
     ");
 
     $insertStmt->execute([
@@ -150,6 +147,7 @@ try {
         ':type' => $cat_type,
         ':ref_id' => $other_ref_id,
         ':trans_id' => $other_trans_id,
+        ':user_name' => $other_user_name,
         ':amount' => $other_amnt,
         ':trans_date' => $other_trans_date,
         ':history_id' => $history_id ?? '',

@@ -20,7 +20,7 @@ $(document).ready(function () {
       serverSideTable(
         "#approval_report_table",
         data,
-        "api/report_files/get_approval_report.php",
+        "api/report_files/get_approval_report.php","Approval Report"
       );
     } else {
       swalError("Please Fill Dates!", "Both From and To dates are required.");

@@ -17,7 +17,7 @@ $(document).ready(function () {
             'to_date': $('#to_date').val()
         };
         if (from_date != '' && to_date != '') {
-            serverSideTable('#loan_issue_report_table', data, 'api/report_files/get_loan_issue_report.php');
+            serverSideTable('#loan_issue_report_table', data, 'api/report_files/get_loan_issue_report.php','Loan Issue Report');
         }
         else {
             swalError('Please Fill Dates!', 'Both From and To dates are required.');

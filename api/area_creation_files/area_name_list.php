@@ -49,17 +49,9 @@ foreach ($result as $row) {
 
     $data[] = $sub_array;
 }
-function count_all_data($pdo)
-{
-    $query = "SELECT COUNT(*) FROM area_name_creation";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->fetchColumn();
-}
 
 $output = array(
     'draw' => isset($_POST['draw']) ? intval($_POST['draw']) : 0,
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

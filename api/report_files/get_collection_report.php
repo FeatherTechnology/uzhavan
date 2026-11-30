@@ -69,8 +69,7 @@ if (isset($_POST['search'])) {
     }
 }
 
-$query .= " GROUP BY lelc.loan_id ";
-
+$query .= " GROUP BY c.id ";
 
 if (isset($_POST['order'])) {
     $query .= " ORDER BY " . $column[$_POST['order']['0']['column']] . ' ' . $_POST['order']['0']['dir'];
@@ -150,22 +149,12 @@ foreach ($result as $row) {
         $sub_array[] = $status[$row['status']];
     }
 
-
-
     $data[]      = $sub_array;
     $sno = $sno + 1;
-}
-function count_all_data($pdo)
-{
-    $query = "SELECT id FROM collection c  GROUP BY c.cus_profile_id ";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->rowCount();
 }
 
 $output = array(
     'draw' => intval($_POST['draw']),
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

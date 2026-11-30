@@ -20,7 +20,7 @@ $(document).ready(function () {
       serverSideTable(
         "#loan_entry_report_table",
         data,
-        "api/report_files/get_loan_entry_report.php",
+        "api/report_files/get_loan_entry_report.php","Loan Entry Report"
       );
     } else {
       swalError("Please Fill Dates!", "Both From and To dates are required.");

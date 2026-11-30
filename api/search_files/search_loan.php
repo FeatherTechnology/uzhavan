@@ -1,15 +1,15 @@
 <?php
 require '../../ajaxconfig.php';
 
-$cus_id = isset($_POST['cus_id']) ? $_POST['cus_id'] : null;
-$aadhar_num = isset($_POST['aadhar_num']) ? trim($_POST['aadhar_num']) : '';
-$cus_name = isset($_POST['cus_name']) ? trim($_POST['cus_name']) : '';
-$area = isset($_POST['area']) ? trim($_POST['area']) : '';
-$mobile = isset($_POST['mobile']) ? trim($_POST['mobile']) : '';
-
-
+$cus_id         = isset($_POST['cus_id']) ? $_POST['cus_id'] : null;
+$aadhar_num     = isset($_POST['aadhar_num']) ? trim($_POST['aadhar_num']) : '';
+$cus_name       = isset($_POST['cus_name']) ? trim($_POST['cus_name']) : '';
+$area           = isset($_POST['area']) ? trim($_POST['area']) : '';
+$mobile         = isset($_POST['mobile']) ? trim($_POST['mobile']) : '';
+$statusMap      = isset($_POST['status_map']) ? json_decode($_POST['status_map'], true) : [];
 $cus_profile_id = isset($_POST['cus_profile_id']) ? $_POST['cus_profile_id'] : null;
-$loan_list_arr = array();
+$loan_list_arr  = array();
+
 $status = [
     1 => 'Loan Entry',
     2 => 'Loan Entry',
@@ -49,7 +49,6 @@ if (!empty($cus_id)) {
     $whereClause .= " AND lelc.cus_id IN (SELECT cus_id FROM customer_profile WHERE mobile1 LIKE '%$mobile%')";
 }
 
-
 // if (!empty($cus_profile_id)) {
 //     $whereClause .= " AND lelc.cus_profile_id = '$cus_profile_id'";
 // }
@@ -60,6 +59,7 @@ $qry = $pdo->query("SELECT lelc.id, lelc.cus_profile_id, lelc.cus_id, lelc.loan_
     JOIN loan_category lc ON lcc.loan_category = lc.id
     JOIN customer_status cs ON lelc.id = cs.loan_calculation_id
     $whereClause ORDER BY lelc.id DESC");
+
 if ($qry->rowCount() > 0) {
     $i = 1;
     while ($row = $qry->fetch(PDO::FETCH_ASSOC)) {
@@ -73,7 +73,7 @@ if ($qry->rowCount() > 0) {
         $response['status'] = $status[$row['status']];
 
         // Calculate loan customer status and store in variable
-        $loanCustomerStatus = loanCustomerStatus($pdo, $row['cus_profile_id'], $i);
+        $loanCustomerStatus = loanCustomerStatus($pdo, $row['cus_profile_id'], $statusMap);
         $response['sub_status'] = $loanCustomerStatus;
 
         $response['info'] = "<div class='dropdown'>
@@ -85,13 +85,14 @@ if ($qry->rowCount() > 0) {
         $response['info'] .=  "  <a href='#' class='loan-calculation' value='" . $row['id'] . "'>Loan Calculation</a>";
         $response['info'] .=  " <a href='#' class='documentation' value='" . $row['cus_profile_id'] . "'>Documentation</a>";
 
-        if ($row['status'] >= 8 && !in_array($row['status'], [13, 14, 15,16,17])) {
+        if ($row['status'] >= 8 && !in_array($row['status'], [13, 14, 15, 16, 17])) {
             $response['info'] .= " <a href='#' class='closed-remark' value='" . $row['cus_profile_id'] . "'>Remark View</a>";
         }
 
         if ($row['status'] == '10' || $row['status'] == '11') {
             $response['info'] .=  " <a href='#' class='noc-summary' value='" . $row['cus_profile_id'] . "'>Noc Summary</a>";
         }
+
         $response['info'] .=  "  </div> </div>";
 
         if ($row['status'] < 7 || $row['status'] == '13' || $row['status'] == '14') { // Condition: Less than 7 and 13 and 14 
@@ -126,7 +127,7 @@ if ($qry->rowCount() > 0) {
 $pdo = null; // Close Connection
 echo json_encode($loan_list_arr);
 
-function loanCustomerStatus($pdo, $cus_profile_id, $i)
+function loanCustomerStatus($pdo, $cus_profile_id, $statusMap)
 {
     $qry1 = $pdo->query("SELECT lelc.loan_date, cs.status as cs_status, cs.sub_status as sub_sts
     FROM loan_entry_loan_calculation lelc
@@ -138,12 +139,13 @@ function loanCustomerStatus($pdo, $cus_profile_id, $i)
         $cs_status = $row1['cs_status'];
         $sub_sts = $row1['sub_sts'];
         $loan_date = $row1['loan_date'];
-        $pending_sts = isset($_POST["pending_sts"]) ? explode(',', $_POST["pending_sts"]) : [];
-        $od_sts = isset($_POST["od_sts"]) ? explode(',', $_POST["od_sts"]) : [];
-        $due_nil_sts = isset($_POST["due_nil_sts"]) ? explode(',', $_POST["due_nil_sts"]) : [];
-        $bal_amt = isset($_POST["bal_amt"]) ? explode(',', $_POST["bal_amt"]) : [];
+        $flags   = $statusMap[$cus_profile_id] ?? null;
+        $pending = $flags['pending'] ?? null;
+        $od      = $flags['od'] ?? null;
+        $dueNil  = $flags['due_nil'] ?? null;
+        $bal     = $flags['bal'] ?? null;
 
-        $status='';
+        $status = '';
         if ($cs_status == '1' || $cs_status == '2') {
             $status = 'Loan Entry';
         } elseif ($cs_status == '3') {
@@ -155,17 +157,16 @@ function loanCustomerStatus($pdo, $cus_profile_id, $i)
         } elseif ($cs_status == '6') {
             $status = 'Revoke';
         } elseif ($cs_status == '7') {
-            $curdate = date('Y-m-d');
-            if (date('Y-m-d', strtotime($loan_date)) > date('Y-m-d', strtotime($curdate)) && isset($bal_amt[$i - 1]) && $bal_amt[$i - 1] != 0) {
+            if (date('Y-m-d', strtotime($loan_date)) > date('Y-m-d') && $bal !== null && $bal != 0) {
                 $status = 'Current';
             } else {
-                if (isset($pending_sts[$i - 1]) && $pending_sts[$i - 1] == 'true' && isset($od_sts[$i - 1]) && $od_sts[$i - 1] == 'false') {
+                if ($pending == true && $od == false) {
                     $status = 'Pending';
-                } elseif (isset($od_sts[$i - 1]) && $od_sts[$i - 1] == 'true' && isset($due_nil_sts[$i - 1]) && $due_nil_sts[$i - 1] == 'false') {
+                } elseif ($od == true && $dueNil == false) {
                     $status = 'OD';
-                } elseif (isset($due_nil_sts[$i - 1]) && $due_nil_sts[$i - 1] == 'true') {
+                } elseif ($dueNil == true) {
                     $status = 'Due Nil';
-                } elseif (isset($pending_sts[$i - 1]) && $pending_sts[$i - 1] == 'false') {
+                } elseif ($pending == false) {
                     $status = 'Current';
                 }
             }
@@ -202,6 +203,7 @@ function loanCustomerStatus($pdo, $cus_profile_id, $i)
 
     return ''; // Default return value if no conditions match
 }
+
 function moneyFormatIndia($num1)
 {
     if ($num1 < 0) {

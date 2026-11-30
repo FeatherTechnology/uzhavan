@@ -359,7 +359,7 @@ $(function () {
 
 // concern solution list
 function getConcernSolutionTable() {
-    serverSideTable('#concern_solution', '', 'api/concern_solution/concern_solution_list.php');
+    serverSideTable('#concern_solution', '', 'api/concern_solution/concern_solution_list.php','Concern Solution List');
 }
 
 // concern subject
