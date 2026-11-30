@@ -1,12 +1,14 @@
 <?php
 include '../../ajaxconfig.php';
+require_once '../../include/views/money_format_india.php';
+
 @session_start();
 $user_id = $_SESSION['user_id'];
 
 $from_date = $_POST['from_date'];
 $to_date = $_POST['to_date'];
 
-$sub_status = ['' => '', 1 => 'Consider', 2 => 'Waiting List',3 => 'Block List'];
+$sub_status = ['' => '', 1 => 'Consider', 2 => 'Waiting List', 3 => 'Block List'];
 
 $column = array(
     'cs.id',
@@ -21,12 +23,11 @@ $column = array(
     'cp.mobile1',
     'lc.loan_category',
     'lelc.loan_amnt',
-    'lelc.maturity_date', 
-    'cs.closed_date', 
+    'lelc.maturity_date',
+    'cs.closed_date',
     'cs.status',
     'cs.sub_status'
 );
-
 
 $query = "SELECT cs.id, lnc.linename, lelc.loan_id, li.issue_date, cp.cus_id, cp.aadhar_num, cp.cus_name, anc.areaname, bc.branch_name , cp.mobile1, lc.loan_category, lelc.loan_amnt, lelc.maturity_date, cs.closed_date, cs.status, cs.sub_status 
 FROM customer_status cs
@@ -43,7 +44,6 @@ JOIN users u ON FIND_IN_SET(cp.line, u.line)
 JOIN users us ON FIND_IN_SET(lelc.loan_category, us.loan_category)
 WHERE cs.status > 8 AND u.id ='$user_id' AND us.id ='$user_id' AND li.balance_amount = 0 AND cs.closed_date BETWEEN '$from_date' AND '$to_date'";
 
-
 if (isset($_POST['search'])) {
     if ($_POST['search'] != "") {
         $query .= " and (anc.areaname LIKE '%" . $_POST['search'] . "%' OR
@@ -59,6 +59,7 @@ if (isset($_POST['search'])) {
             bc.branch_name LIKE '%" . $_POST['search'] . "%' ) ";
     }
 }
+
 if (isset($_POST['order'])) {
     $query .= " ORDER BY " . $column[$_POST['order']['0']['column']] . ' ' . $_POST['order']['0']['dir'];
 } else {
@@ -84,6 +85,7 @@ $result = $statement->fetchAll();
 
 $data = array();
 $sno = 1;
+
 foreach ($result as $row) {
     $sub_array   = array();
     $sub_array[] = $sno;
@@ -106,40 +108,10 @@ foreach ($result as $row) {
     $sno = $sno + 1;
 }
 
-function count_all_data($pdo)
-{
-    $query = "SELECT id FROM customer_status where status > 8 ";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->rowCount();
-}
-
 $output = array(
     'draw' => intval($_POST['draw']),
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );
 
 echo json_encode($output);
-function moneyFormatIndia($num)
-{
-    $explrestunits = "";
-    if (strlen($num) > 3) {
-        $lastthree = substr($num, strlen($num) - 3, strlen($num));
-        $restunits = substr($num, 0, strlen($num) - 3);
-        $restunits = (strlen($restunits) % 2 == 1) ? "0" . $restunits : $restunits;
-        $expunit = str_split($restunits, 2);
-        for ($i = 0; $i < sizeof($expunit); $i++) {
-            if ($i == 0) {
-                $explrestunits .= (int)$expunit[$i] . ",";
-            } else {
-                $explrestunits .= $expunit[$i] . ",";
-            }
-        }
-        $thecash = $explrestunits . $lastthree;
-    } else {
-        $thecash = $num;
-    }
-    return $thecash;
-}

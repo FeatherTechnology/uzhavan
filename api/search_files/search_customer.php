@@ -1,4 +1,5 @@
 <?php
+
 require '../../ajaxconfig.php';
 
 $search_list_arr = array();
@@ -8,18 +9,18 @@ $aadhar_num = $_POST['aadhar_num'] ?? '';
 $cus_name = $_POST['cus_name'] ?? '';
 $area = $_POST['area'] ?? '';
 $mobile = $_POST['mobile'] ?? '';
+$loan_id = $_POST['loan_id'] ?? '';
 
 // Customer query
-$sql = "SELECT cp.cus_id, cp.aadhar_num, cp.cus_name, anc.areaname AS area, lnc.linename, bc.branch_name, cp.mobile1
+$sql = "SELECT cp.cus_id, cp.aadhar_num, cp.cus_name, anc.areaname AS area, lnc.linename, bc.branch_name, cp.mobile1, cp.mobile2, lelc.loan_id
         FROM customer_profile cp 
         LEFT JOIN line_name_creation lnc ON cp.line = lnc.id
         LEFT JOIN area_name_creation anc ON cp.area = anc.id
         LEFT JOIN area_creation ac ON cp.line = ac.line_id
         LEFT JOIN branch_creation bc ON ac.branch_id = bc.id
+        LEFT JOIN loan_entry_loan_calculation lelc ON lelc.cus_profile_id = cp.id
         INNER JOIN (SELECT MAX(id) as max_id FROM customer_profile GROUP BY cus_id) latest ON cp.id = latest.max_id 
         WHERE 1=1";
-
-
 
 // Conditions
 $conditions = [];
@@ -66,6 +67,11 @@ if (!empty($area)) {
     $customer_params[':cus_area'] = '%' . $area . '%';
 }
 
+if (!empty($loan_id)) {
+    $conditions[] = "lelc.loan_id = :loan_id";
+    $customer_params[':loan_id'] = $loan_id;
+}
+
 // Apply conditions
 if (!empty($conditions)) {
     $sql .= " AND (" . implode(" OR ", $conditions) . ")";
@@ -86,7 +92,7 @@ if ($stmt->rowCount() > 0) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $row['sno'] = $i++;
         $row['action'] = "<div class='dropdown'>
-            <button class='btn btn-outline-secondary'><i class='fa'>&#xf107;</i></button>
+            <button type='button' class='btn btn-outline-secondary'><i class='fa'>&#xf107;</i></button>
             <div class='dropdown-content'>
                 <a href='#' class='view_customer' value='" . $row['cus_id'] . "'>View</a>
             </div>

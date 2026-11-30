@@ -237,19 +237,9 @@ foreach ($result as $row) {
     ];
 }
 
-// Helper to count all data
-function count_all_data($pdo)
-{
-    $query = "SELECT COUNT(*) FROM customer_status where status = 7";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->fetchColumn();
-}
-
 // Output
 $output = [
     'draw' => isset($_POST['draw']) ? intval($_POST['draw']) : 0,
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row, // make sure $number_filter_row is defined above
     'data' => $data
 ];

@@ -74,13 +74,7 @@ foreach ($result as $row) {
 
     $data[] = $sub_array;
 }
-function count_all_data($pdo)
-{
-    $query = "SELECT COUNT(*) FROM customer_data";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->fetchColumn();
-}
+
 function moneyFormatIndia($num1)
 {
     if ($num1 < 0) {
@@ -115,7 +109,6 @@ function moneyFormatIndia($num1)
 
 $output = array(
     'draw' => isset($_POST['draw']) ? intval($_POST['draw']) : 0,
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

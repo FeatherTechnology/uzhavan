@@ -231,7 +231,7 @@ $(function () {
 });
 
 function getClosedListTable() {
-    serverSideTable('#closed_list_table', '', 'api/closed_files/close_list_table.php');
+    serverSideTable('#closed_list_table', '', 'api/closed_files/close_list_table.php','Closed List');
 }
 // function moveToNext(cus_id, cus_sts) {
 //     $.post('api/closed_files/close_move_to_next.php', { cus_id, cus_sts }, function (response) {
@@ -288,7 +288,7 @@ function getClosedLoanList(cus_id) {
             'action'
         ];
         appendDataToTable('#close_loan_table', response, columnMapping);
-        setdtable('#close_loan_table');
+        setdtable('#close_loan_table',"Closed List");
         //Dropdown in List Screen
         setDropdownScripts();
     }, 'json');
@@ -372,7 +372,7 @@ function commitmentChartList(cp_id) {
         ];
 
         appendDataToTable('#commitment_chart_table', response, commitmentColumns);
-        setdtable('#commitment_chart_table');
+        setdtable('#commitment_chart_table',"Commitment Chart List");
 
     }, 'json');
 }
@@ -421,7 +421,7 @@ function getFeedBackInfoTable(cus_id) {
             'cus_remark'
         ];
         appendDataToTable('#feedbackListTable', response, columnMapping);
-        setdtable('#feedbackListTable');
+        setdtable('#feedbackListTable',"Feedback List");
     }, 'json')
 }
 function getLoanSummaryTable() {
@@ -436,7 +436,7 @@ function getLoanSummaryTable() {
             'action'
         ];
         appendDataToTable('#feedbackTable', response, columnMapping);
-        setdtable('#feedbackTable');
+        setdtable('#feedbackTable',"Loan Summary Creation List");
         $('#feedback_form input').css('border', '1px solid #cecece');
         $('#feedback_form select').css('border', '1px solid #cecece');
         $('#feedback_form input').val('');
@@ -459,7 +459,7 @@ function getLoanSummaryInfoTable(cus_profile_id) {
             'feedback_remark',
         ];
         appendDataToTable('#feedbackInfoTable', response, columnMapping);
-        setdtable('#feedbackInfoTable');
+        setdtable('#feedbackInfoTable',"Loan Summary Chart List");
 
     }, 'json')
 }

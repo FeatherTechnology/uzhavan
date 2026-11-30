@@ -128,17 +128,8 @@ foreach ($result as $row) {
     $sno = $sno + 1;
 }
 
-function count_all_data($pdo)
-{
-    $query = "SELECT id FROM expenses";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->rowCount();
-}
-
 $output = array(
     'draw' => intval($_POST['draw']),
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

@@ -471,12 +471,12 @@ function getSearchTable(data) {
             'action'
         ];
         appendDataToTable('#search_table', response.customer_data, columnMapping);
-        setdtable('#search_table');
+        setdtable('#search_table',"Search List");
         setDropdownScripts();
     } else {
         // Clear table if no data
         appendDataToTable('#search_table', [], []);
-        setdtable('#search_table');
+        setdtable('#search_table',"Search List");
     }
 }
 
@@ -493,32 +493,44 @@ function getSearchFamTable(data) {
             'cus_id'
         ];
         appendDataToTable('#fam_search_table', response.family_data, columnMapping);
-        setdtable('#fam_search_table');
+        setdtable('#fam_search_table',"Family List");
         setDropdownScripts();
     } else {
         appendDataToTable('#fam_search_table', [], []);
-        setdtable('#fam_search_table');
+        setdtable('#fam_search_table',"Family List");
     }
 }
 
-function getLoanTable(cus_id, aadhar_num, cus_name, area, mobile, pending_sts, od_sts, due_nil_sts, balAmnt) {
-    $.post('api/search_files/search_loan.php', { cus_id, aadhar_num, cus_name, area, mobile, pending_sts, od_sts, due_nil_sts, balAmnt }, function (response) {
-        var columnMapping = [
-            'sno',
-            'loan_date',
-            'loan_id',
-            'loan_category',
-            'loan_amount',
-            'status',
-            'sub_status',
-            'info',
-            'charts'
-        ];
-        appendDataToTable('#status_table', response, columnMapping);
-        setdtable('#status_table');
-        //Dropdown in List Screen
-        setDropdownScripts();
-    }, 'json');
+function getLoanTable(cus_id, aadhar_num, cus_name, area, mobile, statusMap) {
+  $.post(
+    "api/search_files/search_loan.php",
+    {
+      cus_id,
+      aadhar_num,
+      cus_name,
+      area,
+      mobile,
+      status_map: JSON.stringify(statusMap),
+    },
+    function (response) {
+      var columnMapping = [
+        "sno",
+        "loan_date",
+        "loan_id",
+        "loan_category",
+        "loan_amount",
+        "status",
+        "sub_status",
+        "info",
+        "charts",
+      ];
+      appendDataToTable("#status_table", response, columnMapping);
+      setdtable("#status_table","Customer Status List");
+      //Dropdown in List Screen
+      setDropdownScripts();
+    },
+    "json",
+  );
 }
 
 function closeChartsModal() {
@@ -575,44 +587,31 @@ function fineChartList(cp_id) {
 }
 
 function OnLoadFunctions(cus_id, aadhar_num, cus_name, area, mobile) {
-    //To get loan sub Status
-    var pending_arr = [];
-    var od_arr = [];
-    var due_nil_arr = [];
-    var balAmnt = [];
-    $.ajax({
-        url: 'api/collection_files/resetCustomerStatus.php',
-        data: { 'cus_id': cus_id },
-        dataType: 'json',
-        type: 'post',
-        cache: false,
-        success: function (response) {
-            if (response.follow_cus_sts != null) {
-                for (var i = 0; i < response['pending_customer'].length; i++) {
-                    pending_arr[i] = response['pending_customer'][i]
-                    od_arr[i] = response['od_customer'][i]
-                    due_nil_arr[i] = response['due_nil_customer'][i]
-                    balAmnt[i] = response['balAmnt'][i]
-                }
-                var pending_sts = pending_arr.join(',');
-                $('#pending_sts').val(pending_sts);
-                var od_sts = od_arr.join(',');
-                $('#od_sts').val(od_sts);
-                var due_nil_sts = due_nil_arr.join(',');
-                $('#due_nil_sts').val(due_nil_sts);
-                balAmnt = balAmnt.join(',');
-            }
+  var statusMap = {};
+  $.ajax({
+    url: "api/collection_files/resetCustomerStatus.php",
+    data: { cus_id: cus_id },
+    dataType: "json",
+    type: "post",
+    cache: false,
+    success: function (response) {
+      if (response.follow_cus_sts != null) {
+        for (var i = 0; i < response["pending_customer"].length; i++) {
+          statusMap[response["cp_id"][i]] = {
+            pending: response["pending_customer"][i],
+            od: response["od_customer"][i],
+            due_nil: response["due_nil_customer"][i],
+            bal: response["balAmnt"][i],
+          };
         }
-    }).then(function () {
-        showOverlay();//loader start
-        var pending_sts = $('#pending_sts').val()
-        var od_sts = $('#od_sts').val()
-        var due_nil_sts = $('#due_nil_sts').val()
-        var bal_amt = balAmnt;
-        getLoanTable(cus_id, aadhar_num, cus_name, area, mobile, pending_sts, od_sts, due_nil_sts, balAmnt)
-        hideOverlay();//loader stop
-    });
-}//Auto Load function END
+      }
+    },
+  }).then(function () {
+    showOverlay();
+    getLoanTable(cus_id, aadhar_num, cus_name, area, mobile, statusMap);
+    hideOverlay();
+  });
+}
 
 /////////////////////////////////////////////////////////////////////////customer profile//////////////////////////////////////////////
 function getFamilyInfoTable() {
@@ -630,7 +629,7 @@ function getFamilyInfoTable() {
             'fam_mobile',
         ];
         appendDataToTable('#fam_info_table', response, columnMapping);
-        setdtable('#fam_info_table');
+        setdtable('#fam_info_table',"Family List");
     }, 'json')
 }
 function getPropertyInfoTable() {
@@ -645,7 +644,7 @@ function getPropertyInfoTable() {
             'fam_relationship',
         ];
         appendDataToTable('#prop_info', response, columnMapping);
-        setdtable('#prop_info');
+        setdtable('#prop_info',"Property List");
     }, 'json')
 }
 function getBankInfoTable() {
@@ -661,7 +660,7 @@ function getBankInfoTable() {
             'ifsc_code',
         ];
         appendDataToTable('#bank_info', response, columnMapping);
-        setdtable('#bank_info');
+        setdtable('#bank_info',"Bank List");
     }, 'json')
 }
 function getKycInfoTable() {
@@ -676,7 +675,7 @@ function getKycInfoTable() {
             'upload',
         ];
         appendDataToTable('#kyc_info', response, columnMapping);
-        setdtable('#kyc_info');
+        setdtable('#kyc_info',"KYC List");
     }, 'json')
 }
 function getFeedBackInfoTable() {
@@ -690,7 +689,7 @@ function getFeedBackInfoTable() {
             'cus_remark'
         ];
         appendDataToTable('#feedbackListTable', response, columnMapping);
-        setdtable('#feedbackListTable');
+        setdtable('#feedbackListTable',"Feedback List");
     }, 'json')
 }
 function getAreaName() {
@@ -932,7 +931,7 @@ function getChequeInfoTable() {
             "upload"
         ]
         appendDataToTable('#cheque_info_table', response, chequeColumn);
-        setdtable('#cheque_info_table');
+        setdtable('#cheque_info_table',"Cheque List");
     }, 'json');
 }
 function getSignedDocInfoTable() {
@@ -951,7 +950,7 @@ function getSignedDocInfoTable() {
             "upload"
         ]
         appendDataToTable('#signDocResetTable', response, signColumn);
-        setdtable('#signDocResetTable');
+        setdtable('#signDocResetTable',"Signed List");
     }, 'json');
 }
 
@@ -970,7 +969,7 @@ function getDocInfoTable() {
             "upload"
         ]
         appendDataToTable('#document_info', response, docColumn);
-        setdtable('#document_info')
+        setdtable('#document_info',"Document List")
     }, 'json');
 }
 function getMortInfoTable() {
@@ -992,7 +991,7 @@ function getMortInfoTable() {
             "upload"
         ]
         appendDataToTable('#mortgage_info', response, mortgageColumn);
-        setdtable('#mortgage_info')
+        setdtable('#mortgage_info',"Mortgage List")
     }, 'json');
 }
 function getEndorsementInfoTable() {
@@ -1012,7 +1011,7 @@ function getEndorsementInfoTable() {
             "upload"
         ]
         appendDataToTable('#endorsement_info', response, endorsementColumn);
-        setdtable('#endorsement_info')
+        setdtable('#endorsement_info',"Endorsement List")
     }, 'json');
 }
 function getGoldInfoTable() {
@@ -1029,7 +1028,7 @@ function getGoldInfoTable() {
             "value"
         ]
         appendDataToTable('#gold_info', response, goldColumn);
-        setdtable('#gold_info')
+        setdtable('#gold_info',"Gold List")
     }, 'json');
 }
 
@@ -1316,7 +1315,7 @@ function getDocNeedTable(cusProfileId) {
             "document_name",
         ]
         appendDataToTable('#doc_need_table', response, loanCategoryColumn);
-        setdtable('#doc_need_table')
+        setdtable('#doc_need_table',"Document List");
     }, 'json');
 }
 
@@ -1405,7 +1404,7 @@ function getSignedDocList(cp_id) {
             'sno', 'doc_name', 'sign_type', 'holder_name', 'upload', 'date_of_noc', 'noc_member', 'noc_relationship', 'action'
         ];
         appendDataToTable('#noc_sign_doc_table', response, nocSignedColumns);
-        setdtable('#noc_sign_doc_table');
+        setdtable('#noc_sign_doc_table',"Signed List");
     }, 'json');
 }
 function getChequeList(cp_id) {
@@ -1426,7 +1425,7 @@ function getChequeList(cp_id) {
             'action'
         ];
         appendDataToTable('#noc_cheque_list_table', response, nocChequeColumns);
-        setdtable('#noc_cheque_list_table');
+        setdtable('#noc_cheque_list_table',"Cheque List");
 
     }, 'json');
 }
@@ -1450,7 +1449,7 @@ function getMortgageList(cp_id) {
             'action'
         ];
         appendDataToTable('#noc_mortgage_list_table', response, nocMortgageColumns);
-        setdtable('#noc_mortgage_list_table');
+        setdtable('#noc_mortgage_list_table',"Mortgage List");
     }, 'json');
 }
 
@@ -1473,7 +1472,7 @@ function getEndorsementList(cp_id) {
             'action'
         ];
         appendDataToTable('#noc_endorsement_list_table', response, nocEndorseColumns);
-        setdtable('#noc_endorsement_list_table');
+        setdtable('#noc_endorsement_list_table',"Endorsement List");
     }, 'json');
 }
 
@@ -1494,7 +1493,7 @@ function getOtherDocumentList(cp_id) {
             'action'
         ];
         appendDataToTable('#noc_document_list_table', response, nocDocInfoColumns);
-        setdtable('#noc_document_list_table');
+        setdtable('#noc_document_list_table',"Document List");
     }, 'json');
 }
 function getGoldList(cp_id) {
@@ -1507,7 +1506,7 @@ function getGoldList(cp_id) {
             'noc_member', 'noc_relationship', 'action'
         ];
         appendDataToTable('#noc_gold_list_table', response, nocGoldColumns);
-        setdtable('#noc_gold_list_table');
+        setdtable('#noc_gold_list_table',"Gold List");
     }, 'json');
 }
 

@@ -11,10 +11,14 @@ $to_date = $_POST['params']['to_date'];
 $statusLabels = [
     '3' => 'In Approval',
     '4' => 'In Loan Issue',
+    '5' => 'Cancel In Approval',
+    '6' => 'Revoke In Approval',
     '7' => 'Present',
     '8' => 'In Closed',
     '10' => 'Closed',
     '12' => 'NOC - Removed',
+    '13' => 'Cancel In Loan Issue',
+    '14' => 'Revoke In Loan Issue',
     '15' => 'Error - Collection',
     '16' => 'Legal - Collection',
     '17' => 'NIP - Collection'
@@ -59,7 +63,7 @@ JOIN users u ON FIND_IN_SET(cp.line, u.line)
 JOIN users us ON FIND_IN_SET(lelc.loan_category, us.loan_category)
 LEFT JOIN users creator ON lelc.insert_login_id = creator.id
 LEFT JOIN role r ON creator.role = r.id
-WHERE u.id ='$user_id' AND us.id ='$user_id' AND lelc.created_on BETWEEN '$from_date' AND '$to_date' AND cs.status >=3 AND cs.status NOT IN(5,6,13,14)";
+WHERE u.id ='$user_id' AND us.id ='$user_id' AND lelc.created_on BETWEEN '$from_date' AND '$to_date' AND cs.status >=3";
 
 if (isset($_POST['search'])) {
     if ($_POST['search'] != "") {
@@ -133,17 +137,8 @@ foreach ($result as $row) {
     $data[] = $sub_array;
 }
 
-function count_all_data($pdo)
-{
-    $query = "SELECT COUNT(*) FROM loan_entry_loan_calculation";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->fetchColumn();
-}
-
 $output = array(
     'draw' => isset($_POST['draw']) ? intval($_POST['draw']) : 0,
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

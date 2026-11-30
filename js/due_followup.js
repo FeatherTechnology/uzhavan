@@ -576,7 +576,7 @@ function OnLoadFunctions(cusSts, comm_date, branch, line, loan_cat) {
     // Reset saved page ONLY when loading/changing filters
     localStorage.removeItem('due_followup_table_currentPage');
 
-    serverSideTable('#due_followup_table', params, 'api/due_followup/due_followup_data.php');
+    serverSideTable('#due_followup_table', params, 'api/due_followup/due_followup_data.php','Due Followup List');
     // Run after every draw (first load, pagination, search, sort)
     $('#due_followup_table').on('draw.dt', function () {
         promotionChartColor('due_followup_table', 14);
@@ -602,7 +602,7 @@ function getLoanListTable(cus_id) {
             'action'
         ];
         appendDataToTable('#loan_list_table', response, columnMapping);
-        setdtable('#loan_list_table');
+        setdtable('#loan_list_table',"Loan List");
         //Dropdown in List Screen
         setDropdownScripts();
     }, 'json');
@@ -676,7 +676,7 @@ function commitmentChartList(cp_id) {
         ];
 
         appendDataToTable('#commitment_chart_table', response, commitmentColumns);
-        setdtable('#commitment_chart_table');
+        setdtable('#commitment_chart_table',"Commitment Chart List");
 
     }, 'json');
 }
@@ -703,7 +703,7 @@ function getFamilyInfoTable() {
             'fam_mobile',
         ];
         appendDataToTable('#fam_info_table', response, columnMapping);
-        setdtable('#fam_info_table');
+        setdtable('#fam_info_table',"Family List");
     }, 'json')
 }
 function getPropertyInfoTable() {
@@ -718,7 +718,7 @@ function getPropertyInfoTable() {
             'fam_relationship',
         ];
         appendDataToTable('#prop_info', response, columnMapping);
-        setdtable('#prop_info');
+        setdtable('#prop_info',"Property List");
     }, 'json')
 }
 function getBankInfoTable() {
@@ -734,7 +734,7 @@ function getBankInfoTable() {
             'ifsc_code',
         ];
         appendDataToTable('#bank_info', response, columnMapping);
-        setdtable('#bank_info');
+        setdtable('#bank_info',"Bank List");
     }, 'json')
 }
 function getKycInfoTable() {
@@ -749,7 +749,7 @@ function getKycInfoTable() {
             'upload',
         ];
         appendDataToTable('#kyc_info', response, columnMapping);
-        setdtable('#kyc_info');
+        setdtable('#kyc_info',"KYC List");
     }, 'json')
 }
 function getFeedBackInfoTable() {
@@ -763,7 +763,7 @@ function getFeedBackInfoTable() {
             'cus_remark'
         ];
         appendDataToTable('#feedbackListTable', response, columnMapping);
-        setdtable('#feedbackListTable');
+        setdtable('#feedbackListTable',"Feedback List");
     }, 'json')
 }
 function getAreaName() {
@@ -1007,7 +1007,7 @@ function getChequeInfoTable() {
             "upload"
         ]
         appendDataToTable('#cheque_info_table', response, chequeColumn);
-        setdtable('#cheque_info_table');
+        setdtable('#cheque_info_table',"Cheque List");
     }, 'json');
 }
 function getSignedDocInfoTable() {
@@ -1026,7 +1026,7 @@ function getSignedDocInfoTable() {
             "upload"
         ]
         appendDataToTable('#signDocResetTable', response, signColumn);
-        setdtable('#signDocResetTable');
+        setdtable('#signDocResetTable',"Signed List");
     }, 'json');
 }
 
@@ -1045,7 +1045,7 @@ function getDocInfoTable() {
             "upload"
         ]
         appendDataToTable('#document_info', response, docColumn);
-        setdtable('#document_info')
+        setdtable('#document_info',"Document List")
     }, 'json');
 }
 function getMortInfoTable() {
@@ -1067,7 +1067,7 @@ function getMortInfoTable() {
             "upload"
         ]
         appendDataToTable('#mortgage_info', response, mortgageColumn);
-        setdtable('#mortgage_info')
+        setdtable('#mortgage_info',"Mortgage List")
     }, 'json');
 }
 function getEndorsementInfoTable() {
@@ -1087,7 +1087,7 @@ function getEndorsementInfoTable() {
             "upload"
         ]
         appendDataToTable('#endorsement_info', response, endorsementColumn);
-        setdtable('#endorsement_info')
+        setdtable('#endorsement_info',"Endorsement List")
     }, 'json');
 }
 function getGoldInfoTable() {
@@ -1104,7 +1104,7 @@ function getGoldInfoTable() {
             "value"
         ]
         appendDataToTable('#gold_info', response, goldColumn);
-        setdtable('#gold_info')
+        setdtable('#gold_info',"Gold List")
     }, 'json');
 }
 /////////////////////////////////////Documentation End ///////////////////////////////////////////
@@ -1317,7 +1317,7 @@ function getLoanHistoryTable(cus_id) {
 
         ];
         appendDataToTable('#loan_history_table', response, columnMapping);
-        setdtable('#loan_history_table');
+        setdtable('#loan_history_table',"Loan History List");
         //Dropdown in List Screen
         setDropdownScripts();
     }, 'json');
@@ -1340,7 +1340,7 @@ function getDocumentHistoryTable(cus_id) {
 
         ];
         appendDataToTable('#doc_history_table', response, columnMapping);
-        setdtable('#doc_history_table');
+        setdtable('#doc_history_table',"Document History List");
         //Dropdown in List Screen
         setDropdownScripts();
     }, 'json');

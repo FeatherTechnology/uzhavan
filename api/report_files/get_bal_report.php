@@ -5,6 +5,10 @@ $user_id = $_SESSION['user_id'];
 
 $to_date = $_POST['to_date'];
 
+$to_date_dt = new DateTime($to_date);
+$to_date_time = strtotime($to_date);
+$to_date_ym = $to_date_dt->format('Y-m');
+
 $column = [
     'li.id',
     'lnc.linename',
@@ -31,7 +35,7 @@ $column = [
     'li.id',
 ];
 
-$query = "SELECT li.id, lnc.linename, lelc.loan_id, li.issue_date, lelc.maturity_date, cp.cus_id, cp.aadhar_num, cp.cus_name, anc.areaname, bc.branch_name, cp.mobile1, lc.loan_category, ac.agent_name, lelc.loan_amnt, lelc.due_amnt, lelc.due_period, lelc.total_amnt, lelc.principal_amnt, lelc.interest_amnt,lelc.due_type, cs.status, c.due_amt_track, c.princ_amt_track, c.int_amt_track, c.pre_close_waiver , cs.coll_status
+$query = "SELECT li.id, lnc.linename, lelc.loan_id, li.issue_date, lelc.maturity_date, cp.cus_id, cp.aadhar_num, cp.cus_name, anc.areaname, bc.branch_name, cp.mobile1, lc.loan_category, ac.agent_name, lelc.loan_amnt, lelc.due_amnt, lelc.due_period, lelc.total_amnt, lelc.principal_amnt, lelc.interest_amnt,lelc.due_type, cs.status, c.due_amt_track, c.princ_amt_track, c.int_amt_track, c.pre_close_waiver , lelc.due_startdate, lelc.scheme_due_method,lelc.due_method
 FROM loan_issue li  
 JOIN customer_profile cp ON li.cus_profile_id = cp.id
 JOIN loan_entry_loan_calculation lelc ON li.cus_profile_id = lelc.cus_profile_id
@@ -125,6 +129,198 @@ foreach ($result as $row) {
 
     $bal_due = round($balance_amt / $row['due_amnt'], 1);
 
+
+    $start_date = new DateTime($row['due_startdate']);
+    $maturity_dt = new DateTime($row['maturity_date']);
+
+    $due_method = $row['due_method'];
+    $scheme_due_method = $row['scheme_due_method'];
+
+    $months = 0;
+    $pending_month = 0;
+    $od_months = 0;
+
+    // Check whether maturity date has passed
+    if ($maturity_dt < $to_date_dt) {
+
+        $end_date = $maturity_dt;
+
+        // Calculate OD days
+        $od_diff_days = $maturity_dt->diff($to_date_dt)->days;
+
+        // ---------------- MONTHLY LOGIC ----------------
+        if ($due_method == 'Monthly' || $scheme_due_method == '1') {
+
+            $months = (($end_date->format('Y') - $start_date->format('Y')) * 12)
+                + ($end_date->format('m') - $start_date->format('m')) + 1;
+
+            // Exclude maturity month when to_date is in the same month
+            if ($to_date_dt->format('Y-m') == $maturity_dt->format('Y-m')) {
+                $months -= 1;
+            }
+
+            $pending_month = max(0, $months);
+
+            // Monthly OD
+            $days_in_maturity_month = (int)$maturity_dt->format('t');
+
+            $od_months = round(
+                $od_diff_days / $days_in_maturity_month,
+                2
+            );
+        }
+
+        // ---------------- WEEKLY LOGIC ----------------
+        else if (
+            $due_method != 'Monthly' &&
+            $scheme_due_method != '1' &&
+            $scheme_due_method != '3'
+        ) {
+
+            $diff_days = ($start_date <= $end_date)
+                ? $start_date->diff($end_date)->days
+                : 0;
+
+            $months = ceil($diff_days / 7) + 1;
+
+            $pending_month = $months;
+
+            // Weekly OD
+            $od_months = round($od_diff_days / 7, 2);
+        }
+
+        // ---------------- DAILY LOGIC ----------------
+        else {
+
+            $diff_days = ($start_date <= $end_date)
+                ? $start_date->diff($end_date)->days
+                : 0;
+
+            $months = $diff_days + 1;
+
+            $pending_month = $months;
+
+            // Daily OD
+            $od_months = $od_diff_days;
+        }
+    } else {
+
+        $end_date = $to_date_dt;
+
+        // ---------------- MONTHLY LOGIC ----------------
+        if ($due_method == 'Monthly' || $scheme_due_method == '1') {
+
+            $months = (($end_date->format('Y') - $start_date->format('Y')) * 12)
+                + ($end_date->format('m') - $start_date->format('m')) + 1;
+
+            $pending_month = max(0, $months - 1);
+        }
+
+        // ---------------- WEEKLY LOGIC ----------------
+        else if (
+            $due_method != 'Monthly' &&
+            $scheme_due_method != '1' &&
+            $scheme_due_method != '3'
+        ) {
+
+            if ($end_date < $start_date) {
+                $diff_days = 0;
+                $count = 0;
+            } else {
+                $diff_days = $start_date->diff($end_date)->days;
+                $count = floor($diff_days / 7) + 1;
+            }
+
+            $months = $count;
+
+            $pending_month = max(0, $count - 1);
+        }
+
+        // ---------------- DAILY LOGIC ----------------
+        else {
+
+            $diff_days = ($start_date <= $end_date)
+                ? $start_date->diff($end_date)->days
+                : 0;
+
+            $months = $diff_days + 1;
+
+            $pending_month = max(0, $months - 1);
+        }
+    }
+
+    // ---------------- AMOUNT CALCULATION ----------------
+
+    $due_amt = (float)$row['due_amnt'];
+    $due_amt_track = (float)$row['due_amt_track'];
+
+    $payable_amount = max(
+        0,
+        ($months * $due_amt) - $due_amt_track
+    );
+
+    $pending_amount = max(
+        0,
+        ($pending_month * $due_amt) - $due_amt_track
+    );
+
+    $paid_due = $due_amt > 0
+        ? ($due_amt_track / $due_amt)
+        : 0;
+
+    $balance_due = (float)$row['due_period'] - $paid_due;
+
+    // ---------------- STATUS DETERMINATION ----------------
+
+    $is_monthly = (
+        $due_method == 'Monthly' ||
+        $scheme_due_method == '1'
+    );
+
+    $maturity_ym = $maturity_dt->format('Y-m');
+    $maturity_time = $maturity_dt->getTimestamp();
+
+    if (
+        $payable_amount == 0 &&
+        $pending_amount == 0 &&
+        $balance_amt == 0
+    ) {
+
+        $status = 'Due Nil';
+    } else if (
+        $payable_amount <= $due_amt &&
+        $pending_amount == 0 &&
+        (
+            ($is_monthly && $maturity_ym >= $to_date_ym) ||
+            (!$is_monthly && $maturity_time >= $to_date_time)
+        ) &&
+        $balance_amt != 0
+    ) {
+
+        $status = 'Current';
+    } else if (
+        $pending_amount > 0 &&
+        (
+            ($is_monthly && $maturity_ym >= $to_date_ym) ||
+            (!$is_monthly && $maturity_time >= $to_date_time)
+        )
+    ) {
+
+        $status = 'Pending';
+    } else if (
+        $balance_amt > 0 &&
+        (
+            ($is_monthly && $maturity_ym < $to_date_ym) ||
+            (!$is_monthly && $maturity_time < $to_date_time)
+        )
+    ) {
+
+        $status = 'OD';
+    } else {
+
+        $status = 'No Result';
+    }
+
     $sub_array[] = $sno;
     $sub_array[] = $row['linename'];
     $sub_array[] = $row['loan_id'];
@@ -147,22 +343,13 @@ foreach ($result as $row) {
     $sub_array[] = moneyFormatIndia($response['interest_paid']);
     $sub_array[] = $bal_due;
     $sub_array[] = 'Present';
-    $sub_array[] = $row['coll_status'];
+    $sub_array[] = $status;
     $data[] = $sub_array;
     $sno++;
 }
 
-function count_all_data($pdo)
-{
-    $query = "SELECT id FROM customer_status csts WHERE csts.status >= 7 AND csts.status <=8 ";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->rowCount();
-}
-
 $output = [
     'draw' => intval($_POST['draw']),
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data,
 ];

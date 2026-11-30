@@ -336,7 +336,7 @@ $(document).ready(function () {
                 processData: false,
                 contentType: false,
                 success: function(response) {
-                    if (response == '1') {
+                    if (response == 1) {
                         swalSuccess('Success', 'Bank Info Added Successfully!');
                     } else {
                         swalSuccess('Success', 'Bank Info Updated Successfully!');
@@ -942,7 +942,7 @@ $(function () {
 });
 
 function getcusUpdateTable() {
-    serverSideTable('#cus_update_table', '', 'api/update_customer_files/update_customer_list.php');
+    serverSideTable('#cus_update_table', '', 'api/update_customer_files/update_customer_list.php','Update List');
 }
 
 function swapTableAndCreation() {
@@ -1084,7 +1084,7 @@ function getFamilyInfoTable() {
             'fam_mobile',
         ];
         appendDataToTable('#fam_info_table', response, columnMapping);
-        setdtable('#fam_info_table');
+        setdtable('#fam_info_table',"Family List");
     }, 'json')
 }
 
@@ -1107,7 +1107,7 @@ function getFamilyTable() {
             'action'
         ];
         appendDataToTable('#family_creation_table', response, columnMapping);
-        setdtable('#family_creation_table');
+        setdtable('#family_creation_table',"Family Creation List");
         $('#family_form input').val('');
         $('#family_form input').css('border', '1px solid #cecece');
         $('#family_form select').css('border', '1px solid #cecece');
@@ -1234,7 +1234,7 @@ function getPropertyTable() {
             'action'
         ];
         appendDataToTable('#property_creation_table', response, columnMapping);
-        setdtable('#property_creation_table');
+        setdtable('#property_creation_table',"Property Creation List");
         $('#property_form input').val('');
         $('#property_form input').css('border', '1px solid #cecece');
         $('#property_form select').css('border', '1px solid #cecece');
@@ -1256,7 +1256,7 @@ function getPropertyInfoTable() {
             'fam_relationship',
         ];
         appendDataToTable('#prop_info', response, columnMapping);
-        setdtable('#prop_info');
+        setdtable('#prop_info',"Property list");
     }, 'json')
 }
 
@@ -1335,7 +1335,7 @@ function getBankTable() {
             'action'
         ];
         appendDataToTable('#bank_creation_table', response, columnMapping);
-        setdtable('#bank_creation_table');
+        setdtable('#bank_creation_table',"Bank Creation List");
         $('#bank_form input').val('');
         $('#bank_form input').css('border', '1px solid #cecece');
 
@@ -1356,7 +1356,7 @@ function getBankInfoTable() {
             'upload',
         ];
         appendDataToTable('#bank_info', response, columnMapping);
-        setdtable('#bank_info');
+        setdtable('#bank_info',"Bank List");
     }, 'json')
 }
 function getFeedBackTable() {
@@ -1371,7 +1371,7 @@ function getFeedBackTable() {
             'action'
         ];
         appendDataToTable('#feedback_table', response, columnMapping);
-        setdtable('#feedback_table');
+        setdtable('#feedback_table',"Feedback Creation List");
         $('#feedback_form input').css('border', '1px solid #cecece');
         $('#feedback_form select').css('border', '1px solid #cecece');
         $('#feedback_form input').val('');
@@ -1395,7 +1395,7 @@ function getFeedBackInfoTable() {
             'cus_remark'
         ];
         appendDataToTable('#feedbackListTable', response, columnMapping);
-        setdtable('#feedbackListTable');
+        setdtable('#feedbackListTable',"Feedback List");
     }, 'json')
 }
 
@@ -1428,7 +1428,7 @@ function getKycTable() {
             'action'
         ];
         appendDataToTable('#kyc_creation_table', response, columnMapping);
-        setdtable('#kyc_creation_table');
+        setdtable('#kyc_creation_table',"KYC Creation List");
         $('#kyc_form input').val('');
         $('#kyc_form input').css('border', '1px solid #cecece');
         $('#kyc_form select').css('border', '1px solid #cecece');
@@ -1453,7 +1453,7 @@ function getKycInfoTable() {
             'upload',
         ];
         appendDataToTable('#kyc_info', response, columnMapping);
-        setdtable('#kyc_info');
+        setdtable('#kyc_info',"KYC List");
     }, 'json')
 }
 
@@ -1493,7 +1493,7 @@ function getProofTable() {
             'action'
         ];
         appendDataToTable('#proof_creation_table', response, columnMapping);
-        setdtable('#proof_creation_table');
+        setdtable('#proof_creation_table',"Proof Creation List");
     }, 'json')
 }
 
@@ -2614,66 +2614,59 @@ $(document).ready(function () {
 $(function () {
 });
 
-function getLoanListTable(cus_id, pending_sts, od_sts, due_nil_sts, balAmnt) {
-    // let cus_id = $('#cus_id_upd').val();
-    $.post('api/update_customer_files/update_document_list.php', { cus_id, pending_sts, od_sts, due_nil_sts, balAmnt }, function (response) {
-        var columnMapping = [
-            'sno',
-            'loan_id',
-            'loan_category',
-            'loan_date',
-            'loan_amount',
-            'closed_date',
-            'c_sts',
-            'sub_status',
-            'action'
-        ];
-        appendDataToTable('#loan_list_table', response, columnMapping);
-        setdtable('#loan_list_table');
-        //Dropdown in List Screen
-        setDropdownScripts();
-    }, 'json');
+function getLoanListTable(cus_id, statusMap) {
+  $.post(
+    "api/update_customer_files/update_document_list.php",
+    {
+      cus_id,
+      status_map: JSON.stringify(statusMap),
+    },
+    function (response) {
+      var columnMapping = [
+        "sno",
+        "loan_id",
+        "loan_category",
+        "loan_date",
+        "loan_amount",
+        "closed_date",
+        "c_sts",
+        "sub_status",
+        "action",
+      ];
+      appendDataToTable("#loan_list_table", response, columnMapping);
+      setdtable("#loan_list_table","Loan List");
+      setDropdownScripts();
+    },
+    "json",
+  );
 }
 
 function OnLoadFunctions(cus_id) {
-    //To get loan sub Status
-    var pending_arr = [];
-    var od_arr = [];
-    var due_nil_arr = [];
-    var balAmnt = [];
-    $.ajax({
-        url: 'api/collection_files/resetCustomerStatus.php',
-        data: { 'cus_id': cus_id },
-        dataType: 'json',
-        type: 'post',
-        cache: false,
-        success: function (response) {
-            if (response.follow_cus_sts != null) {
-                for (var i = 0; i < response['pending_customer'].length; i++) {
-                    pending_arr[i] = response['pending_customer'][i]
-                    od_arr[i] = response['od_customer'][i]
-                    due_nil_arr[i] = response['due_nil_customer'][i]
-                    balAmnt[i] = response['balAmnt'][i]
-                }
-                var pending_sts = pending_arr.join(',');
-                $('#pending_sts').val(pending_sts);
-                var od_sts = od_arr.join(',');
-                $('#od_sts').val(od_sts);
-                var due_nil_sts = due_nil_arr.join(',');
-                $('#due_nil_sts').val(due_nil_sts);
-                balAmnt = balAmnt.join(',');
-            }
+  var statusMap = {};
+  $.ajax({
+    url: "api/collection_files/resetCustomerStatus.php",
+    data: { cus_id: cus_id },
+    dataType: "json",
+    type: "post",
+    cache: false,
+    success: function (response) {
+      if (response.follow_cus_sts != null) {
+        for (var i = 0; i < response["pending_customer"].length; i++) {
+          statusMap[response["cp_id"][i]] = {
+            pending: response["pending_customer"][i],
+            od: response["od_customer"][i],
+            due_nil: response["due_nil_customer"][i],
+            bal: response["balAmnt"][i],
+          };
         }
-    }).then(function () {
-        showOverlay();//loader start
-        var pending_sts = $('#pending_sts').val()
-        var od_sts = $('#od_sts').val()
-        var due_nil_sts = $('#due_nil_sts').val()
-        getLoanListTable(cus_id, pending_sts, od_sts, due_nil_sts, balAmnt)
-        hideOverlay();//loader stop
-    });
-}//Auto Load function END
-
+      }
+    },
+  }).then(function () {
+    showOverlay();
+    getLoanListTable(cus_id, statusMap);
+    hideOverlay();
+  });
+}
 
 function getFamilyMember(optn, selector) {
     return new Promise((resolve, reject) => {
@@ -2745,7 +2738,7 @@ function getChequeCreationTable() {
             "action"
         ]
         appendDataToTable('#cheque_creation_table', response, chequeColumn);
-        setdtable('#cheque_creation_table');
+        setdtable('#cheque_creation_table',"Cheque Creation List");
     }, 'json');
 }
 
@@ -2769,7 +2762,7 @@ function getChequeInfoTable() {
             "info"
         ]
         appendDataToTable('#cheque_info_table', response, chequeColumn);
-        setdtable('#cheque_info_table');
+        setdtable('#cheque_info_table',"Cheque List");
         setTempDocumentEvents();
     }, 'json');
 }
@@ -2797,7 +2790,7 @@ function getSignedDocTable() {
             "action"
         ]
         appendDataToTable('#singnedTable', response, signColumn);
-        setdtable('#singnedTable');
+        setdtable('#singnedTable',"Signed Creation List");
         $("#sign_type").val("");
         $("#cus_name_div").hide();
         $("#signType_cus_name").val('');
@@ -2831,7 +2824,7 @@ function getSignedDocInfoTable() {
             "info"
         ]
         appendDataToTable('#signDocResetTable', response, signColumn);
-        setdtable('#signDocResetTable');
+        setdtable('#signDocResetTable',"Signed List");
         setTempDocumentEvents();
     }, 'json');
 }
@@ -2859,7 +2852,7 @@ function getDocCreationTable() {
             "action"
         ]
         appendDataToTable('#doc_creation_table', response, docInfoColumn);
-        setdtable('#doc_creation_table')
+        setdtable('#doc_creation_table',"Document Creation List");
     }, 'json');
 }
 
@@ -2885,7 +2878,7 @@ function getDocInfoTable() {
             "info"
         ]
         appendDataToTable('#document_info', response, docColumn);
-        setdtable('#document_info');
+        setdtable('#document_info',"Document List");
         setTempDocumentEvents();
     }, 'json');
 }
@@ -2922,7 +2915,7 @@ function getMortCreationTable() {
             "action"
         ]
         appendDataToTable('#mortgage_creation_table', response, mortInfoColumn);
-        setdtable('#mortgage_creation_table')
+        setdtable('#mortgage_creation_table',"Mortgage Creation List");
     }, 'json');
 }
 
@@ -2948,7 +2941,7 @@ function getMortInfoTable() {
             "info"
         ]
         appendDataToTable('#mortgage_info', response, mortgageColumn);
-        setdtable('#mortgage_info');
+        setdtable('#mortgage_info',"Mortgage List");
         setTempDocumentEvents();
     }, 'json');
 }
@@ -2983,7 +2976,7 @@ function getEndorsementCreationTable() {
             "action"
         ]
         appendDataToTable('#endorsement_creation_table', response, endorsementInfoColumn);
-        setdtable('#endorsement_creation_table')
+        setdtable('#endorsement_creation_table',"Endorsement Creation List");
     }, 'json');
 }
 
@@ -3007,7 +3000,7 @@ function getEndorsementInfoTable() {
             "info"
         ]
         appendDataToTable('#endorsement_info', response, endorsementColumn);
-        setdtable('#endorsement_info');
+        setdtable('#endorsement_info',"Endorsement List");
         setTempDocumentEvents();
     }, 'json');
 }
@@ -3039,7 +3032,7 @@ function getGoldCreationTable() {
             "action"
         ]
         appendDataToTable('#gold_creation_table', response, goldInfoColumn);
-        setdtable('#gold_creation_table')
+        setdtable('#gold_creation_table',"Gold Creation List");
     }, 'json');
 }
 
@@ -3058,7 +3051,7 @@ function getGoldInfoTable() {
             "value"
         ]
         appendDataToTable('#gold_info', response, goldColumn);
-        setdtable('#gold_info')
+        setdtable('#gold_info',"Gold List")
     }, 'json');
 }
 
@@ -3281,7 +3274,7 @@ function getFeedBackLabelList() {
             'action'
         ];
         appendDataToTable('#cus_feedbackListTable', response, columnMapping);
-        setdtable('#cus_feedbackListTable');
+        setdtable('#cus_feedbackListTable',"Feedback Creation List");
         
     }, 'json')
 }

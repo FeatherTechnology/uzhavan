@@ -322,7 +322,7 @@ $(function () {
 
 //concern creation list
 function getConcernCreationTable() {
-    serverSideTable('#concern_create', '', 'api/concern_creation_files/con_creation_list.php');
+    serverSideTable('#concern_create', '', 'api/concern_creation_files/con_creation_list.php','Concern List');
 }
 
 function swapTableAndCreation() {

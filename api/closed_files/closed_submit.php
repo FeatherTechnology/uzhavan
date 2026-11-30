@@ -8,7 +8,7 @@ $sub_status = $_POST['sub_status'];
 $closed_Sts_consider = $_POST['closed_Sts_consider'];
 $remark = $_POST['remark'];
 
-$qry = $pdo->query("UPDATE `customer_status` SET `status`='10',`sub_status`='$sub_status',`closed_consider_sts`='$closed_Sts_consider',`closed_date`=now(),`remark`='$remark',`update_login_id`='$user_id',`updated_on`=now() WHERE `cus_profile_id`='$cus_profile_id' ");
+$qry = $pdo->query("UPDATE `customer_status` SET `status`='10', `sub_status`='$sub_status', `closed_consider_sts`='$closed_Sts_consider', `closed_date`=now(),`closed_login_id`='$user_id', `remark`='$remark', `update_login_id`='$user_id', `updated_on`=now() WHERE `cus_profile_id`='$cus_profile_id' ");
 if ($qry) {
     $result = 1; //success
 } else {

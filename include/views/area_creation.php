@@ -7,7 +7,7 @@
         </div></br>
         <!----------------------------- CARD START  AREA CREATION TABLE ------------------------------>
         <div class="card wow area_table_content">
-            <div class="card-body">
+            <div class="card-body" style="overflow-x: auto;">
                 <div class="row">
                     <div class="col-12">
                         <table id="area_creation_table" class="table custom-table">
@@ -65,7 +65,7 @@
                                             <button type="button" class="btn btn-primary modalBtnCss" id="line_modal_btn" onclick="getLineNameTable()"><span class="icon-add"></span></button>
                                         </div>
                                     </div>
-                                       <div class="col-md-3 col-sm-4"></div>
+                                    <div class="col-md-3 col-sm-4"></div>
                                     <div class="col-md-3 col-sm-4">
                                         <div class="form-group">
                                             <label for="area_name">Area Name</label><span class="text-danger">*</span>

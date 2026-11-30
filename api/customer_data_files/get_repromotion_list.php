@@ -166,17 +166,8 @@ while ($row = $sql->fetch()) {
     $sno++;
 }
 
-function count_all_data($pdo)
-{
-    $query = "SELECT cs.cus_id FROM customer_status cs WHERE cs.status IN (5,6.13,14)";
-    $statement = $pdo->prepare($query);
-    $statement->execute();
-    return $statement->rowCount();
-}
-
 $output = array(
     'draw' => intval($_POST['draw']),
-    'recordsTotal' => count_all_data($pdo),
     'recordsFiltered' => $number_filter_row,
     'data' => $data
 );

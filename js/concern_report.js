@@ -17,7 +17,7 @@ $(document).ready(function () {
             'to_date': $('#to_date').val()
         };
         if (from_date != '' && to_date != '') {
-            serverSideTable('#concern_report_table', data, 'api/report_files/get_concern_report.php');
+            serverSideTable('#concern_report_table', data, 'api/report_files/get_concern_report.php','concern Report');
         }
         else {
             swalError('Please Fill Dates!', 'Both From and To dates are required.');

@@ -180,7 +180,7 @@ $(function () {
 });
 
 function getAccountsLoanIssueTable() {
-    serverSideTable('#loan_issue_table', '', 'api/accounts_files/loan_issue_files/accounts_loan_issue_list.php');
+    serverSideTable('#loan_issue_table', '', 'api/accounts_files/loan_issue_files/accounts_loan_issue_list.php',"Accounts Loan Issue List");
 }
 
 function personalInfo() {

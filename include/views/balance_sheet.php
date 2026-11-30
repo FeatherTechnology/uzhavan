@@ -1,3 +1,50 @@
+<style>
+    #balance_sheet_table {
+        border-collapse: collapse;
+        width: 100%;
+        border: 1px solid #000;
+    }
+    
+    /* All cell borders */
+    #balance_sheet_table th,
+    #balance_sheet_table td {
+        border: 1px solid #000 !important;
+        text-align: center;
+        vertical-align: middle;
+    }
+    
+    /* Header */
+    #balance_sheet_table thead th {
+        background-color: #333c61;
+        color: #ffffff;
+        font-weight: bold;
+    }
+    
+    /* Section separator borders */
+    #balance_sheet_table tbody tr:is(
+        :nth-child(2),
+        :nth-child(6),
+        :nth-child(12),
+        :nth-child(14),
+        :nth-child(16),
+        :nth-child(18),
+        :nth-child(19)
+    ) {
+        border-top: 2px solid #000;
+    }
+    
+    /* Total row */
+    #balance_sheet_table tbody tr:is(
+        :nth-child(19),
+        :nth-child(20)
+    ) {
+    background-color: #DCE3F0;
+    font-weight: 400;
+    font-size: 15px;
+    }
+    
+</style>
+
 <div class="row gutters">
 
     <div class="toggle-container dwnmrgn col-12">
@@ -10,7 +57,7 @@
     </div> <br>
 
     <!----------------------------- CARD START Balance Sheet ------------------------------>
-    <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-12">
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-12 mx-auto">
         <div class="card balance_sheet">
             <div class="card-header">
                 <h5 class="card-title">Balance Sheet</h5>
@@ -34,11 +81,6 @@
                                         <td></td>
                                     </tr>
                                     <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
                                         <td><b>Due Collection</b></td>
                                         <td></td>
                                         <td></td>
@@ -55,11 +97,6 @@
                                     </tr>
                                     <tr>
                                         <td><b>Fine</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
                                         <td></td>
                                         <td></td>
                                     </tr>
@@ -90,11 +127,6 @@
                                     </tr>
                                     <tr>
                                         <td><b>Other Income</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
                                         <td></td>
                                         <td></td>
                                     </tr>
@@ -134,15 +166,14 @@
                                         <td></td>
                                     </tr>
                                     <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
                                         <td><b>Total</b></td>
                                         <td></td>
                                         <td></td>
                                     </tr>
+                                    <tr>
+										<td><b>Difference</b></td>
+										<td colspan="2"></td>
+									</tr>
                                 </tbody>
                             </table>
                         </div>
@@ -152,282 +183,6 @@
         </div>
     </div>
     <!----------------------------- CARD END Balance Sheet ------------------------------>
-
-    <!----------------------------- CARD START Net Benefit ------------------------------>
-    <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-12">
-        <div class="card net_benefit">
-            <div class="card-header">
-                <h5 class="card-title">Net Benefit</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="row">
-                            <table id="net_benefit_table" class="table custom-table">
-                                <thead>
-                                    <tr>
-                                        <th></th>
-                                        <th><b>Credit</b></th>
-                                        <th><b>Debit</b></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Benefit Amount</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Document Charges</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Processing Charges</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Penalty</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Fine</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Other Income</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Expenses</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Total</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Net Benefit</b></td>
-                                        <td colspan="2"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="card profit">
-            <div class="card-header">
-                <h5 class="card-title">Profit</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="row">
-                            <table id="profit_table" class="table custom-table">
-                                <thead>
-                                    <tr>
-                                        <th></th>
-                                        <th><b>Credit</b></th>
-                                        <th><b>Debit</b></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Due Interest</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Document Charges</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Processing Charges</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Penalty</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Fine</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Other Income</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Expenses</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Total</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Net Benefit</b></td>
-                                        <td colspan="2"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-12">
-        <div class="card benefit_check">
-            <div class="card-header">
-                <h5 class="card-title">Benefit Check</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="row">
-                            <table  id="benefit_check_table" class="table custom-table">
-								<thead >
-									<th></th>
-									<th>Credit</th>
-									<th>Debit</th>
-								</thead>
-								<tbody>
-									<tr>
-										<td><b>Opening Outstanding</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Opening Balance</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Investment</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Deposit</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Exchange</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>EL</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr class='break'>
-										<td><b>Contra</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Previous Uncleared</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Current Uncleared</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Closing Outstanding</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Circular Collection</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Circular Waiver</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr class='break'>
-										<td><b>Closing Balance</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-                                    <tr>
-										<td></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td><b>Totals</b></td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr class='break'>
-										<td><b>Difference</b></td>
-										<td colspan="2"></td>
-									</tr>
-								</tbody>
-							</table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!----------------------------- CARD END Net Benefit ------------------------------>
 
 </div>
 

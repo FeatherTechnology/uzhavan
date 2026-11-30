@@ -72,7 +72,7 @@ $('#view_btn').click(function () {
                     'transaction_amount'
                 ]);
 
-                setdtable('#bank_statement_table');
+                setdtable('#bank_statement_table',"Bank Statement List");
             }
 
         }
