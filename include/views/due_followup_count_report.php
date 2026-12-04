@@ -1,16 +1,16 @@
 <style>
     /* Force borders for grouped headers */
     /* Ensure borders are visible */
-    #back_office_count_table {
+    #due_followup_count_table {
         border-collapse: collapse !important;
     }
 
-    #back_office_count_table thead th {
+    #due_followup_count_table thead th {
         border: 1px solid #ffffff;
     }
 
     /* ===== GROUP HEADER BORDER ===== */
-    #back_office_count_table thead th.group-border {
+    #due_followup_count_table thead th.group-border {
         border-right: 1px solid #ffffff !important;
     }
 </style>
@@ -46,12 +46,12 @@
 
             <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="margin-top: 20px;">
                 <div class="card">
-                    <div class="card-header">Back Office Count Report
+                    <div class="card-header">Due Followup Count Report
                         <button type="button" class="btn btn-primary" id="unpaid_btn" name="unpaid_btn" data-toggle="modal" data-target=".unpaidModal" style="padding: 5px 35px; float: right; display: none;" tabindex='20'>Unpaid</span></button>
                     </div>
                     <div class="card-body">
-                        <div id="back_office_count_table_div" class="table-divs" style="overflow-x: auto;">
-                            <table id="back_office_count_table" class="table custom-table" style="width:100%;">
+                        <div id="due_followup_count_table_div" class="table-divs" style="overflow-x: auto;">
+                            <table id="due_followup_count_table" class="table custom-table" style="width:100%;">
                                 <thead>
                                     <!-- ROW 1 -->
                                     <tr>

@@ -30,9 +30,9 @@ $(document).ready(function () {
         map_name.clearChoices();
         $('#map_name').closest('.choices').hide();
 
-        $('#back_office_count_table').DataTable().destroy();
-        $('#back_office_count_table tbody').empty();
-        $('#back_office_count_table tfoot').empty();
+        $('#due_followup_count_table').DataTable().destroy();
+        $('#due_followup_count_table tbody').empty();
+        $('#due_followup_count_table tfoot').empty();
         $('#unpaid_btn').hide();
 
         if (type == '2') {
@@ -77,7 +77,7 @@ $(document).ready(function () {
         resetAllTables();
         $('#unpaid_btn').hide();
 
-        backOfficeCount(
+        dueFollowupCount(
             from_date,
             to_date,
             selectedType,
@@ -105,9 +105,7 @@ $(document).ready(function () {
 function getUserNames() {
     $.post(
         'api/customer_status_report_files/getAllUserList.php',
-        {
-            screen_name: 'Collection Status',
-        },
+        {},
         function (response) {
             $('#by_user')
                 .empty()
@@ -157,8 +155,8 @@ function getLineNames() {
     });
 }
 
-// Back Office Count
-function backOfficeCount(
+// Due Followup Count
+function dueFollowupCount(
     from_date,
     to_date,
     selectedType,
@@ -167,10 +165,10 @@ function backOfficeCount(
 ) {
     if (selectedType == '2') {
         url_link =
-            'api/report_files/back_office_count_files/getBackOfficeCountLineReport.php';
+            'api/report_files/due_followup_count_files/getDueFollowupCountLineReport.php';
     } else {
         url_link =
-            'api/report_files/back_office_count_files/getBackOfficeCountUserReport.php';
+            'api/report_files/due_followup_count_files/getDueFollowupCountUserReport.php';
     }
 
     $.ajax({
@@ -191,8 +189,8 @@ function backOfficeCount(
 
         success: function (res) {
             if (!res.data || res.data.length === 0) {
-                if ($.fn.DataTable.isDataTable('#back_office_count_table')) {
-                    $('#back_office_count_table').DataTable().clear().draw();
+                if ($.fn.DataTable.isDataTable('#due_followup_count_table')) {
+                    $('#due_followup_count_table').DataTable().clear().draw();
                 }
                 $('#unpaid_btn').hide();
                 return;
@@ -229,8 +227,8 @@ function backOfficeCount(
                 $('#unpaid_btn').hide();
             }
             // Destroy existing table
-            if ($.fn.DataTable.isDataTable('#back_office_count_table')) {
-                $('#back_office_count_table').DataTable().destroy();
+            if ($.fn.DataTable.isDataTable('#due_followup_count_table')) {
+                $('#due_followup_count_table').DataTable().destroy();
             }
             const columns = [
                 { data: 'sno', title: 'S.No' },
@@ -259,10 +257,10 @@ function backOfficeCount(
                 { data: 'direct_paid', title: 'Paid' },
                 { data: 'direct_total', title: 'Total' },
             ];
-            const back_office_count_table = $(
-                '#back_office_count_table',
+            const due_followup_count_table = $(
+                '#due_followup_count_table',
             ).DataTable({
-                ...getStateSaveConfig('back_office_count_table'),
+                ...getStateSaveConfig('due_followup_count_table'),
                 data: tableData,
                 columns: columns,
                 ordering: false, // <-- add this
@@ -282,9 +280,9 @@ function backOfficeCount(
                 buttons: [
                     {
                         extend: 'excelHtml5',
-                        title: 'Back Office Count Report',
+                        title: 'Due Followup Count Report',
                         action: function (e, dt, button, config) {
-                            let excelTitle = 'Back Office Count Report';
+                            let excelTitle = 'Due Followup Count Report';
                             excelExportAction(
                                 e,
                                 dt,
@@ -306,19 +304,19 @@ function backOfficeCount(
                 ],
 
                 drawCallback: function () {
-                    searchFunction('back_office_count_table');
-                    paginationFunction('back_office_count_table');
+                    searchFunction('due_followup_count_table');
+                    paginationFunction('due_followup_count_table');
                 },
             });
 
             initColVisFeatures(
-                back_office_count_table,
-                'back_office_count_table',
+                due_followup_count_table,
+                'due_followup_count_table',
             );
         },
 
         error: function (xhr, status, error) {
-            console.error('Back Office Count Error:', error);
+            console.error('Due Followup Count Error:', error);
         },
 
         complete: function () {
@@ -334,7 +332,7 @@ function unPaidInfo(cus_profile_ids, from_date, to_date) {
     }
 
     $.ajax({
-        url: 'api/report_files/back_office_count_files/unpaid_info.php',
+        url: 'api/report_files/due_followup_count_files/unpaid_info.php',
         type: 'POST',
         dataType: 'json',
         data: {
@@ -374,9 +372,9 @@ function closeModal() {
 }
 
 function resetAllTables() {
-    $('#back_office_count_table thead').show();
-    $('#back_office_count_table tbody').show();
-    $('#back_office_count_table tfoot').show();
+    $('#due_followup_count_table thead').show();
+    $('#due_followup_count_table tbody').show();
+    $('#due_followup_count_table tfoot').show();
 
     $('th, td').show(); // reset any hidden columns
 }
