@@ -107,9 +107,7 @@ function locationTrackReportTable() {
 function getUserNames() {
     $.post(
         'api/customer_status_report_files/getAllUserList.php',
-        {
-            screen_name: 'Collection Status',
-        },
+        {},
         function (response) {
             $('#by_user')
                 .empty()
