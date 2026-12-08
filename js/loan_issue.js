@@ -373,7 +373,7 @@ $(document).ready(function () {
             }
         }
 
-        validateLoanAdvance();
+        // validateLoanAdvance();
     });
 
     $('#cash').on('input', function () {
@@ -396,7 +396,7 @@ $(document).ready(function () {
                 $('#balance_amount').val(0);
             }
         }
-        validateLoanAdvance();
+        // validateLoanAdvance();
     });
 
     // <--------------------------------------------------------------------- Bank Info Start ----------------------------------------------------------------------->
@@ -2475,28 +2475,28 @@ function restoreLoanIssueFilters(filters) {
     }
 }
 
-function validateLoanAdvance() {
-    let paymentMode = $('#payment_mode').val();
+// function validateLoanAdvance() {
+//     let paymentMode = $('#payment_mode').val();
 
-    let issueAmount = parseFloat($('#cash').val().replace(/,/g, '')) || 0;
+//     let issueAmount = parseFloat($('#cash').val().replace(/,/g, '')) || 0;
 
-    $.post(
-        'api/loan_issue_files/get_balance_amount.php',
-        { payment_mode: paymentMode },
-        function (response) {
-            let balance = parseFloat(response.balance) || 0;
-            let alertMessage = response.alert_message;
+//     $.post(
+//         'api/loan_issue_files/get_balance_amount.php',
+//         { payment_mode: paymentMode },
+//         function (response) {
+//             let balance = parseFloat(response.balance) || 0;
+//             let alertMessage = response.alert_message;
 
-            if (issueAmount > balance) {
-                let formattedMessage = `${alertMessage}\n\nAvailable Balance: ${balance}`;
+//             if (issueAmount > balance) {
+//                 let formattedMessage = `${alertMessage}\n\nAvailable Balance: ${balance}`;
 
-                swalError('Warning', formattedMessage);
+//                 swalError('Warning', formattedMessage);
 
-                $('#submit_loan_issue').attr('disabled', true);
-            } else {
-                $('#submit_loan_issue').attr('disabled', false);
-            }
-        },
-        'json',
-    );
-}
+//                 $('#submit_loan_issue').attr('disabled', true);
+//             } else {
+//                 $('#submit_loan_issue').attr('disabled', false);
+//             }
+//         },
+//         'json',
+//     );
+// }
