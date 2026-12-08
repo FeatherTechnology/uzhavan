@@ -1,9 +1,10 @@
 <?php
 //Format number in Indian Format
-function moneyFormatIndia($num1) {
-    if($num1 < 0){
-        $num = str_replace("-","",$num1);
-    }else{
+function moneyFormatIndia($num1)
+{
+    if ($num1 < 0) {
+        $num = str_replace("-", "", $num1);
+    } else {
         $num = $num1;
     }
     $explrestunits = "";
@@ -24,7 +25,7 @@ function moneyFormatIndia($num1) {
         $thecash = $num;
     }
 
-    if($num1 < 0 && $num1 != ''){
+    if ($num1 < 0 && $num1 != '') {
         $thecash = "-" . $thecash;
     }
 
@@ -580,13 +581,13 @@ function moneyFormatIndia($num1) {
                                         <option value="4">Exchange</option>
                                         <option value="5">Bank Deposit</option>
                                         <option value="6">Bank Withdrawal</option>
-                                        <option value="7">Loan Advance</option>
+                                        <!-- <option value="7">Loan Advance</option> -->
                                         <option value="8">Other Income</option>
                                         <option value="9">Bank Unbilled</option>
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-3 col-12">
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-3 col-12 other_trans_name_div">
                                 <div class="form-group">
                                     <label for="other_trans_name">Name</label><span class="text-danger">*</span>
                                     <select class="form-control" id="other_trans_name" name="other_trans_name" tabindex="6">
@@ -594,9 +595,17 @@ function moneyFormatIndia($num1) {
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-12" style="margin-top: 18px; padding-left: 0px !important">
+                            <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-12 other_trans_name_div" style="margin-top: 18px; padding-left: 0px !important">
                                 <div class="form-group">
                                     <button type="button" class="btn btn-primary modalBtnCss" id="name_modal_btn" tabindex="7">+</button>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_user_name_div" style="display: none;">
+                                <div class="form-group">
+                                    <label for="other_user_name">User Name</label><span class="text-danger">*</span>
+                                    <select class="form-control" name="other_user_name" id="other_user_name" tabindex="11" disabled>
+                                        <option value="">Select User Name</option>
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
@@ -623,14 +632,6 @@ function moneyFormatIndia($num1) {
                                 <div class="form-group">
                                     <label for="other_trans_date">Transaction Date</label><span class="text-danger">*</span>
                                     <input type="date" class="form-control" name="other_trans_date" id="other_trans_date" tabindex="11" readonly>
-                                </div>
-                            </div>
-                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_user_name_div" style="display: none;">
-                                <div class="form-group">
-                                    <label for="other_user_name">User Name</label><span class="text-danger">*</span>
-                                    <select class="form-control" name="other_user_name" id="other_user_name" tabindex="11" disabled>
-                                        <option value="">Select User Name</option>
-                                    </select>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">

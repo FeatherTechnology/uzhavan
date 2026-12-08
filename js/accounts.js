@@ -85,6 +85,7 @@ $(document).ready(function () {
             collectTableRowVal,
         );
     });
+
     $(document).on('click', '.collect-waiver', function (event) {
         event.preventDefault();
         let collectTableRowVal = {
@@ -256,6 +257,8 @@ $(document).ready(function () {
 
     $('#other_trans_add').click(function () {
         otherTransTable('#other_transaction_table');
+        $('.other_user_name_div').hide();
+        $('.other_trans_name_div').show();
     });
 
     $("input[name='othertransaction_cash_type']").click(function () {
@@ -353,13 +356,19 @@ $(document).ready(function () {
 
         $('#cat_type').empty().append(catTypeOptn); //To show Type based on transaction category.
 
-        if (category == '7') {
+        if (category == '7' || category == '4') {
             $('#other_user_name').attr('disabled', false);
             $('.other_user_name_div').show();
             getUserList();
         } else {
             $('.other_user_name_div').hide();
             $('#other_user_name').val('').attr('disabled', true);
+        }
+
+        if (category == '4') {
+            $('.other_trans_name_div').hide();
+        } else {
+            $('.other_trans_name_div').show();
         }
 
         getRefId(category);
@@ -1056,7 +1065,11 @@ function otherTransFormValid(data) {
             key != 'bank_id' &&
             key != 'other_trans_id' &&
             key != 'other_trans_date' &&
-            key != 'other_user_name'
+            key != 'other_user_name' &&
+            !(
+                String(data['trans_category']) == '4' &&
+                key == 'other_trans_name'
+            )
         ) {
             if (
                 data[key] == '' ||
@@ -1070,43 +1083,29 @@ function otherTransFormValid(data) {
 
     // Bank transaction validation
     if (data['coll_mode'] == '2') {
-        if (
-            data['bank_id'] == '' ||
-            data['bank_id'] == null ||
-            data['bank_id'] == undefined
-        ) {
+        if (!data['bank_id']) {
             emptyFields.push('bank_id');
         }
 
-        if (
-            data['other_trans_id'] == '' ||
-            data['other_trans_id'] == null ||
-            data['other_trans_id'] == undefined
-        ) {
+        if (!data['other_trans_id']) {
             emptyFields.push('other_trans_id');
         }
 
-        if (
-            data['other_trans_date'] == '' ||
-            data['other_trans_date'] == null ||
-            data['other_trans_date'] == undefined
-        ) {
+        if (!data['other_trans_date']) {
             emptyFields.push('other_trans_date');
         }
     }
 
-    // Other user name required only for category 7
-    if (String(data['trans_category']) == '7') {
-        if (
-            data['other_user_name'] == '' ||
-            data['other_user_name'] == null ||
-            data['other_user_name'] == undefined
-        ) {
+    // Other user name validation
+    if (
+        String(data['trans_category']) == '4' ||
+        String(data['trans_category']) == '7'
+    ) {
+        if (!data['other_user_name']) {
             emptyFields.push('other_user_name');
         }
     }
 
-    // Display all missing fields
     if (emptyFields.length > 0) {
         console.log('Missing required fields:', emptyFields);
         return false;

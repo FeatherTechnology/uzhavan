@@ -1,4 +1,5 @@
 <?php
+
 require "../../../ajaxconfig.php";
 @session_start();
 
@@ -14,6 +15,40 @@ $cash_type       = $_POST['cash_type'];
 try {
 
     $pdo->beginTransaction();
+
+    /* ================= GET BRANCH IDS ================= */
+
+    $branchNames = array_map('trim', explode(',', $branch));
+
+    $branchPlaceholders = implode(',', array_fill(0, count($branchNames), '?'));
+
+    $branchStmt = $pdo->prepare("SELECT id, branch_name FROM branch_creation WHERE branch_name IN ($branchPlaceholders)");
+
+    $branchStmt->execute($branchNames);
+
+    $branchRows = $branchStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    if (count($branchRows) != count(array_unique($branchNames))) {
+        throw new Exception("Branch not found");
+    }
+
+    $branchIds = array_column($branchRows, 'id');
+
+    $branchIdString = implode(',', $branchIds);
+
+    /* ================= GET LINE IDS ================= */
+
+    $lineNames = array_map('trim', explode(',', $line));
+
+    $linePlaceholders = implode(',', array_fill(0, count($lineNames), '?'));
+
+    $lineStmt = $pdo->prepare("SELECT id FROM line_name_creation WHERE linename IN ($linePlaceholders)");
+
+    $lineStmt->execute($lineNames);
+
+    $lineIds = $lineStmt->fetchAll(PDO::FETCH_COLUMN);
+
+    $lineIdString = implode(',', $lineIds);
 
     /* ================= WAIVER ENTRY INSERT ================= */
 
@@ -43,8 +78,8 @@ try {
 
     $waiverStmt->execute([
         ':userid'        => $userid,
-        ':line'          => $line,
-        ':branch'        => $branch,
+        ':line'          => $lineIdString,
+        ':branch'        => $branchIdString,
         ':cash_type'     => $cash_type,
         ':no_of_bills'   => $no_of_bills,
         ':waiver_amount' => $collected_amnt,
@@ -68,18 +103,6 @@ try {
 
         $invoice_no_final = date('ym') . "001";
     }
-
-    /* ================= GET BRANCH ID ================= */
-
-    $selectStmt = $pdo->prepare("SELECT id FROM branch_creation WHERE branch_name = :branch LIMIT 1");
-    $selectStmt->execute([':branch' => $branch]);
-    $branchRow = $selectStmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$branchRow) {
-        throw new Exception("Branch not found");
-    }
-
-    $branchId = $branchRow['id'];
 
     /* ================= EXPENSE ENTRY INSERT ================= */
 
@@ -116,7 +139,7 @@ try {
     $insertStmt->execute([
         ':cash_type'  => $cash_type,
         ':invoice_id' => $invoice_no_final,
-        ':branch_id'  => $branchId,
+        ':branch_id'  => $branchIdString,
         ':amount'     => $collected_amnt,
         ':user_id'    => $user_id
     ]);
