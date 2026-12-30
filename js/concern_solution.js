@@ -317,37 +317,46 @@ $(document).ready(function () {
         if (!isValid) return;
 
         // Submit via AJAX with FormData
-        $.ajax({
-            url: 'api/concern_solution/submit_concern_solution.php',
-            type: 'POST',
-            data: formData,
-            dataType: 'json',
-            processData: false, // important for file upload
-            contentType: false, // important for file upload
-            success: function (response) {
-                console.log(response);
-                if (response.result == 2) {
-                    if (response.status == 0) {
-                        swalSuccess('Success', 'Concern Assigned Successfully!');
-                    } else if (response.status == 1) {
-                        swalSuccess('Success', 'Concern Solution Added Successfully!');
-                    }
-                } else {
-                    swalError('Error', 'Error Occurred!');
-                }
+        let confirmMessage = $('#communication').val() == ''
+            ? "Do you want to submit this Concern Assignment?"
+            : "Do you want to submit this Concern Solution?";
 
-                $('#concern_id').val('');
-                $('#concern_solution').trigger('reset');
-                getConcernSolutionTable();
-                $('#concern_creation_content').hide();
-                $('#back_btn').hide();
-                $('.concern_table_content').show();
-            },
-            error: function (xhr, status, error) {
-                console.error("AJAX Error:", status, error);
-                swalError('Error', 'AJAX Error Occurred!');
-            }
-        });
+        swalConfirm(
+            "Are you sure?",
+            confirmMessage,
+            function () {
+                $.ajax({
+                    url: 'api/concern_solution/submit_concern_solution.php',
+                    type: 'POST',
+                    data: formData,
+                    dataType: 'json',
+                    processData: false, // important for file upload
+                    contentType: false, // important for file upload
+                    success: function (response) {
+                        console.log(response);
+                        if (response.result == 2) {
+                            if (response.status == 0) {
+                                swalSuccess('Success', 'Concern Assigned Successfully!');
+                            } else if (response.status == 1) {
+                                swalSuccess('Success', 'Concern Solution Added Successfully!');
+                            }
+                        } else {
+                            swalError('Error', 'Error Occurred!');
+                        }
+
+                        $('#concern_id').val('');
+                        $('#concern_solution').trigger('reset');
+                        getConcernSolutionTable();
+                        $('#concern_creation_content').hide();
+                        $('#back_btn').hide();
+                        $('.concern_table_content').show();
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("AJAX Error:", status, error);
+                        swalError('Error', 'AJAX Error Occurred!');
+                    }
+                });
+            })
     });
 
 
@@ -359,7 +368,7 @@ $(function () {
 
 // concern solution list
 function getConcernSolutionTable() {
-    serverSideTable('#concern_solution', '', 'api/concern_solution/concern_solution_list.php','Concern Solution List');
+    serverSideTable('#concern_solution', '', 'api/concern_solution/concern_solution_list.php', 'Concern Solution List');
 }
 
 // concern subject

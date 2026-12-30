@@ -7,7 +7,7 @@ $(document).ready(function () {
         getPersonalInfo(cusid);
         getNOCLoanList(cusid);
     });
-   
+
     $('#back_to_noc_list').click(function (event) {
         event.preventDefault();
         getNOCList();
@@ -86,7 +86,7 @@ $(document).ready(function () {
         var issue_person = $('#noc_member').val();
 
         if (issue_person != '') {
-             getMatchFingerDetails();
+            getMatchFingerDetails();
         }
     });
 
@@ -189,15 +189,19 @@ $(document).ready(function () {
                 'doc_list_cnt': doc_list_cnt,
                 'gold_list_cnt': gold_list_cnt
             }
-
-            $.post('api/noc_files/submit_noc.php', nocData, function (response) {
-                if (response == '1') {
-                    swalSuccessOk('Success', 'NOC submitted successfully.');
-                    callAllFunctions(cpid);
-                } else {
-                    swalError('Error', 'NOC submission failed.');
-                }
-            }, 'json');
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this NOC?",
+                function () {
+                    $.post('api/noc_files/submit_noc.php', nocData, function (response) {
+                        if (response == '1') {
+                            swalSuccessOk('Success', 'NOC submitted successfully.');
+                            callAllFunctions(cpid);
+                        } else {
+                            swalError('Error', 'NOC submission failed.');
+                        }
+                    }, 'json');
+                })
         }
     });
 
@@ -212,7 +216,7 @@ $(function () {
 });
 
 function getNOCList() {
-    serverSideTable('#noc_list_table', '', 'api/noc_files/noc_list.php','NOC List');
+    serverSideTable('#noc_list_table', '', 'api/noc_files/noc_list.php', 'NOC List');
 }
 
 function getPersonalInfo(cus_id) {
@@ -257,7 +261,7 @@ function getNOCLoanList(cus_id) {
                 'action'
             ];
             appendDataToTable('#noc_loan_list_table', response, columnMapping);
-            setdtable('#noc_loan_list_table',"NOC List");
+            setdtable('#noc_loan_list_table', "NOC List");
             //Dropdown in List Screen
             setDropdownScripts();
         }
@@ -302,7 +306,7 @@ function getSignedDocList(cp_id) {
             'sno', 'doc_name', 'sign_type', 'holder_name', 'upload', 'date_of_noc', 'noc_member', 'noc_relationship', 'action'
         ];
         appendDataToTable('#noc_sign_doc_table', response, nocSignedColumns);
-        setdtable('#noc_sign_doc_table',"Signed List");
+        setdtable('#noc_sign_doc_table', "Signed List");
     }, 'json');
 }
 
@@ -316,7 +320,7 @@ function getChequeList(cp_id) {
             'cheque_no', 'date_of_noc', 'noc_member', 'noc_relationship', 'action'
         ];
         appendDataToTable('#noc_cheque_list_table', response, nocChequeColumns);
-        setdtable('#noc_cheque_list_table',"Cheque List");
+        setdtable('#noc_cheque_list_table', "Cheque List");
     }, 'json');
 }
 
@@ -330,7 +334,7 @@ function getMortgageList(cp_id) {
             'designation', 'reg_office', 'date_of_noc', 'noc_member', 'noc_relationship', 'action'
         ];
         appendDataToTable('#noc_mortgage_list_table', response, nocMortgageColumns);
-        setdtable('#noc_mortgage_list_table',"Mortgage List");
+        setdtable('#noc_mortgage_list_table', "Mortgage List");
     }, 'json');
 }
 
@@ -358,7 +362,7 @@ function getOtherDocumentList(cp_id) {
             'noc_member', 'noc_relationship', 'action'
         ];
         appendDataToTable('#noc_document_list_table', response, nocDocInfoColumns);
-        setdtable('#noc_document_list_table',"Document List");
+        setdtable('#noc_document_list_table', "Document List");
     }, 'json');
 }
 
@@ -372,7 +376,7 @@ function getGoldList(cp_id) {
             'noc_member', 'noc_relationship', 'action'
         ];
         appendDataToTable('#noc_gold_list_table', response, nocGoldColumns);
-        setdtable('#noc_gold_list_table',"Gold List");
+        setdtable('#noc_gold_list_table', "Gold List");
     }, 'json');
 }
 function getFamilyMember(cus_name) {

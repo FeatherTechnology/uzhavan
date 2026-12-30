@@ -201,6 +201,10 @@ $(document).ready(function () {
 
             // Proceed if the balance check passes
             if (expensesFormValid(expensesData)) {
+                  swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Expenses?",
+                function () {
                 $.post(
                     'api/accounts_files/accounts/submit_expenses.php',
                     expensesData,
@@ -222,6 +226,7 @@ $(document).ready(function () {
                     },
                     'json',
                 );
+            })
             } else {
                 swalError('Warning', 'Kindly Fill Mandatory Fields.');
             }
@@ -477,7 +482,7 @@ $(document).ready(function () {
                                 swalError(
                                     'Warning',
                                     'You may only debit up to: ' +
-                                        formattedBalance,
+                                    formattedBalance,
                                 );
                                 return;
                             }
@@ -493,7 +498,7 @@ $(document).ready(function () {
                                 swalError(
                                     'Warning',
                                     'You may only credit up to: ' +
-                                        formattedBalance,
+                                    formattedBalance,
                                 );
                                 return;
                             }
@@ -537,29 +542,34 @@ $(document).ready(function () {
                     }
                     //    Proceed if all validations pass
                     if (otherTransFormValid(otherTransData)) {
-                        $.post(
-                            'api/accounts_files/accounts/submit_other_transaction.php',
-                            otherTransData,
-                            function (response) {
-                                if (response.status == 'success') {
-                                    swalSuccess(
-                                        'Success',
-                                        'Other Transaction added successfully.',
-                                    );
-                                    otherTransTable('#other_transaction_table');
-                                    getClosingBal(); // Update closing balance after submission
-                                    $('#name_id_cont').show();
-                                    $('#name_modl_btn').show();
-                                } else {
-                                    swalError(
-                                        'Error',
-                                        response.message ||
-                                            'Failed to add transaction.',
-                                    );
-                                }
-                            },
-                            'json',
-                        );
+                        swalConfirm(
+                            "Are you sure?",
+                            "Do you want to submit this Other Transaction?",
+                            function () {
+                                $.post(
+                                    'api/accounts_files/accounts/submit_other_transaction.php',
+                                    otherTransData,
+                                    function (response) {
+                                        if (response.status == 'success') {
+                                            swalSuccess(
+                                                'Success',
+                                                'Other Transaction added successfully.',
+                                            );
+                                            otherTransTable('#other_transaction_table');
+                                            getClosingBal(); // Update closing balance after submission
+                                            $('#name_id_cont').show();
+                                            $('#name_modl_btn').show();
+                                        } else {
+                                            swalError(
+                                                'Error',
+                                                response.message ||
+                                                'Failed to add transaction.',
+                                            );
+                                        }
+                                    },
+                                    'json',
+                                );
+                            })
                     } else {
                         swalError(
                             'Warning',

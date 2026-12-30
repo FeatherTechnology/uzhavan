@@ -27,10 +27,10 @@
                 <input type="radio" id="existing_list" name="customer_data" class="selector-item_radio" value="existing_list">
                 <label for="existing_list" class="selector-item_label">Existing</label>
             </div>
-            <div class="selector-item">
+            <!-- <div class="selector-item">
                 <input type="radio" id="repromotion_list" name="customer_data" class="selector-item_radio" value="repromotion_list">
                 <label for="repromotion_list" class="selector-item_label">Repromotion</label>
-            </div>
+            </div> -->
         </div>
     </div>
     <br>
@@ -68,6 +68,16 @@
                     <div class="form-group">
                         <label for="follow_up_todate">To Date</label>
                         <input type="date" class="form-control" name="follow_up_todate" id="follow_up_todate">
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-2 col-md-2 col-sm-2 col-12">
+                    <div class="form-group">
+                        <label for="followuptype">Follow up Type</label>
+                        <select class="form-control" name="followuptype" id="followuptype">
+                            <option value="0">Select Followup Type</option>
+                            <option value="1">Field</option>
+                            <option value="2">Telecalling</option>
+                        </select>
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-2 col-md-2 col-sm-2 col-12">
@@ -116,7 +126,9 @@
                             <th>Loan Amount</th>
                             <th>Action</th>
                             <th>Promotion Chart</th>
+                            <th>Follow up status</th>
                             <th>Follow Date</th>
+                            <th>Follow up Type</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -151,6 +163,7 @@
                             <th>Action</th>
                             <th>Follow up status</th>
                             <th>Follow Date</th>
+                            <th>Follow up Type</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -159,41 +172,6 @@
         </div>
     </div>
     <!--Existing List End-->
-    <!--Repromotion List Start-->
-    <div class="card repromotion_table_content" style="display: none;">
-        <div class="card-header">
-            <div class="card-title">Repromotion List </div>
-        </div>
-        <div class="card-body">
-            <div class="col-12">
-                <table id="repromotion_list_table" class="table custom-table" data-id="repromotion">
-                    <thead>
-                        <tr>
-                            <th width="20">S.NO</th>
-                            <th>Customer ID</th>
-                            <th>Aadhar Number</th>
-                            <th>Customer Name</th>
-                            <th>Mobile</th>
-                            <th>Area</th>
-                            <th>Line</th>
-                            <th>Branch</th>
-                            <th>Status</th>
-                            <th>Sub Status</th>
-                            <th>Customer Data</th>
-                            <th>Closed Date</th>
-                            <th>View</th>
-                            <th>Action</th>
-                            <th>Follow up status</th>
-                            <th>Follow Date</th>
-
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    <!--Repromotion List End-->
 </div><!-- Cusstomer Data Content END - New Promtion & existing -->
 <!-- /////////////////////////////////////////////////////////////////// customer Profile start ////////////////////////////////////////////////////////////////////// -->
 <div id="loan_entry_content" style="display:none;">
@@ -947,7 +925,7 @@
             <div class="modal-body">
                 <div class="container-fluid">
 
-                    <div class="col-12">
+                    <div class="col-12 overflow-x-cls">
                         <div class="row">
                             <div class="col-12 table-responsive" id='promoChartDiv'></div>
                         </div>
@@ -1009,50 +987,67 @@
 
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                                <label for="promo_type">Promotion Type</label><span class="required">&nbsp;*</span>
+                                <select class="form-control" name="promo_type" id="promo_type"  tabindex="1">
+                                    <option value="">Select Promotion Type</option>
+                                    <option value="1">Direct</option>
+                                    <option value="2">Mobile</option>
+                                </select>
+                                <span class="text-danger" id='promo_typeCheck' style="display: none;">Please Select Promo Type</span>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="promo_status">Status</label><span class="required">&nbsp;*</span>
-                                    <input type="text" name="promo_status" id="promo_status" class='form-control' placeholder="Enter Status" tabindex="2" readonly>
+                                    <input type="text" name="promo_status" id="promo_status" class='form-control' placeholder="Enter Status" tabindex="1" readonly>
                                     <span class="text-danger" id='promo_statusCheck' style="display: none;">Please Enter Status</span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="promo_label">Label</label><span class="required">&nbsp;*</span>
-                                    <input type="text" name="promo_label" id="promo_label" class='form-control' placeholder="Enter Label" tabindex="3">
+                                    <input type="text" name="promo_label" id="promo_label" class='form-control' placeholder="Enter Label" tabindex="1">
                                     <span class="text-danger" id='promo_labelCheck' style="display: none;">Please Enter Label </span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="promo_remark">Remark</label><span class="required">&nbsp;*</span>
-                                    <input type="text" name="promo_remark" id="promo_remark" class='form-control' placeholder="Enter Remark" tabindex="4">
+                                    <input type="text" name="promo_remark" id="promo_remark" class='form-control' placeholder="Enter Remark" tabindex="1">
                                     <span class="text-danger" id='promo_remarkCheck' style="display: none;">Please Enter Remark</span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="promo_user_type">User Type</label><span class="required">&nbsp;*</span>
-                                    <input type="text" name="promo_user_type" id="promo_user_type" class='form-control' tabindex="5" readonly>
+                                    <input type="text" name="promo_user_type" id="promo_user_type" class='form-control' tabindex="1" readonly>
                                     <span class="text-danger" id='promo_user_typeCheck' style="display: none;">Please Enter User Type </span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="promo_user">User</label><span class="required">&nbsp;*</span>
-                                    <input type="text" name="promo_user" id="promo_user" class='form-control' tabindex="6" readonly>
+                                    <input type="text" name="promo_user" id="promo_user" class='form-control' tabindex="1" readonly>
                                     <span class="text-danger" id='promo_userCheck' style="display: none;">Please Enter User </span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="promo_fdate">Follow Date</label><span class="required">&nbsp;*</span>
-                                    <input type="date" name="promo_fdate" id="promo_fdate" class='form-control' placeholder="Enter Follow Date" tabindex="7">
+                                    <input type="date" name="promo_fdate" id="promo_fdate" class='form-control' placeholder="Enter Follow Date" tabindex="1">
                                     <span class="text-danger" id='promo_fdateCheck' style="display: none;">Please Choose Follow Date </span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                                <label for="followup_type">Follow up Type</label>
+                                <select class="form-control" name="followup_type" id="followup_type"  tabindex="1">
+                                    <option value="">Select Followup Type</option>
+                                    <option value="1">Field</option>
+                                    <option value="2">Telecalling</option>
+                                </select>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
-                                    <button name="sumit_add_promo" id="sumit_add_promo" class="btn btn-primary" tabindex="6" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
+                                    <button name="sumit_add_promo" id="sumit_add_promo" class="btn btn-primary" tabindex="1" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
                                 </div>
                             </div>
                         </div>
@@ -1061,9 +1056,70 @@
             </div>
 
             <div class="modal-footer">
-                <button class="btn btn-secondary closeModal" data-dismiss="modal" tabindex="9">Close</button>
+                <button class="btn btn-secondary closeModal" data-dismiss="modal" tabindex="1">Close</button>
             </div>
         </div>
     </div>
 </div>
 <!-- ------------------------------------------------------------ Document Info Modal END --------------------------------------------------------------- -->
+<!-- Modal for Closed -->
+<div class="modal fade" id="addClosedModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle">
+    <div class="modal-dialog modal-lg " role="document">
+        <div class="modal-content" style="background-color: white">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Update Closed Status</h5>
+                <button type="button" class="close addcloseModal" data-dismiss="modal" aria-label="Close" id="closedModal">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <div class="row">
+                        <input type="hidden" name="orgin_closed_table" id="orgin_closed_table"><!-- this is to reset the table contents -->
+                        <input type="hidden" name="close_cus_id" id='close_cus_id'>
+                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                            <div class="form-group">
+                                <label for="aadhar_num">Aadhar Number</label><span class="required">&nbsp;*</span>
+                                <input type="text" name="aadhar_num" id="aadhar_num" class='form-control'  tabindex="1"  readonly>
+                            </div>
+
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                            <div class="form-group">
+                                <label for="customer_id">Customer ID</label><span class="required">&nbsp;*</span>
+                                <input type="text" name="customer_id" id="customer_id" class='form-control'  tabindex="1" readonly>
+                            </div>
+
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                            <div class="form-group">
+                                <label for="customer_name">Customer Name</label><span class="required">&nbsp;*</span>
+                                <input type="text" name="customer_name" id="customer_name" class='form-control' tabindex="1" readonly>
+                            </div>
+
+                        </div>
+                        <div class="col-sm-4 col-md-4 col-lg-4">
+                            <div class="form-group">
+                                <label for="closed_Sts"> Closed Status </label> <span class="required">*</span>
+                                <select type="text" class="form-control" name="closed_Sts" id="closed_Sts"  tabindex="1">
+                                    <option value=""> Select Closed Status </option>
+                                    <option value="2"> Waiting List </option>
+                                    <option value="3"> Block List </option>
+                                </select>
+                                <span class="text-danger" id="closedStatusCheck" style="display:none;">Please Select Closed Status </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4 col-lg-4 d-flex align-items-end">
+                            <div class="form-group mb-3">
+                                <button name="submit_closed" id="submit_closed" class="btn btn-primary" tabindex="1">&nbsp;Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary addcloseModal" data-dismiss="modal" tabindex="1">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

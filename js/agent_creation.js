@@ -4,10 +4,10 @@ $(document).ready(function () {
         getAgentCode();
 
     });
-      $('#mobile1, #mobile2').change(function () {
+    $('#mobile1, #mobile2').change(function () {
         checkMobileNo($(this).val(), $(this).attr('id'));
     });
-//////////////////////////////////////////////Submit Agent Creation Start//////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////Submit Agent Creation Start//////////////////////////////////////////////////////////////////////////
     $('#submit_agent_creation').click(function (event) {
         event.preventDefault();
         //Validation
@@ -23,25 +23,31 @@ $(document).ready(function () {
         });
 
         if (isValid) {
-            $.post('api/agent_creation/submit_agent_creation.php', { agent_code, agent_name, mobile1, mobile2, area, occupation, agent_id }, function (response) {
-                if (response == '2') {
-                    swalSuccess('Success', 'Agent Added Successfully!');
-                } else if (response == '1') {
-                    swalSuccess('Success', 'Agent Updated Successfully!');
-                } else {
-                    swalError('Error', 'Error Occurred!');
-                }
-                $('#agent_id').val('');
-                $('#agent_creation').trigger('reset');
-                getAgentTable();
-                swapTableAndCreation();//to change to div to table content.
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Agent Creation?",
+                function () {
+                    $.post('api/agent_creation/submit_agent_creation.php', { agent_code, agent_name, mobile1, mobile2, area, occupation, agent_id }, function (response) {
+                        if (response == '2') {
+                            swalSuccess('Success', 'Agent Added Successfully!');
+                        } else if (response == '1') {
+                            swalSuccess('Success', 'Agent Updated Successfully!');
+                        } else {
+                            swalError('Error', 'Error Occurred!');
+                        }
+                        $('#agent_id').val('');
+                        $('#agent_creation').trigger('reset');
+                        getAgentTable();
+                        swapTableAndCreation();//to change to div to table content.
 
-            });
+                    });
+                }
+            )
 
         }
     });
-///////////////////////////////////////////////////////////////////////////////////////Submit Agent Creation End//////////////////////////////////////////////////////////////////////////
-  
+    ///////////////////////////////////////////////////////////////////////////////////////Submit Agent Creation End//////////////////////////////////////////////////////////////////////////
+
     ////////////////////////////////////////////////////////Agent Edit Start///////////////////////////////////////////////////////
     $(document).on('click', '.agentActionBtn', function () {
         var id = $(this).attr('value'); // Get value attribute
@@ -57,14 +63,14 @@ $(document).ready(function () {
 
         }, 'json');
     });
- ////////////////////////////////////////////////////////Agent Edit End///////////////////////////////////////////////////////
- ////////////////////////////////////////////////////////Agent Delete Start///////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////Agent Edit End///////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////Agent Delete Start///////////////////////////////////////////////////////
     $(document).on('click', '.agentDeleteBtn', function () {
         var id = $(this).attr('value');
         swalConfirm('Delete', 'Do you want to Delete the Agent Details?', getAgentDelete, id);
         return;
     });
- ////////////////////////////////////////////////////////Agent Delete End///////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////Agent Delete End///////////////////////////////////////////////////////
     $('button[type="reset"], #back_btn').click(function (event) {
         event.preventDefault();
         $('input').each(function () {
@@ -90,7 +96,7 @@ function getAgentTable() {
             'action'
         ];
         appendDataToTable('#agent_create', response, columnMapping);
-        setdtable('#agent_create',"Agent List");
+        setdtable('#agent_create', "Agent List");
 
     }, 'json')
 }

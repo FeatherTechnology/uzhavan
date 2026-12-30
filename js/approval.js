@@ -232,15 +232,20 @@ $(document).ready(function () {
         });
 
         if (isValid) {
-            $.post('api/loan_entry/submit_family_info.php', { cus_id, fam_name, fam_relationship, remarks, fam_age, fam_live, fam_occupation, fam_aadhar, fam_mobile, family_id }, function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Family Info Added Successfully!');
-                } else {
-                    swalSuccess('Success', 'Family Info Updated Successfully!');
-                }
-                // Refresh the family table
-                getFamilyTable();
-            });
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Family Info?",
+                function () {
+                    $.post('api/loan_entry/submit_family_info.php', { cus_id, fam_name, fam_relationship, remarks, fam_age, fam_live, fam_occupation, fam_aadhar, fam_mobile, family_id }, function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Family Info Added Successfully!');
+                        } else {
+                            swalSuccess('Success', 'Family Info Updated Successfully!');
+                        }
+                        // Refresh the family table
+                        getFamilyTable();
+                    });
+                })
         }
     });
     $(document).on('click', '.familyActionBtn', function () {
@@ -255,7 +260,7 @@ $(document).ready(function () {
             $('#fam_occupation').val(response[0].fam_occupation);
             $('#fam_aadhar').val(response[0].fam_aadhar);
             $('#fam_mobile').val(response[0].fam_mobile);
-            (response[0].fam_aadhar !='') ? $("#fam_aadhar").prop('readonly', true) : $("#fam_aadhar").prop('readonly', false);
+            (response[0].fam_aadhar != '') ? $("#fam_aadhar").prop('readonly', true) : $("#fam_aadhar").prop('readonly', false);
         }, 'json');
     });
 
@@ -285,14 +290,19 @@ $(document).ready(function () {
             }
         });
         if (isValid) {
-            $.post('api/loan_entry/submit_property.php', { cus_id, property, property_detail, property_holder, property_id, cus_profile_id }, function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Property Info Added Successfully!');
-                } else {
-                    swalSuccess('Success', 'Property Info Updated Successfully!')
-                }
-                getPropertyTable();
-            });
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Property Info?",
+                function () {
+                    $.post('api/loan_entry/submit_property.php', { cus_id, property, property_detail, property_holder, property_id, cus_profile_id }, function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Property Info Added Successfully!');
+                        } else {
+                            swalSuccess('Success', 'Property Info Updated Successfully!')
+                        }
+                        getPropertyTable();
+                    });
+                })
         }
     });
 
@@ -375,26 +385,29 @@ $(document).ready(function () {
         });
         if (isValid) {
 
-                    var formData = new FormData();
+            var formData = new FormData();
 
-                    formData.append("cus_id", cus_id);
-                    formData.append("cus_profile_id", cus_profile_id);
-                    formData.append("bank_upload", bank_upload);
-                    formData.append("bnk_upload", bnk_upload);
-                    formData.append("bank_name", bank_name);
-                    formData.append("branch_name", branch_name);
-                    formData.append("acc_holder_name", acc_holder_name);
-                    formData.append("acc_number", acc_number);
-                    formData.append("ifsc_code", ifsc_code);
-                    formData.append("bank_id", bank_id);
-
+            formData.append("cus_id", cus_id);
+            formData.append("cus_profile_id", cus_profile_id);
+            formData.append("bank_upload", bank_upload);
+            formData.append("bnk_upload", bnk_upload);
+            formData.append("bank_name", bank_name);
+            formData.append("branch_name", branch_name);
+            formData.append("acc_holder_name", acc_holder_name);
+            formData.append("acc_number", acc_number);
+            formData.append("ifsc_code", ifsc_code);
+            formData.append("bank_id", bank_id);
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Bank Info?",
+                function () {
                     $.ajax({
                         url: "api/loan_entry/submit_bank.php",
                         type: "POST",
                         data: formData,
                         processData: false,
                         contentType: false,
-                        success: function(response) {
+                        success: function (response) {
                             if (response == 1) {
                                 swalSuccess('Success', 'Bank Info Added Successfully!');
                             } else {
@@ -403,7 +416,8 @@ $(document).ready(function () {
                             getBankTable();
                         }
                     });
-            }
+                })
+        }
     })
 
     $(document).on('click', '.bankActionBtn', function () {
@@ -457,30 +471,35 @@ $(document).ready(function () {
             kycDetail.append('upload', upload)
             kycDetail.append('kyc_upload', kyc_upload)
             kycDetail.append('kyc_id', kyc_id)
-            $.ajax({
-                url: 'api/loan_entry/submit_kyc.php',
-                type: 'post',
-                data: kycDetail,
-                contentType: false,
-                processData: false,
-                cache: false,
-                success: function (response) {
-                    if (response = 'Success') {
-                        if (kyc_id == '') {
-                            swalSuccess('Success', 'KYC Added Successfully!');
-                            $('.kyc_name_div').hide();
-                            $('.fam_mem_div').hide();
-                        } else {
-                            swalSuccess('Success', 'KYC Updated Successfully!')
-                            $('.kyc_name_div').hide();
-                            $('.fam_mem_div').hide();
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this KYC Info?",
+                function () {
+                    $.ajax({
+                        url: 'api/loan_entry/submit_kyc.php',
+                        type: 'post',
+                        data: kycDetail,
+                        contentType: false,
+                        processData: false,
+                        cache: false,
+                        success: function (response) {
+                            if (response = 'Success') {
+                                if (kyc_id == '') {
+                                    swalSuccess('Success', 'KYC Added Successfully!');
+                                    $('.kyc_name_div').hide();
+                                    $('.fam_mem_div').hide();
+                                } else {
+                                    swalSuccess('Success', 'KYC Updated Successfully!')
+                                    $('.kyc_name_div').hide();
+                                    $('.fam_mem_div').hide();
+                                }
+                            } else {
+                                swalError('Error', 'Error in table');
+                            }
+                            getKycTable();
                         }
-                    } else {
-                        swalError('Error', 'Error in table');
-                    }
-                    getKycTable();
-                }
-            });
+                    });
+                })
         }
     });
 
@@ -622,16 +641,21 @@ $(document).ready(function () {
             }
         });
         if (isValid) {
-            $.post('api/loan_entry/submit_feedback.php', { cus_id, feedback_label, feedback, cus_remark, add_feedBack, cus_profile_id }, function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'FeedBack Info Added Successfully!');
-                } else if (response == '2') {
-                    swalSuccess('Success', 'FeedBack Info Updated Successfully!')
-                } else {
-                    swalError('Error', 'Error Occurred!')
-                }
-                getFeedBackTable();
-            });
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Feedback Info?",
+                function () {
+                    $.post('api/loan_entry/submit_feedback.php', { cus_id, feedback_label, feedback, cus_remark, add_feedBack, cus_profile_id }, function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'FeedBack Info Added Successfully!');
+                        } else if (response == '2') {
+                            swalSuccess('Success', 'FeedBack Info Updated Successfully!')
+                        } else {
+                            swalError('Error', 'Error Occurred!')
+                        }
+                        getFeedBackTable();
+                    });
+                })
         }
     })
 
@@ -823,31 +847,36 @@ $(document).ready(function () {
             entryDetail.append('customer_profile_id', customer_profile_id)
 
             // AJAX call to submit data
-            $.ajax({
-                url: 'api/loan_entry/submit_cus_profile.php',
-                type: 'POST',
-                data: entryDetail,
-                contentType: false,
-                processData: false,
-                cache: false,
-                dataType: 'json',
-                success: function (response) {
-                    // Handle success response
-                    if (response.status == 0) {
-                        swalSuccessOk('Success', 'Customer Profile Updated Successfully!', function () {
-                            $('#documentation').trigger('click');
-                            $('html, body').animate({
-                                scrollTop: $('.page-content').offset().top
-                            }, 3000);
-                        });
-                    }
-                    $('#customer_profile_id').val(response.last_id);
-                    $('#cus_profile_id').val(response.last_id);
-                },
-                error: function () {
-                    swalError('Error', 'Error occurred while processing your request.');
-                }
-            });
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Customer Profile?",
+                function () {
+                    $.ajax({
+                        url: 'api/loan_entry/submit_cus_profile.php',
+                        type: 'POST',
+                        data: entryDetail,
+                        contentType: false,
+                        processData: false,
+                        cache: false,
+                        dataType: 'json',
+                        success: function (response) {
+                            // Handle success response
+                            if (response.status == 0) {
+                                swalSuccessOk('Success', 'Customer Profile Updated Successfully!', function () {
+                                    $('#documentation').trigger('click');
+                                    $('html, body').animate({
+                                        scrollTop: $('.page-content').offset().top
+                                    }, 3000);
+                                });
+                            }
+                            $('#customer_profile_id').val(response.last_id);
+                            $('#cus_profile_id').val(response.last_id);
+                        },
+                        error: function () {
+                            swalError('Error', 'Error occurred while processing your request.');
+                        }
+                    });
+                })
 
         }
     });
@@ -930,7 +959,7 @@ $(document).ready(function () {
                     $('#customer_profile_id').val(response.last_id);
                     $('#per_pic').val(response.pic);
                     $('#cus_data').val(response.cus_data);
-                    getLoanCount(cus_id,response.last_id);
+                    getLoanCount(cus_id, response.last_id);
                     if (response.cus_data == 'Existing') {
                         $('.cus_status_div').show();
                         // $('.loan_count_div').show();
@@ -1003,7 +1032,7 @@ $(document).ready(function () {
         }
     });
 
-    
+
     $('#add_cus_label').click(function () {
         getFeedbackAccess();
     });
@@ -1011,17 +1040,17 @@ $(document).ready(function () {
     // $('.feedbackEditBtn').click(function () {
     $(document).on('click', '.feedbackEditBtn', function () {
         let id = $(this).attr('value');
-        console.log("id",id);
-        $.post('api/loan_entry/get_feedback_name.php', {id:id }, function (response) {
+        console.log("id", id);
+        $.post('api/loan_entry/get_feedback_name.php', { id: id }, function (response) {
             $('#feedbackname').val(response[0].feedback_name);
             $('#fedbackname_id').val(response[0].id);
-    }, 'json'); 
+        }, 'json');
     });
 
     $(document).on('click', '.feedbackNameDeleteBtn', function () {
         let id = $(this).attr('value');
         swalConfirm('Delete', 'Are you sure you want to delete this  Feedback Name ?', deleteFeedbackName, id);
-       
+
     });
 
     $('#submit_feedback_lable').click(function () {
@@ -1047,10 +1076,10 @@ $(document).ready(function () {
                     swalSuccess('Success', 'FeedBack Name Added Successfully!');
                 } else if (response == '2') {
                     swalSuccess('Success', 'FeedBack Name Updated Successfully!')
-                } else if(response == '3'){
-                     swalError('Warning', 'Feedback name already exists');
+                } else if (response == '3') {
+                    swalError('Warning', 'Feedback name already exists');
                 }
-                 else {
+                else {
                     swalError('Error', 'Error Occurred!')
                 }
                 getFeedBackLabelList();
@@ -1086,7 +1115,7 @@ $(document).ready(function () {
 
     });
 
-   $('#search_loan').click(function () {
+    $('#search_loan').click(function () {
         saveApprovalFilters();
         getApprovalTable();
     });
@@ -1139,12 +1168,12 @@ $(function () {
 });
 
 function initDueDatePicker() {
-    let method='';
-    if($('#profit_type_calc').val()=='0'){
-     method = 1;
+    let method = '';
+    if ($('#profit_type_calc').val() == '0') {
+        method = 1;
 
-    }else{
-      method = $('#scheme_due_method_calc').val();
+    } else {
+        method = $('#scheme_due_method_calc').val();
 
     }
 
@@ -1159,7 +1188,7 @@ function initDueDatePicker() {
         minDate: "today",
 
         enable: [
-            function(date) {
+            function (date) {
 
                 // Daily
                 if (method == '3') {
@@ -1196,15 +1225,15 @@ function initDueDatePicker() {
             }
         ]
     });
-     $('#due_startdate_calc').removeAttr('readonly');
+    $('#due_startdate_calc').removeAttr('readonly');
 }
 
 
-function getLoanCount(cus_id,profile_id) {
+function getLoanCount(cus_id, profile_id) {
     $.ajax({
         url: 'api/loan_entry/get_loan_count.php',
         type: 'POST',
-        data: { cus_id: cus_id , profile_id : profile_id},
+        data: { cus_id: cus_id, profile_id: profile_id },
         dataType: 'json',
         cache: false,
         success: function (response) {
@@ -1222,7 +1251,7 @@ function getApprovalTable() {
     let loan_cat = $("#loan_cat_search").val();
 
     let params = { branch: branch, line: line, loan_cat: loan_cat };
-    serverSideTable('#approval_table', params, 'api/approval_files/approval_list.php',"Approval List");
+    serverSideTable('#approval_table', params, 'api/approval_files/approval_list.php', "Approval List");
 }
 
 function moveToNext(cus_sts_id, cus_sts) {
@@ -1440,7 +1469,7 @@ function getFamilyInfoTable() {
             'fam_mobile',
         ];
         appendDataToTable('#fam_info_table', response, columnMapping);
-        setdtable('#fam_info_table',"Family List");
+        setdtable('#fam_info_table', "Family List");
     }, 'json')
 }
 
@@ -1556,7 +1585,7 @@ function getPropertyTable() {
             'action'
         ];
         appendDataToTable('#property_creation_table', response, columnMapping);
-        setdtable('#property_creation_table',"Property Creation List");
+        setdtable('#property_creation_table', "Property Creation List");
         $('#property_form input').val('');
         $('#property_form input').css('border', '1px solid #cecece');
         $('#property_form select').css('border', '1px solid #cecece');
@@ -1578,7 +1607,7 @@ function getPropertyInfoTable() {
             'fam_relationship',
         ];
         appendDataToTable('#prop_info', response, columnMapping);
-        setdtable('#prop_info',"Property List");
+        setdtable('#prop_info', "Property List");
     }, 'json')
 }
 
@@ -1657,7 +1686,7 @@ function getBankTable() {
             'action'
         ];
         appendDataToTable('#bank_creation_table', response, columnMapping);
-        setdtable('#bank_creation_table',"Bank Creation List");
+        setdtable('#bank_creation_table', "Bank Creation List");
         $('#bank_form input').val('');
         $('#bank_form input').css('border', '1px solid #cecece');
 
@@ -1678,7 +1707,7 @@ function getBankInfoTable() {
             'upload',
         ];
         appendDataToTable('#bank_info', response, columnMapping);
-        setdtable('#bank_info',"Bank List");
+        setdtable('#bank_info', "Bank List");
     }, 'json')
 }
 function getFeedBackTable() {
@@ -1693,7 +1722,7 @@ function getFeedBackTable() {
             'action'
         ];
         appendDataToTable('#feedback_table', response, columnMapping);
-        setdtable('#feedback_table',"Feedback Creation List");
+        setdtable('#feedback_table', "Feedback Creation List");
         $('#feedback_form input').css('border', '1px solid #cecece');
         $('#feedback_form select').css('border', '1px solid #cecece');
         $('#feedback_form input').val('');
@@ -1717,7 +1746,7 @@ function getFeedBackInfoTable() {
             'cus_remark'
         ];
         appendDataToTable('#feedbackListTable', response, columnMapping);
-        setdtable('#feedbackListTable',"Feedback List");
+        setdtable('#feedbackListTable', "Feedback List");
     }, 'json')
 }
 
@@ -1738,7 +1767,7 @@ function getKycDelete(id) {
 
 function getKycTable() {
     let cus_id = $('#auto_gen_cus_id').val();
-    
+
     $.post('api/loan_entry/kyc_creation_list.php', { cus_id }, function (response) {
         var columnMapping = [
             'sno',
@@ -1750,7 +1779,7 @@ function getKycTable() {
             'action'
         ];
         appendDataToTable('#kyc_creation_table', response, columnMapping);
-        setdtable('#kyc_creation_table',"KYC Creation List");
+        setdtable('#kyc_creation_table', "KYC Creation List");
         $('#kyc_form input').val('');
         $('#kyc_form input').css('border', '1px solid #cecece');
         $('#kyc_form select').css('border', '1px solid #cecece');
@@ -1774,7 +1803,7 @@ function getKycInfoTable() {
             'upload',
         ];
         appendDataToTable('#kyc_info', response, columnMapping);
-        setdtable('#kyc_info',"KYC List");
+        setdtable('#kyc_info', "KYC List");
     }, 'json')
 }
 function getFamilyMemberData() {
@@ -1830,7 +1859,7 @@ function getProofTable() {
             'action'
         ];
         appendDataToTable('#proof_creation_table', response, columnMapping);
-        setdtable('#proof_creation_table',"Proff Creation List");
+        setdtable('#proof_creation_table', "Proff Creation List");
     }, 'json')
 }
 
@@ -1944,17 +1973,17 @@ function checkAdditionalRenewal(cus_id) {
 }
 
 function fingerprintTable() {//To Get family member's name are required for scanning fingerprint
-  let aadhar_nums = $('#aadhar_nums').val();
-  let cus_id = $('#auto_gen_cus_id').val();
-  $.ajax({
-    url: 'api/loan_entry/getNamesForFingerprint.php',
-    data: { cus_id ,aadhar_nums},
-    type: 'post',
-    cache: false,
-    success: function (html) {
-      $('.fingerprintTable').html(html);
-    }
-  })
+    let aadhar_nums = $('#aadhar_nums').val();
+    let cus_id = $('#auto_gen_cus_id').val();
+    $.ajax({
+        url: 'api/loan_entry/getNamesForFingerprint.php',
+        data: { cus_id, aadhar_nums },
+        type: 'post',
+        cache: false,
+        success: function (html) {
+            $('.fingerprintTable').html(html);
+        }
+    })
 }
 async function editCustmerProfile(id) {
     try {
@@ -2024,14 +2053,14 @@ async function editCustmerProfile(id) {
         $('#area').trigger('change');
         $('#guarantor_name').trigger('change');
         let cus_id = $('#auto_gen_cus_id').val();
-        getLoanCount(cus_id,id);
+        getLoanCount(cus_id, id);
 
         // Show/hide based on customer data
         if (data.cus_data === 'Existing') {
             $('.cus_status_div').show();
             checkAdditionalRenewal(data.cus_id);
             // $('.loan_count_div').show();
-           
+
         } else {
             $('.cus_status_div').hide();
             $('#data_checking_table_div').hide();
@@ -2311,7 +2340,7 @@ $(document).ready(function () {
     }
 
     // $('#scheme_day_calc').change(function () {
-       
+
     // })
 
     $('#due_startdate_calc').change(function () {
@@ -2431,31 +2460,36 @@ $(document).ready(function () {
 
 
             if (isFormDataValid(formData)) {
-                $.post('api/loan_entry/loan_calculation/submit_loan_calculation.php', formData, function (response) {
-                    if (response.status == '1') {
-                        swalSuccessOk('Success', 'Loan Calculation Added Successfully!', function () {
-                            if ($('.page-content').length) {
-                                $('html, body').animate({
-                                    scrollTop: $('.page-content').offset().top
-                                }, 3000);
+                swalConfirm(
+                    "Are you sure?",
+                    "Do you want to submit this Loan Calculation?",
+                    function () {
+                        $.post('api/loan_entry/loan_calculation/submit_loan_calculation.php', formData, function (response) {
+                            if (response.status == '1') {
+                                swalSuccessOk('Success', 'Loan Calculation Added Successfully!', function () {
+                                    if ($('.page-content').length) {
+                                        $('html, body').animate({
+                                            scrollTop: $('.page-content').offset().top
+                                        }, 3000);
 
+                                    }
+                                });
+                            } else if (response.status == '2') {
+                                swalSuccessOk('Success', 'Loan Calculation Updated Successfully!', function () {
+                                    if ($('.page-content').length) {
+                                        $('html, body').animate({
+                                            scrollTop: $('.page-content').offset().top
+                                        }, 3000);
+
+                                    }
+                                });
+                            } else {
+                                swalError('Error', 'Error Occurs!')
                             }
-                        });
-                    } else if (response.status == '2') {
-                        swalSuccessOk('Success', 'Loan Calculation Updated Successfully!', function () {
-                            if ($('.page-content').length) {
-                                $('html, body').animate({
-                                    scrollTop: $('.page-content').offset().top
-                                }, 3000);
 
-                            }
-                        });
-                    } else {
-                        swalError('Error', 'Error Occurs!')
-                    }
-
-                    $('#loan_calculation_id').val(response.last_id);
-                }, 'json');
+                            $('#loan_calculation_id').val(response.last_id);
+                        }, 'json');
+                    })
             }
         } else {
             swalError('Submit Customer Profile', 'Before Loan Calculation')
@@ -2612,11 +2646,11 @@ function dueMethodScheme(schemeDueMethod, loanCatId) {
         $('.scheme_day_calc').val('');
     }
 
-    if(schemeDueMethod == '1'){
+    if (schemeDueMethod == '1') {
         $('.month_days_div').show();
-    }else{
-         $('.month_days_div').hide();
-         $('#month_dates').val('');
+    } else {
+        $('.month_days_div').hide();
+        $('#month_dates').val('');
     }
 }
 
@@ -3051,7 +3085,7 @@ function resetValidation() {
 function isFormDataValid(formData) {
     let isValid = true;
     const excludedFields = [
-        'loan_amnt_calc', 'principal_amnt_calc', 'interest_amnt_calc', 'total_amnt_calc','month_dates',
+        'loan_amnt_calc', 'principal_amnt_calc', 'interest_amnt_calc', 'total_amnt_calc', 'month_dates',
         'processing_fees_calculate', 'net_cash_calc',
         'due_amnt_calc', 'doc_charge_calculate',
         'id', 'category_info_calc', 'due_method_calc', 'due_type_calc', 'profit_method_calc',
@@ -3160,7 +3194,7 @@ function getDocNeedTable(cusProfileId) {
             "action"
         ]
         appendDataToTable('#doc_need_table', response, loanCategoryColumn);
-        setdtable('#doc_need_table',"Document Creation List");
+        setdtable('#doc_need_table', "Document Creation List");
     }, 'json');
 }
 
@@ -3222,7 +3256,7 @@ function loanCalculationEdit(id) {
                 $('#month_dates').val(response[0].month_date);
                 $('#agent_id_calc').val(response[0].agent_id);
                 $('#agent_name_calc').val(response[0].agent_name);
-                 // Load calendar rules
+                // Load calendar rules
                 initDueDatePicker();
 
                 // Set saved date
@@ -3392,33 +3426,37 @@ $('#signInfoBtn').click(function () {
                 signedInfo.append('sign_upload[]', sign_upload[i]);
             }
         }
+        swalConfirm(
+            "Are you sure?",
+            "Do you want to submit this Signed Doc Info?",
+            function () {
+                // Send using AJAX
+                $.ajax({
+                    url: 'api/loan_entry/signed_doc_info_submit.php',
+                    type: 'POST',
+                    data: signedInfo,
+                    contentType: false,
+                    processData: false,
+                    success: function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Signed Doc Info Added Successfully!');
+                        } else if (response == '2') {
+                            swalSuccess('Success', 'Signed Doc Info Updated Successfully!');
+                        } else {
+                            swalError('Error', 'Error Occurred');
+                        }
 
-        // Send using AJAX
-        $.ajax({
-            url: 'api/loan_entry/signed_doc_info_submit.php',
-            type: 'POST',
-            data: signedInfo,
-            contentType: false,
-            processData: false,
-            success: function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Signed Doc Info Added Successfully!');
-                } else if (response == '2') {
-                    swalSuccess('Success', 'Signed Doc Info Updated Successfully!');
-                } else {
-                    swalError('Error', 'Error Occurred');
-                }
-
-                getSignedDocTable();
-                $('#signedID').val('');
-                $("#cus_name_div").hide();
-                $("#guar_name_div").hide();
-                $("#relation_doc").hide();
-            },
-            error: function () {
-                swalError('Error', 'Request Failed. Please try again.');
-            }
-        });
+                        getSignedDocTable();
+                        $('#signedID').val('');
+                        $("#cus_name_div").hide();
+                        $("#guar_name_div").hide();
+                        $("#relation_doc").hide();
+                    },
+                    error: function () {
+                        swalError('Error', 'Request Failed. Please try again.');
+                    }
+                });
+            })
     }
 })
 
@@ -3568,30 +3606,34 @@ $('#submit_cheque_info').click(function (event) {
         for (var a = 0; a < cq_upload.length; a++) {
             chequeInfo.append('cq_upload[]', cq_upload[a])
         }
+        swalConfirm(
+            "Are you sure?",
+            "Do you want to submit this Cheque Info?",
+            function () {
+                $.ajax({
+                    url: 'api/loan_issue_files/submit_cheque_info.php',
+                    type: 'post',
+                    data: chequeInfo,
+                    contentType: false,
+                    processData: false,
+                    cache: false,
+                    dataType: 'json',
+                    success: function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Cheque Info Updated Successfully')
+                        } else if (response == '2') {
+                            swalSuccess('Success', 'Cheque Info Added Successfully')
+                        } else {
+                            swalError('Alert', 'Failed')
+                        }
+                        getChequeCreationTable();
+                        $('#clear_cheque_form').trigger('click');
+                        $('#cheque_info_id').val('');
 
-        $.ajax({
-            url: 'api/loan_issue_files/submit_cheque_info.php',
-            type: 'post',
-            data: chequeInfo,
-            contentType: false,
-            processData: false,
-            cache: false,
-            dataType: 'json',
-            success: function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Cheque Info Updated Successfully')
-                } else if (response == '2') {
-                    swalSuccess('Success', 'Cheque Info Added Successfully')
-                } else {
-                    swalError('Alert', 'Failed')
-                }
-                getChequeCreationTable();
-                $('#clear_cheque_form').trigger('click');
-                $('#cheque_info_id').val('');
-
-                $('.cq_fam_member').hide();
-            }
-        });
+                        $('.cq_fam_member').hide();
+                    }
+                });
+            })
     }
 });
 
@@ -3709,27 +3751,31 @@ $('#submit_doc_info').click(function (event) {
         docInfo.append('cus_id', cus_id);
         docInfo.append('customer_profile_id', customer_profile_id);
         docInfo.append('id', doc_info_id);
-
-        $.ajax({
-            url: 'api/loan_issue_files/submit_document_info.php',
-            type: 'post',
-            data: docInfo,
-            contentType: false,
-            processData: false,
-            cache: false,
-            success: function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Document Info Updated Successfully')
-                } else if (response == '2') {
-                    swalSuccess('Success', 'Document Info Added Successfully')
-                } else {
-                    swalError('Alert', 'Failed')
-                }
-                getDocCreationTable();
-                $('#clear_doc_form').trigger('click');
-                $('#doc_info_id').val('');
-            }
-        });
+        swalConfirm(
+            "Are you sure?",
+            "Do you want to submit this Document Info?",
+            function () {
+                $.ajax({
+                    url: 'api/loan_issue_files/submit_document_info.php',
+                    type: 'post',
+                    data: docInfo,
+                    contentType: false,
+                    processData: false,
+                    cache: false,
+                    success: function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Document Info Updated Successfully')
+                        } else if (response == '2') {
+                            swalSuccess('Success', 'Document Info Added Successfully')
+                        } else {
+                            swalError('Alert', 'Failed')
+                        }
+                        getDocCreationTable();
+                        $('#clear_doc_form').trigger('click');
+                        $('#doc_info_id').val('');
+                    }
+                });
+            })
     }
 });
 
@@ -3814,27 +3860,31 @@ $('#submit_mortgage_info').click(function (event) {
         mortgageInfo.append('cus_id', cus_id);
         mortgageInfo.append('customer_profile_id', customer_profile_id);
         mortgageInfo.append('id', mortgage_info_id);
-
-        $.ajax({
-            url: 'api/loan_issue_files/submit_mortgage_info.php',
-            type: 'post',
-            data: mortgageInfo,
-            contentType: false,
-            processData: false,
-            cache: false,
-            success: function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Mortgage Info Updated Successfully')
-                } else if (response == '2') {
-                    swalSuccess('Success', 'Mortgage Info Added Successfully')
-                } else {
-                    swalError('Alert', 'Failed')
-                }
-                getMortCreationTable()
-                $('#clear_mortgage_form').trigger('click');
-                $('#mortgage_info_id').val('');
-            }
-        });
+        swalConfirm(
+            "Are you sure?",
+            "Do you want to submit this Mortgage Info?",
+            function () {
+                $.ajax({
+                    url: 'api/loan_issue_files/submit_mortgage_info.php',
+                    type: 'post',
+                    data: mortgageInfo,
+                    contentType: false,
+                    processData: false,
+                    cache: false,
+                    success: function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Mortgage Info Updated Successfully')
+                        } else if (response == '2') {
+                            swalSuccess('Success', 'Mortgage Info Added Successfully')
+                        } else {
+                            swalError('Alert', 'Failed')
+                        }
+                        getMortCreationTable()
+                        $('#clear_mortgage_form').trigger('click');
+                        $('#mortgage_info_id').val('');
+                    }
+                });
+            })
     }
 });
 
@@ -3922,27 +3972,31 @@ $('#submit_endorsement').click(function (event) {
         endorsementInfo.append('cus_id', cus_id);
         endorsementInfo.append('customer_profile_id', customer_profile_id);
         endorsementInfo.append('id', endorsement_info_id);
-
-        $.ajax({
-            url: 'api/loan_issue_files/submit_endorsement_info.php',
-            type: 'post',
-            data: endorsementInfo,
-            contentType: false,
-            processData: false,
-            cache: false,
-            success: function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Endorsement Info Updated Successfully')
-                } else if (response == '2') {
-                    swalSuccess('Success', 'Endorsement Info Added Successfully')
-                } else {
-                    swalError('Alert', 'Failed')
-                }
-                getEndorsementCreationTable()
-                $('#clear_endorsement_form').trigger('click');
-                $('#endorsement_info_id').val('');
-            }
-        });
+        swalConfirm(
+            "Are you sure?",
+            "Do you want to submit this Endorsement Info?",
+            function () {
+                $.ajax({
+                    url: 'api/loan_issue_files/submit_endorsement_info.php',
+                    type: 'post',
+                    data: endorsementInfo,
+                    contentType: false,
+                    processData: false,
+                    cache: false,
+                    success: function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Endorsement Info Updated Successfully')
+                        } else if (response == '2') {
+                            swalSuccess('Success', 'Endorsement Info Added Successfully')
+                        } else {
+                            swalError('Alert', 'Failed')
+                        }
+                        getEndorsementCreationTable()
+                        $('#clear_endorsement_form').trigger('click');
+                        $('#endorsement_info_id').val('');
+                    }
+                });
+            })
     }
 });
 
@@ -4002,18 +4056,23 @@ $('#submit_gold_info').click(function (event) {
     });
 
     if (isValid) {
-        $.post('api/loan_issue_files/submit_gold_info.php', goldInfo, function (response) {
-            if (response == '1') {
-                swalSuccess('Success', 'Gold Info Updated Successfully')
-            } else if (response == '2') {
-                swalSuccess('Success', 'Gold Info Added Successfully')
-            } else {
-                swalError('Alert', 'Failed')
-            }
-            getGoldCreationTable()
-            $('#clear_gold_form').trigger('click');
-            $('#gold_info_id').val('');
-        });
+        swalConfirm(
+            "Are you sure?",
+            "Do you want to submit this Gold Info?",
+            function () {
+                $.post('api/loan_issue_files/submit_gold_info.php', goldInfo, function (response) {
+                    if (response == '1') {
+                        swalSuccess('Success', 'Gold Info Updated Successfully')
+                    } else if (response == '2') {
+                        swalSuccess('Success', 'Gold Info Added Successfully')
+                    } else {
+                        swalError('Alert', 'Failed')
+                    }
+                    getGoldCreationTable()
+                    $('#clear_gold_form').trigger('click');
+                    $('#gold_info_id').val('');
+                });
+            })
     }
 });
 
@@ -4082,7 +4141,7 @@ function getDocNeedTable(cusProfileId) {
             "document_name"
         ]
         appendDataToTable('#doc_need_table', response, docColumn);
-        setdtable('#doc_need_table',"Document List");
+        setdtable('#doc_need_table', "Document List");
     }, 'json');
 }
 
@@ -4156,7 +4215,7 @@ function getSignedDocTable() {
             "action"
         ]
         appendDataToTable('#singnedTable', response, signColumn);
-        setdtable('#singnedTable',"Signed Creation List");
+        setdtable('#singnedTable', "Signed Creation List");
         $("#sign_type").val("");
         $("#cus_name_div").hide();
         $("#signType_cus_name").val('');
@@ -4188,7 +4247,7 @@ function getSignedDocInfoTable() {
             "upload"
         ]
         appendDataToTable('#signDocResetTable', response, signColumn);
-        setdtable('#signDocResetTable',"Signed List");
+        setdtable('#signDocResetTable', "Signed List");
     }, 'json');
 }
 
@@ -4218,7 +4277,7 @@ function getChequeCreationTable() {
             "action"
         ]
         appendDataToTable('#cheque_creation_table', response, chequeColumn);
-        setdtable('#cheque_creation_table',"Cheque Creation List");
+        setdtable('#cheque_creation_table', "Cheque Creation List");
     }, 'json');
 }
 
@@ -4243,7 +4302,7 @@ function getChequeInfoTable() {
         ];
 
         appendDataToTable('#cheque_info_table', response, chequeColumn);
-        setdtable('#cheque_info_table',"Cheque List");
+        setdtable('#cheque_info_table', "Cheque List");
 
     }, 'json');
 }
@@ -4273,7 +4332,7 @@ function getDocCreationTable() {
             "action"
         ]
         appendDataToTable('#doc_creation_table', response, docInfoColumn);
-        setdtable('#doc_creation_table',"Document Creation List")
+        setdtable('#doc_creation_table', "Document Creation List")
     }, 'json');
 }
 
@@ -4356,7 +4415,7 @@ function getMortInfoTable() {
             "upload"
         ]
         appendDataToTable('#mortgage_info', response, mortgageColumn);
-        setdtable('#mortgage_info',"Mortgage List")
+        setdtable('#mortgage_info', "Mortgage List")
     }, 'json');
 }
 
@@ -4390,7 +4449,7 @@ function getEndorsementCreationTable() {
             "action"
         ]
         appendDataToTable('#endorsement_creation_table', response, endorsementInfoColumn);
-        setdtable('#endorsement_creation_table',"Endorsement Creation List")
+        setdtable('#endorsement_creation_table', "Endorsement Creation List")
     }, 'json');
 }
 
@@ -4411,7 +4470,7 @@ function getEndorsementInfoTable() {
             "upload"
         ]
         appendDataToTable('#endorsement_info', response, endorsementColumn);
-        setdtable('#endorsement_info',"Endorsement List")
+        setdtable('#endorsement_info', "Endorsement List")
 
     }, 'json');
 }
@@ -4443,7 +4502,7 @@ function getGoldCreationTable() {
             "action"
         ]
         appendDataToTable('#gold_creation_table', response, goldInfoColumn);
-        setdtable('#gold_creation_table',"Gold Creation List")
+        setdtable('#gold_creation_table', "Gold Creation List")
     }, 'json');
 }
 
@@ -4461,7 +4520,7 @@ function getGoldInfoTable() {
             "value"
         ]
         appendDataToTable('#gold_info', response, goldColumn);
-        setdtable('#gold_info',"Gold List")
+        setdtable('#gold_info', "Gold List")
 
     }, 'json');
 }
@@ -4483,8 +4542,8 @@ function refreshGoldModal() {
 function getFeedbackAccess() {
     $.post(
         'api/user_creation_files/user_creation_data.php',
-        {id:''},
-        function(response) {
+        { id: '' },
+        function (response) {
 
             if (response.length > 0) {
                 let screens = response[0].screens;
@@ -4511,11 +4570,11 @@ function getFeedbackName() {
         type: 'GET',
         dataType: 'json',
         success: function (data) {
-            $("#feedback_label") .empty() .append("<option value=''>Select Feedback Label</option>");
+            $("#feedback_label").empty().append("<option value=''>Select Feedback Label</option>");
             for (var i = 0; i < data.length; i++) {
                 var feedback_name = data[i]["feedback_name"];
                 var id = data[i]["id"];
-                $("#feedback_label").append( "<option value='" + id + "'>" + feedback_name + "</option>"
+                $("#feedback_label").append("<option value='" + id + "'>" + feedback_name + "</option>"
                 );
             }
 
@@ -4524,25 +4583,25 @@ function getFeedbackName() {
 }
 
 function getFeedBackLabelList() {
-  $.post('api/loan_entry/get_feedback_name_list.php', { }, function (response) {
+    $.post('api/loan_entry/get_feedback_name_list.php', {}, function (response) {
         var columnMapping = [
             'sno',
             'feedback_name',
             'action'
         ];
         appendDataToTable('#cus_feedbackListTable', response, columnMapping);
-        setdtable('#cus_feedbackListTable',"Feedback Creation List");
-        
+        setdtable('#cus_feedbackListTable', "Feedback Creation List");
+
     }, 'json')
 }
 
 function deleteFeedbackName(id) {
-    $.post('api/loan_entry/delete_feedback_name.php', { id : id }, function (response) {
+    $.post('api/loan_entry/delete_feedback_name.php', { id: id }, function (response) {
         if (response == '0') {
             swalError('Warning', 'Feedback Name already used');
         } else if (response == '1') {
             swalSuccess('Success', 'FeedBack Name Deleted Successfully!')
-        } else if(response == '2'){
+        } else if (response == '2') {
             swalError('Warning', 'Feedback name Delete failed');
         }
         else {

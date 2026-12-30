@@ -23,22 +23,43 @@ $(document).ready(function () {
                 isValid = false;
             }
         });
-        if (isValid) {
-            /////////////////////////// submit page AJAX /////////////////////////////////////
-            $.post('api/company_creation_files/submit_company_creation.php', { company_name, address, state, district, taluk, place, pincode, website, mailid, mobile, whatsapp, landline_code, landline, companyid }, function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Company Added Successfully!');
-                } else {
-                    swalSuccess('Success', 'Company Updated Successfully!')
-                }
+       if (isValid) {
+        swalConfirm(
+            "Are you sure?",
+            "Do you want to submit this Company Creation?",
+            function () {
+                $.post(
+                    'api/company_creation_files/submit_company_creation.php',
+                    { company_name,
+                        address,
+                        state,
+                        district,
+                        taluk,
+                        place,
+                        pincode,
+                        website,
+                        mailid,
+                        mobile,
+                        whatsapp,
+                        landline_code,
+                        landline,
+                        companyid
+                    },
+                    function (response) {
+                        if (response.trim() == '1') {
+                            swalSuccess('Success', 'Company Added Successfully!');
+                        } else {
+                            swalSuccess('Success', 'Company Updated Successfully!');
+                        }
 
-                $('#company_creation').trigger('reset');
-                getCompanyTable();
-                swapTableAndCreation();//to change to div to table content.
-
-            });
-            /////////////////////////// submit page AJAX END/////////////////////////////////////
-        }
+                        $('#company_creation').trigger('reset');
+                        getCompanyTable();
+                        swapTableAndCreation();
+                    }
+                );
+            }
+        );
+    }
     });
 
     ///////////////////////////////////// EDIT Screen START   /////////////////////////////////////

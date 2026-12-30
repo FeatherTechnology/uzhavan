@@ -72,23 +72,28 @@ $(document).ready(function () {
             let sub_status = $('#sub_status').val();
             let closed_Sts_consider = $('#closed_Sts_consider').val();
             let remark = $('#remark').val();
-            $.post('api/closed_files/closed_submit.php', { sub_status, closed_Sts_consider, remark, cus_profile_id }, function (response) {
-                if (response == '1') {
-                    swalSuccessOk('Success', 'Closed Info Updated Successfully!');
-                    $('#closed_remark_form input').val('');
-                    $('#closed_remark_form select').val('');
-                    $('#closed_remark_form textarea').val('');
-                    $('#closed_remark_form input').css('border', '1px solid #cecece');
-                    $('#closed_remark_form select').css('border', '1px solid #cecece');
-                    $('#considerlevel').hide();
-                    $('#closed_remark_model').modal('hide');
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Closed?",
+                function () {
+                    $.post('api/closed_files/closed_submit.php', { sub_status, closed_Sts_consider, remark, cus_profile_id }, function (response) {
+                        if (response == '1') {
+                            swalSuccessOk('Success', 'Closed Info Updated Successfully!');
+                            $('#closed_remark_form input').val('');
+                            $('#closed_remark_form select').val('');
+                            $('#closed_remark_form textarea').val('');
+                            $('#closed_remark_form input').css('border', '1px solid #cecece');
+                            $('#closed_remark_form select').css('border', '1px solid #cecece');
+                            $('#considerlevel').hide();
+                            $('#closed_remark_model').modal('hide');
 
-                    let cus_id = $('#cus_id').val();
-                    getClosedLoanList(cus_id);
-                } else {
-                    swalError('Error', 'Failed to Closed');
-                }
-            }, 'json');
+                            let cus_id = $('#cus_id').val();
+                            getClosedLoanList(cus_id);
+                        } else {
+                            swalError('Error', 'Failed to Closed');
+                        }
+                    }, 'json');
+                })
         }
     });
     $(document).on("click", "#feedbackBtn", function () {
@@ -109,21 +114,26 @@ $(document).ready(function () {
             }
         });
         if (isValid) {
-            $.post('api/closed_files/submit_loan_feedback.php', { cus_id, feedback_label, cus_feedback, feedback_remark, feedbackID, cus_profile_id }, function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Loan Summary Added Successfully!');
-                } else if (response == '2') {
-                    swalSuccess('Success', 'Loan Summary Updated Successfully!')
-                } else {
-                    swalError('Error', 'Error Occurred!')
-                }
-                 getLoanSummaryTable();
-            });
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Feedback Info?",
+                function () {
+                    $.post('api/closed_files/submit_loan_feedback.php', { cus_id, feedback_label, cus_feedback, feedback_remark, feedbackID, cus_profile_id }, function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Loan Summary Added Successfully!');
+                        } else if (response == '2') {
+                            swalSuccess('Success', 'Loan Summary Updated Successfully!')
+                        } else {
+                            swalError('Error', 'Error Occurred!')
+                        }
+                        getLoanSummaryTable();
+                    });
+                })
         }
 
     });
 
-     $(document).on('click', '.loanSummaryActionBtn', function () {
+    $(document).on('click', '.loanSummaryActionBtn', function () {
         var id = $(this).attr('value'); // Get value attribute
         $.post('api/closed_files/loansummary_creation_data.php', { id: id }, function (response) {
             $('#feedbackID').val(id);
@@ -231,7 +241,7 @@ $(function () {
 });
 
 function getClosedListTable() {
-    serverSideTable('#closed_list_table', '', 'api/closed_files/close_list_table.php','Closed List');
+    serverSideTable('#closed_list_table', '', 'api/closed_files/close_list_table.php', 'Closed List');
 }
 // function moveToNext(cus_id, cus_sts) {
 //     $.post('api/closed_files/close_move_to_next.php', { cus_id, cus_sts }, function (response) {
@@ -288,7 +298,7 @@ function getClosedLoanList(cus_id) {
             'action'
         ];
         appendDataToTable('#close_loan_table', response, columnMapping);
-        setdtable('#close_loan_table',"Closed List");
+        setdtable('#close_loan_table', "Closed List");
         //Dropdown in List Screen
         setDropdownScripts();
     }, 'json');
@@ -372,7 +382,7 @@ function commitmentChartList(cp_id) {
         ];
 
         appendDataToTable('#commitment_chart_table', response, commitmentColumns);
-        setdtable('#commitment_chart_table',"Commitment Chart List");
+        setdtable('#commitment_chart_table', "Commitment Chart List");
 
     }, 'json');
 }
@@ -421,7 +431,7 @@ function getFeedBackInfoTable(cus_id) {
             'cus_remark'
         ];
         appendDataToTable('#feedbackListTable', response, columnMapping);
-        setdtable('#feedbackListTable',"Feedback List");
+        setdtable('#feedbackListTable', "Feedback List");
     }, 'json')
 }
 function getLoanSummaryTable() {
@@ -436,7 +446,7 @@ function getLoanSummaryTable() {
             'action'
         ];
         appendDataToTable('#feedbackTable', response, columnMapping);
-        setdtable('#feedbackTable',"Loan Summary Creation List");
+        setdtable('#feedbackTable', "Loan Summary Creation List");
         $('#feedback_form input').css('border', '1px solid #cecece');
         $('#feedback_form select').css('border', '1px solid #cecece');
         $('#feedback_form input').val('');
@@ -459,7 +469,7 @@ function getLoanSummaryInfoTable(cus_profile_id) {
             'feedback_remark',
         ];
         appendDataToTable('#feedbackInfoTable', response, columnMapping);
-        setdtable('#feedbackInfoTable',"Loan Summary Chart List");
+        setdtable('#feedbackInfoTable', "Loan Summary Chart List");
 
     }, 'json')
 }

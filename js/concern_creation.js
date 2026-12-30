@@ -159,7 +159,7 @@ $(document).ready(function () {
             $('#assign_to').val('');
         }
     })
-  // submit concern creation
+    // submit concern creation
     $('#submit_concern_creation').click(function (event) {
         event.preventDefault();
 
@@ -202,18 +202,23 @@ $(document).ready(function () {
         });
 
         if (isValid) {
-            $.post('api/concern_creation_files/submit_concern_creation.php', formData, function (response) {
-                if (response == '2') {
-                    swalSuccess('Success', 'Concern Creation Added Successfully!');
-                } else {
-                    swalError('Error', 'Error Occurred!');
-                }
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Concern Creation?",
+                function () {
+                    $.post('api/concern_creation_files/submit_concern_creation.php', formData, function (response) {
+                        if (response == '2') {
+                            swalSuccess('Success', 'Concern Creation Added Successfully!');
+                        } else {
+                            swalError('Error', 'Error Occurred!');
+                        }
 
-                $('#concern_id').val('');
-                $('#concern_creation').trigger('reset');
-                swapTableAndCreation(); // switch view
-                getConcernCreationTable()
-            });
+                        $('#concern_id').val('');
+                        $('#concern_creation').trigger('reset');
+                        swapTableAndCreation(); // switch view
+                        getConcernCreationTable()
+                    });
+                })
         }
     });
 
@@ -322,7 +327,7 @@ $(function () {
 
 //concern creation list
 function getConcernCreationTable() {
-    serverSideTable('#concern_create', '', 'api/concern_creation_files/con_creation_list.php','Concern List');
+    serverSideTable('#concern_create', '', 'api/concern_creation_files/con_creation_list.php', 'Concern List');
 }
 
 function swapTableAndCreation() {

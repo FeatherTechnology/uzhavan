@@ -90,18 +90,24 @@ $(document).ready(function () {
         });
         if (designation != '') {
             if (isValid) {
-                $.post('api/user_creation_files/submit_designation.php', { designation, id }, function (response) {
-                    if (response == '0') {
-                        swalError('Warning', 'Designation Already Exists!');
-                    } else if (response == '1') {
-                        swalSuccess('Success', 'Designation Updated Successfully!');
-                    } else if (response == '2') {
-                        swalSuccess('Success', 'Designation Added Successfully!');
-                    }
+                swalConfirm(
+                    "Are you sure?",
+                    "Do you want to submit this Designation?",
+                    function () {
+                        $.post('api/user_creation_files/submit_designation.php', { designation, id }, function (response) {
+                            if (response == '0') {
+                                swalError('Warning', 'Designation Already Exists!');
+                            } else if (response == '1') {
+                                swalSuccess('Success', 'Designation Updated Successfully!');
+                            } else if (response == '2') {
+                                swalSuccess('Success', 'Designation Added Successfully!');
+                            }
 
-                    getDesignationTable();
-                }, 'json');
-                clearDesignation(); //To Clear All Fields in Designation creation.
+                            getDesignationTable();
+                        }, 'json');
+                        clearDesignation(); //To Clear All Fields in Designation creation.
+                    }
+                )
             }
         }
     });
@@ -154,10 +160,11 @@ $(document).ready(function () {
             collection_access: $('#collection_access').val(),
             download_access: $('#download_access').val(),
             home_access: $('#home_access').val(),
+            promotion_activity_action_access: $('#promotion_activity_action_access').val(),
             submenus: selectedSubmenuIds,
             id: $('#user_creation_id').val()
         }
-        var data = ['name', 'user_id', 'designation', 'role', 'user_name', 'password', 'confirm_password', 'collection_access','download_access','bank_cl_up_access','home_access']
+        var data = ['name', 'user_id', 'designation', 'role', 'user_name', 'password', 'confirm_password', 'collection_access', 'download_access', 'bank_cl_up_access', 'home_access']
 
         var isValid = true;
         data.forEach(function (entry) {
@@ -173,27 +180,33 @@ $(document).ready(function () {
         // if (isFormDataValid(userFormData)) {
         if (isValid && isBranchNameValid && isLineNameValid && isLoanCategoryValid) {
             if (selectedSubmenuIds.length > 0) {
-                $.post('api/user_creation_files/submit_user_creation.php', userFormData, function (response) {
-                    if (response.status == '') {
-                        swalError('Error', 'Creation Failed.');
-                    } else if (response.status == '1') {
-                        swalSuccess('Success', 'User Updated Successfully!');
-                    } else if (response.status == '2') {
-                        swalSuccess('Success', 'User Added Successfully!');
-                    } else if (response.status == '3') {
-                        swalError('Warning', 'User Name Already Created.');
-                    }
+                swalConfirm(
+                    "Are you sure?",
+                    "Do you want to submit this User Creation?",
+                    function () {
+                        $.post('api/user_creation_files/submit_user_creation.php', userFormData, function (response) {
+                            if (response.status == '') {
+                                swalError('Error', 'Creation Failed.');
+                            } else if (response.status == '1') {
+                                swalSuccess('Success', 'User Updated Successfully!');
+                            } else if (response.status == '2') {
+                                swalSuccess('Success', 'User Added Successfully!');
+                            } else if (response.status == '3') {
+                                swalError('Warning', 'User Name Already Created.');
+                            }
 
-                    if (response.status != '' && response.status != '3') {
-                        swapTableAndCreation();
+                            if (response.status != '' && response.status != '3') {
+                                swapTableAndCreation();
+                            }
+                            let sessionId = $('#session_user_id').val();
+                            if (response.last_id == sessionId) {
+                                getLeftbarMenuList(); //After Submit/Update Leftbar want to refresh to view the changes.
+                            }
+                        }, 'json');
                     }
-                    let sessionId = $('#session_user_id').val();
-                    if (response.last_id == sessionId) {
-                        getLeftbarMenuList(); //After Submit/Update Leftbar want to refresh to view the changes.
-                    }
-                }, 'json');
+                )
             }
-            else{
+            else {
                 swalError('Warning', 'Please fill out mandatory fields!');
             }
         }
@@ -218,6 +231,7 @@ $(document).ready(function () {
             $('#collection_access').val(response[0].collection_access);
             $('#download_access').val(response[0].download_access);
             $('#home_access').val(response[0].home_access);
+            $('#promotion_activity_action_access').val(response[0].promotion_activity_action_access);
             $('#bank_cl_up_access').val(response[0].bank_cl_up_access);
 
             setTimeout(() => {
@@ -374,7 +388,7 @@ function getUserCreationTable() {
             'action'
         ];
         appendDataToTable('#user_creation_table', response, userColumn);
-        setdtable('#user_creation_table',"User List");
+        setdtable('#user_creation_table', "User List");
     }, 'json');
 }
 
@@ -466,7 +480,7 @@ function getRoleTable() {
             "action"
         ]
         appendDataToTable('#role_table', response, loanCategoryColumn);
-        setdtable('#role_table',"Role List");
+        setdtable('#role_table', "Role List");
     }, 'json');
 }
 
@@ -514,7 +528,7 @@ function getDesignationTable() {
             "action"
         ]
         appendDataToTable('#designation_modal_table', response, loanCategoryColumn);
-        setdtable('#designation_modal_table',"Designation List");
+        setdtable('#designation_modal_table', "Designation List");
     }, 'json');
 }
 

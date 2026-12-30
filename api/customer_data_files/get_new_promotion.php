@@ -12,10 +12,12 @@ $column = array(
     'cd.loan_amount',
     'cd.id',
     'ncp.id',
-    'ncp.follow_date'
+    'ncp.status',
+    'ncp.follow_date',
+    'ncp.follow_date',
 );
 
-$query = "SELECT cd.id,cd.cus_name,anc.areaname,cd.mobile,cd.loan_cat,cd.loan_amount,ncp.follow_date FROM customer_data cd
+$query = "SELECT cd.id,cd.cus_name,anc.areaname,cd.mobile,cd.loan_cat,cd.loan_amount,ncp.follow_date,ncp.status,ncp.followup_type FROM customer_data cd
 LEFT JOIN area_name_creation anc ON cd.area = anc.id 
 LEFT JOIN new_cus_promo ncp ON ncp.promo_id = cd.id WHERE 1 ";
 
@@ -68,7 +70,15 @@ foreach ($result as $row) {
                <div class='dropdown-content'> <a  href='#' class='new_intrest' data-toggle='modal' data-target='#addPromotion' data-cpid='" . $row['id'] . "' ><span>Interested</span></a><a  href='#' class='new_not-intrest' data-toggle='modal' data-target='#addPromotion' data-cpid='" . $row['id'] . "'><span>Not Interested</span></a><a  href='#' class='newPromoDeleteBtn'  value='" . $row['id'] . "'><span> Delete</span></a></div></div>";
     $sub_array[] = $action;
     $sub_array[] = "<a href='#' class='new-promo-chart'  data-toggle='modal' data-target='#promoChartModal' value='" . $row['id'] . "' ><button class='btn btn-primary'>View</button></a>";
+     $sub_array[] = $row['status'];
     $sub_array[] = isset($row['follow_date']) ? date('d-m-Y', strtotime($row['follow_date'])) : '';
+      $followup_type = '';
+    if ($row['followup_type'] == '1') {
+        $followup_type = 'Field';
+    } else if ($row['followup_type'] == '2') {
+        $followup_type = 'Telecalling';
+    }
+    $sub_array[] = $followup_type;
 
 
 

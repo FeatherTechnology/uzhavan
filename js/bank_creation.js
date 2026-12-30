@@ -9,7 +9,7 @@ $(document).ready(function () {
         swapTableAndCreation();
         getUnderBranchDropdown();
     });
-       ////////////////////////////////////////////////////////Bank submit Start///////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////Bank submit Start///////////////////////////////////////////////////////
     $('#submit_bank_creation').click(function (event) {
         event.preventDefault();
         //Validation
@@ -37,34 +37,40 @@ $(document).ready(function () {
             bankDetail.append('under_branch', under_branch)
             bankDetail.append('status', status)
             bankDetail.append('bank_id', bank_id)
-            $.ajax({
-                url: 'api/bank_creation/submit_bank_creation.php',
-                type: 'post',
-                data: bankDetail,
-                contentType: false,
-                processData: false,
-                cache: false,
-                success: function (response) {
-                    if (response = 'Success') {
-                        if (bank_id == '') {
-                            swalSuccess('Success', 'Bank Added Successfully!');
-                        } else {
-                            swalSuccess('Success', 'Bank Updated Successfully!')
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Bank Creation?",
+                function () {
+                    $.ajax({
+                        url: 'api/bank_creation/submit_bank_creation.php',
+                        type: 'post',
+                        data: bankDetail,
+                        contentType: false,
+                        processData: false,
+                        cache: false,
+                        success: function (response) {
+                            if (response = 'Success') {
+                                if (bank_id == '') {
+                                    swalSuccess('Success', 'Bank Added Successfully!');
+                                } else {
+                                    swalSuccess('Success', 'Bank Updated Successfully!')
+                                }
+                            } else {
+                                swalError('Error', 'Error in table');
+                            }
+                            $('#bank_id').val('');
+                            $('#branch_name2').val('');
+                            $('#bank_creation').trigger('reset');
+                            getBankTable();
+                            swapTableAndCreation();//to change to div to table content.
                         }
-                    } else {
-                        swalError('Error', 'Error in table');
-                    }
-                    $('#bank_id').val('');
-                    $('#branch_name2').val('');
-                    $('#bank_creation').trigger('reset');
-                    getBankTable();
-                    swapTableAndCreation();//to change to div to table content.
+                    });
                 }
-            });
+            )
         }
     });
-       ////////////////////////////////////////////////////////Bank submit End///////////////////////////////////////////////////////
-        ////////////////////////////////////////////////////////Bank Edit Start///////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////Bank submit End///////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////Bank Edit Start///////////////////////////////////////////////////////
     $(document).on('click', '.bankActionBtn', function () {
         var id = $(this).attr('data-value'); // Use data-value attribute
         $.post('api/bank_creation/get_bank_creation_data.php', { id: id }, function (response) {
@@ -84,7 +90,7 @@ $(document).ready(function () {
         }, 'json');
     });
     ////////////////////////////////////////////////////////Bank Edit End///////////////////////////////////////////////////////
-     ////////////////////////////////////////////////////////Bank Delete Start///////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////Bank Delete Start///////////////////////////////////////////////////////
     $(document).on('click', '.bankDeleteBtn', function () {
         var id = $(this).attr('data-value');
         swalConfirm('Delete', 'Do you want to Delete the Bank Name?', getBankDelete, id);
@@ -98,7 +104,7 @@ $(document).ready(function () {
         return;
 
     })
-     ////////////////////////////////////////////////////////Bank Delete End///////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////Bank Delete End///////////////////////////////////////////////////////
     $('#gpay').change(function () {
         checkMobileNo($(this).val(), $(this).attr('id'));
     });
@@ -134,7 +140,7 @@ function getBankTable() {
             'action'
         ];
         appendDataToTable('#bank_create', response, columnMapping);
-        setdtable('#bank_create',"Bank List");
+        setdtable('#bank_create', "Bank List");
     }, 'json')
 
 }

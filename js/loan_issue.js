@@ -429,30 +429,35 @@ $(document).ready(function () {
         });
 
         if (isValid) {
-            $.post(
-                'api/loan_entry/submit_bank.php',
-                {
-                    cus_id,
-                    bank_name,
-                    branch_name,
-                    acc_holder_name,
-                    acc_number,
-                    ifsc_code,
-                    bank_id,
-                    cus_profile_id,
-                },
-                function (response) {
-                    if (response == 1) {
-                        swalSuccess('Success', 'Bank Info Added Successfully!');
-                    } else {
-                        swalSuccess(
-                            'Success',
-                            'Bank Info Updated Successfully!',
-                        );
-                    }
-                    getBankTable();
-                },
-            );
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Bank Info?",
+                function () {
+                    $.post(
+                        'api/loan_entry/submit_bank.php',
+                        {
+                            cus_id,
+                            bank_name,
+                            branch_name,
+                            acc_holder_name,
+                            acc_number,
+                            ifsc_code,
+                            bank_id,
+                            cus_profile_id,
+                        },
+                        function (response) {
+                            if (response == 1) {
+                                swalSuccess('Success', 'Bank Info Added Successfully!');
+                            } else {
+                                swalSuccess(
+                                    'Success',
+                                    'Bank Info Updated Successfully!',
+                                );
+                            }
+                            getBankTable();
+                        },
+                    );
+                })
         }
     });
 
@@ -512,7 +517,7 @@ $(document).ready(function () {
             data: { cusid: cusid, id: id, issue_status: issue_status },
             dataType: 'json',
             cache: false,
-            success: function (response) {},
+            success: function (response) { },
         });
     });
 
@@ -614,19 +619,24 @@ $(document).ready(function () {
         }
 
         if (isFormDataValid(loanIssue)) {
-            $.post(
-                'api/loan_issue_files/submit_loan_issue.php',
-                loanIssue,
-                function (response) {
-                    if (response == '1') {
-                        swalSuccessOk('Success', 'Loan Issued Successfully');
-                        swapTableAndCreation();
-                        getLoanIssueTable();
-                    } else {
-                        swalError('Warning', 'Loan Issue Failed.');
-                    }
-                },
-            );
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Loan Issue?",
+                function () {
+                    $.post(
+                        'api/loan_issue_files/submit_loan_issue.php',
+                        loanIssue,
+                        function (response) {
+                            if (response == '1') {
+                                swalSuccessOk('Success', 'Loan Issued Successfully');
+                                swapTableAndCreation();
+                                getLoanIssueTable();
+                            } else {
+                                swalError('Warning', 'Loan Issue Failed.');
+                            }
+                        },
+                    );
+                })
         }
     });
 
@@ -909,10 +919,10 @@ function dataCheckList(aadhar_num, cus_name, cus_mble_no) {
             $.each(response, function (index, val) {
                 $('#name_check').append(
                     "<option value='" +
-                        val.fam_name +
-                        "'>" +
-                        val.fam_name +
-                        '</option>',
+                    val.fam_name +
+                    "'>" +
+                    val.fam_name +
+                    '</option>',
                 );
             });
 
@@ -923,18 +933,18 @@ function dataCheckList(aadhar_num, cus_name, cus_mble_no) {
             );
             $('#aadhar_check').append(
                 '<option value="' +
-                    aadhar_num +
-                    '">' +
-                    aadhar_num +
-                    '</option>',
+                aadhar_num +
+                '">' +
+                aadhar_num +
+                '</option>',
             );
             $.each(response, function (index, val) {
                 $('#aadhar_check').append(
                     "<option value='" +
-                        val.fam_aadhar +
-                        "'>" +
-                        val.fam_aadhar +
-                        '</option>',
+                    val.fam_aadhar +
+                    "'>" +
+                    val.fam_aadhar +
+                    '</option>',
                 );
             });
 
@@ -945,18 +955,18 @@ function dataCheckList(aadhar_num, cus_name, cus_mble_no) {
             );
             $('#mobile_check').append(
                 '<option value="' +
-                    cus_mble_no +
-                    '">' +
-                    cus_mble_no +
-                    '</option>',
+                cus_mble_no +
+                '">' +
+                cus_mble_no +
+                '</option>',
             );
             $.each(response, function (index, val) {
                 $('#mobile_check').append(
                     "<option value='" +
-                        val.fam_mobile +
-                        "'>" +
-                        val.fam_mobile +
-                        '</option>',
+                    val.fam_mobile +
+                    "'>" +
+                    val.fam_mobile +
+                    '</option>',
                 );
             });
         },
@@ -1845,36 +1855,36 @@ function getLoanCatDetails(id, edittype) {
             //To set min and maximum
             $('.min-max-int').text(
                 '* (' +
-                    response[0].interest_rate_min +
-                    '% - ' +
-                    response[0].interest_rate_max +
-                    '%) ',
+                response[0].interest_rate_min +
+                '% - ' +
+                response[0].interest_rate_max +
+                '%) ',
             );
             $('#interest_rate_calc').attr(
                 'onChange',
                 `if( parseFloat($(this).val()) > '` +
-                    response[0].interest_rate_max +
-                    `' ){ alert("Enter Lesser Value"); $(this).val(""); }else if( parseFloat($(this).val()) < '` +
-                    response[0].interest_rate_min +
-                    `' && parseFloat($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
+                response[0].interest_rate_max +
+                `' ){ alert("Enter Lesser Value"); $(this).val(""); }else if( parseFloat($(this).val()) < '` +
+                response[0].interest_rate_min +
+                `' && parseFloat($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
             );
 
             //To check value between range
             $('#interest_rate_calc').val(int_rate_upd);
             $('.min-max-due').text(
                 '* (' +
-                    response[0].due_period_min +
-                    ' - ' +
-                    response[0].due_period_max +
-                    ') ',
+                response[0].due_period_min +
+                ' - ' +
+                response[0].due_period_max +
+                ') ',
             );
             $('#due_period_calc').attr(
                 'onChange',
                 `if( parseInt($(this).val()) > '` +
-                    response[0].due_period_max +
-                    `' ){ alert("Enter Lesser Value"); $(this).val(""); }else if( parseInt($(this).val()) < '` +
-                    response[0].due_period_min +
-                    `' && parseInt($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
+                response[0].due_period_max +
+                `' ){ alert("Enter Lesser Value"); $(this).val(""); }else if( parseInt($(this).val()) < '` +
+                response[0].due_period_min +
+                `' && parseInt($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
             );
 
             //To check value between range
@@ -1882,18 +1892,18 @@ function getLoanCatDetails(id, edittype) {
 
             $('.min-max-doc').text(
                 '* (' +
-                    response[0].doc_charge_min +
-                    '% - ' +
-                    response[0].doc_charge_max +
-                    '%) ',
+                response[0].doc_charge_min +
+                '% - ' +
+                response[0].doc_charge_max +
+                '%) ',
             );
             $('#doc_charge_calc').attr(
                 'onChange',
                 `if( parseFloat($(this).val()) > '` +
-                    response[0].doc_charge_max +
-                    `' ){ alert("Enter Lesser Value"); $(this).val(""); }else if( parseFloat($(this).val()) < '` +
-                    response[0].doc_charge_min +
-                    `' && parseFloat($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
+                response[0].doc_charge_max +
+                `' ){ alert("Enter Lesser Value"); $(this).val(""); }else if( parseFloat($(this).val()) < '` +
+                response[0].doc_charge_min +
+                `' && parseFloat($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
             );
 
             //To check value between range
@@ -1901,18 +1911,18 @@ function getLoanCatDetails(id, edittype) {
 
             $('.min-max-proc').text(
                 '* (' +
-                    response[0].processing_fee_min +
-                    '% - ' +
-                    response[0].processing_fee_max +
-                    '%) ',
+                response[0].processing_fee_min +
+                '% - ' +
+                response[0].processing_fee_max +
+                '%) ',
             );
             $('#processing_fees_calc').attr(
                 'onChange',
                 `if( parseFloat($(this).val()) > '` +
-                    response[0].processing_fee_max +
-                    `' ){ alert("Enter Lesser Value"); $(this).val(""); }else if( parseFloat($(this).val()) < '` +
-                    response[0].processing_fee_min +
-                    `' && parseInt($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
+                response[0].processing_fee_max +
+                `' ){ alert("Enter Lesser Value"); $(this).val(""); }else if( parseFloat($(this).val()) < '` +
+                response[0].processing_fee_min +
+                `' && parseInt($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
             );
 
             //To check value between range
@@ -1953,25 +1963,25 @@ function schemeCalAjax(id) {
 
                 $('.min-max-doc').text(
                     '* (' +
-                        response[0].doc_charge_min +
-                        ' ' +
-                        type +
-                        ' - ' +
-                        response[0].doc_charge_max +
-                        ' ' +
-                        type +
-                        ') ',
+                    response[0].doc_charge_min +
+                    ' ' +
+                    type +
+                    ' - ' +
+                    response[0].doc_charge_max +
+                    ' ' +
+                    type +
+                    ') ',
                 );
 
                 //setting min max values in span
                 $('#doc_charge_calc').attr(
                     'onChange',
                     `if( parseInt($(this).val()) > '` +
-                        response[0].doc_charge_max +
-                        `' ){ alert("Enter Lesser Value"); $(this).val(""); }else
+                    response[0].doc_charge_max +
+                    `' ){ alert("Enter Lesser Value"); $(this).val(""); }else
             if( parseInt($(this).val()) < '` +
-                        response[0].doc_charge_min +
-                        `' && parseInt($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
+                    response[0].doc_charge_min +
+                    `' && parseInt($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
                 );
 
                 //To check value between range
@@ -1983,25 +1993,25 @@ function schemeCalAjax(id) {
 
                 $('.min-max-proc').text(
                     '* (' +
-                        response[0].processing_fee_min +
-                        ' ' +
-                        type +
-                        ' - ' +
-                        response[0].processing_fee_max +
-                        ' ' +
-                        type +
-                        ') ',
+                    response[0].processing_fee_min +
+                    ' ' +
+                    type +
+                    ' - ' +
+                    response[0].processing_fee_max +
+                    ' ' +
+                    type +
+                    ') ',
                 );
 
                 //setting min max values in span
                 $('#processing_fees_calc').attr(
                     'onChange',
                     `if( parseInt($(this).val()) > '` +
-                        response[0].processing_fee_max +
-                        `' ){ alert("Enter Lesser Value"); $(this).val(""); }else
+                    response[0].processing_fee_max +
+                    `' ){ alert("Enter Lesser Value"); $(this).val(""); }else
             if( parseInt($(this).val()) < '` +
-                        response[0].processing_fee_min +
-                        `' && parseInt($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
+                    response[0].processing_fee_min +
+                    `' && parseInt($(this).val()) != '' ){ alert("Enter Higher Value"); $(this).val(""); } `,
                 );
 
                 //To check value between range

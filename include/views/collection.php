@@ -334,7 +334,7 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="collection_method">Collection Format</label>&nbsp;<span class="text-danger">*</span>
-                                        <select type="text" class="form-control" id="collection_method" name="collection_method" tabindex="45">
+                                        <select type="text" class="form-control" id="collection_method" name="collection_method" tabindex="28">
                                             <option value="">Select Collection Format</option>
                                             <option value="1" selected>BySelf</option>
                                             <option value="2">On Spot</option>
@@ -344,7 +344,7 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="disabledInput">Collection Mode</label>&nbsp;<span class="text-danger">*</span>
-                                        <select class='form-control clearFields' id='collection_mode' name='collection_mode' tabindex='28'>
+                                        <select class='form-control clearFields' id='collection_mode' name='collection_mode' tabindex='29'>
                                             <option value=''>Select Collection Mode</option>
                                             <option value='1'>Cash</option>
                                             <option value='2'>Cheque</option>
@@ -357,7 +357,7 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 cheque transaction" style="display:none">
                                     <div class="form-group">
                                         <label for="disabledInput">Bank Name</label>&nbsp;<span class="text-danger">*</span>
-                                        <select class='form-control' id='bank_id' name='bank_id' tabindex='29'>
+                                        <select class='form-control' id='bank_id' name='bank_id' tabindex='30'>
                                             <option value=''>Select Bank Name</option>
                                         </select>
                                     </div>
@@ -366,7 +366,7 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 cheque" style="display:none">
                                     <div class="form-group">
                                         <label for="disabledInput">Cheque No</label>&nbsp;<span class="text-danger chequeSpan">*</span>
-                                        <select class='form-control' id='cheque_no' name='cheque_no' tabindex='30'>
+                                        <select class='form-control' id='cheque_no' name='cheque_no' tabindex='31'>
                                             <option value=''>Select Cheque No</option>
                                         </select>
                                     </div>
@@ -374,13 +374,13 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 transaction" style="display:none">
                                     <div class="form-group">
                                         <label for="disabledInput">Transaction ID</label>&nbsp;<span class="text-danger">*</span>
-                                        <input type="text" class="form-control" id="trans_id" name="trans_id" value='' placeholder="Enter Transaction ID" tabindex='31'>
+                                        <input type="text" class="form-control" id="trans_id" name="trans_id" value='' placeholder="Enter Transaction ID" tabindex='32'>
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 transaction" style="display:none">
                                     <div class="form-group">
                                         <label for="disabledInput">Transaction Date</label>&nbsp;<span class="text-danger">*</span>
-                                        <input type="date" class="form-control" id="trans_date" name="trans_date" value='' readonly tabindex='32'>
+                                        <input type="date" class="form-control" id="trans_date" name="trans_date" value='' readonly tabindex='33'>
                                     </div>
                                 </div>
                             </div>
@@ -393,7 +393,7 @@
             <!-- Submit Button Start -->
             <div class="col-md-12 coll_details" style="display: none;">
                 <div class="text-right">
-                    <button type="submit" name="submit_collection" id="submit_collection" class="btn btn-primary" value="Submit" tabindex='33'><span class="icon-check"></span>&nbsp;Submit</button>
+                    <button type="submit" name="submit_collection" id="submit_collection" class="btn btn-primary" value="Submit" tabindex='34'><span class="icon-check"></span>&nbsp;Submit</button>
                 </div>
             </div>
             <!-- Submit Button End -->

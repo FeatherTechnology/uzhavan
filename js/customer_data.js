@@ -11,6 +11,20 @@ const lineChoices = new Choices('#line', {
 $(document).ready(function () {
     $('.new_table_content').show();
     $('.existing_table_content').hide();
+    $(document).on('click', '.dropdown > button', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        let dropdown = $(this).next('.dropdown-content');
+
+        $('.dropdown-content').not(dropdown).hide();
+
+        dropdown.toggle();
+    });
+
+    $(document).on('click', function () {
+        $('.dropdown-content').hide();
+    });
     // Event handler for radio buttons
     $('input[name=customer_data]').click(function () {
         let customerDataType = $(this).val();
@@ -46,7 +60,12 @@ $(document).ready(function () {
             getLineDropdown();
         }
     });
-
+    $('#branch_name').on('change', function () {
+        lineChoices.clearStore();       // explicitly clear old selection
+        lineChoices.setChoices([{ value: '', label: 'Select Line' }], 'value', 'label', true);
+        lineLoaded = true;
+        getLineDropdown();
+    });
     $('#followup_search').click(function (event) {
         event.preventDefault();
 
@@ -177,45 +196,50 @@ $(document).ready(function () {
                     swalError(
                         'Warning',
                         'Mobile number already exists. Customer status: ' +
-                            statusMsg,
+                        statusMsg,
                     );
                     return;
                 }
 
                 // If mobile does not exist and form is valid, proceed with submission
                 if (isValid) {
-                    $.post(
-                        'api/customer_data_files/submit_new.php',
-                        {
-                            cust_name,
-                            cus_area,
-                            mobile,
-                            loan_cat,
-                            loan_amount,
-                            new_promotion_id,
-                        },
-                        function (response) {
-                            if (response == '1') {
-                                swalSuccess(
-                                    'Success',
-                                    'Customer Data Added Successfully!',
-                                );
-                                $('#new_form input')
-                                    .val('')
-                                    .css('border', '1px solid #cecece');
-                                $('#new_form select').each(function () {
-                                    $(this).val(
-                                        $(this).find('option:first').val(),
-                                    );
-                                });
-                            } else {
-                                swalError(
-                                    'Error',
-                                    'Failed to add customer data.',
-                                );
-                            }
-                        },
-                    );
+                    swalConfirm(
+                        "Are you sure?",
+                        "Do you want to submit this New Promotion?",
+                        function () {
+                            $.post(
+                                'api/customer_data_files/submit_new.php',
+                                {
+                                    cust_name,
+                                    cus_area,
+                                    mobile,
+                                    loan_cat,
+                                    loan_amount,
+                                    new_promotion_id,
+                                },
+                                function (response) {
+                                    if (response == '1') {
+                                        swalSuccess(
+                                            'Success',
+                                            'Customer Data Added Successfully!',
+                                        );
+                                        $('#new_form input')
+                                            .val('')
+                                            .css('border', '1px solid #cecece');
+                                        $('#new_form select').each(function () {
+                                            $(this).val(
+                                                $(this).find('option:first').val(),
+                                            );
+                                        });
+                                    } else {
+                                        swalError(
+                                            'Error',
+                                            'Failed to add customer data.',
+                                        );
+                                    }
+                                },
+                            );
+                        })
                 }
             },
             'json',
@@ -369,6 +393,34 @@ $(document).ready(function () {
                 },
             );
         });
+
+    $(document)
+        .off('click', '.closeModal')
+        .on('click', '.closeModal', function () {
+            let orgin_table = $('#orgin_table').val();
+            console.log(orgin_table);
+            if (orgin_table === 'existing') {
+                $("input[name='customer_data'][value='existing_list']")
+                    .prop('checked', true)
+                    .trigger('click');
+            } else if (orgin_table === 'repromotion') {
+                $("input[name='customer_data'][value='repromotion_list']")
+                    .prop('checked', true)
+                    .trigger('click');
+            } else {
+                $("input[name='customer_data'][value='new_list']")
+                    .prop('checked', true)
+                    .trigger('click');
+                $('#orgin_table').val('');
+            }
+        });
+
+    $('#submit_closed').click(function (e) {
+        e.preventDefault();
+        if (validateClosedAdd() == true) {
+            submitClosed();
+        }
+    });
 });
 
 $(function () {
@@ -399,17 +451,17 @@ function getUsermappedAreaName() {
 }
 
 function getNewPromotionTable() {
+
+    $('#new_list_table').on('init.dt.promotion draw.dt.promotion', function () {
+        promotionChartColor('new_list_table', 9);
+    });
+
     serverSideTable(
         '#new_list_table',
         '',
         'api/customer_data_files/get_new_promotion.php',
-        'New Promotion List',
+        'New Promotion List'
     );
-
-    // Run after every draw (first load, pagination, search, sort)
-    $('#new_list_table').on('draw.dt', function () {
-        promotionChartColor('new_list_table', 8);
-    });
 }
 
 function getNewPromoDelete(id) {
@@ -438,6 +490,7 @@ function showPromotionList(url, tableid, colNo) {
     let followUpToDate = $('#follow_up_todate').val();
     let branch = $('#branch_name').val();
     let line = $('#line').val();
+    let followupType = $('#followuptype').val();
 
     let table = $(`#${tableid}`).DataTable();
     table.destroy();
@@ -452,6 +505,13 @@ function showPromotionList(url, tableid, colNo) {
         serverMethod: 'post',
         ajax: {
             url: url,
+            beforeSend: function () {
+                showOverlay();
+            },
+
+            complete: function () {
+                hideOverlay();
+            },
             data: function (data) {
                 var search = $('#' + tableid + '_search').val();
                 data.search = search;
@@ -461,6 +521,7 @@ function showPromotionList(url, tableid, colNo) {
                 data.followUpToDate = followUpToDate;
                 data.branch = branch;
                 data.line = line;
+                data.followupType = followupType;
             },
         },
         dom: 'lBfrtip',
@@ -478,7 +539,7 @@ function showPromotionList(url, tableid, colNo) {
                 .attr('id', tableid + '_search')
                 .addClass('custo-search');
             searchFunction(tableid);
-            // paginationFunction(tableid);
+            paginationFunction(tableid);
             intNotintOnclick();
             promoChartOnclick();
             promotionListOnclick();
@@ -610,8 +671,8 @@ function promoChartOnclick() {
 function intNotintOnclick() {
     // click for add promotion modal
     $(document)
-        .off('click', '.intrest, .not-intrest')
-        .on('click', '.intrest, .not-intrest', function () {
+        .off('click', '.intrest, .not-intrest, .noc-call, .un-available')
+        .on('click', '.intrest, .not-intrest, .noc-call, .un-available', function () {
             let value = $(this).find('span').text().trim(); // Get span text
             let cus_id = $(this).data('id'); // customer id
             let cp_id = $(this).data('cpid'); // customer id
@@ -647,6 +708,21 @@ function intNotintOnclick() {
             $('#orgin_table').val(orgin_table);
         });
 
+    $(document).off('click', '.add-close').on('click', '.add-close', function () {
+        let customer_id = $(this).data('id'); // customer id
+        let row = $(this).closest('tr');
+        // TD positions based on your table
+        let aadhar = row.find('td:eq(1)').text().trim();
+        let cus_id = row.find('td:eq(2)').text().trim();
+        let cus_name = row.find('td:eq(3)').text().trim();
+        let orgin_table = $(this).closest('table').data('id');
+
+        $('#orgin_closed_table').val(orgin_table);
+        $('#close_cus_id').val(customer_id);
+        $('#aadhar_num').val(aadhar);
+        $('#customer_id').val(cus_id);
+        $('#customer_name').val(cus_name);
+    });
     // modal close button click
     $(document)
         .off('click', '.closeModal')
@@ -676,11 +752,13 @@ function validatePromoAdd() {
     let label = $('#promo_label').val();
     let remark = $('#promo_remark').val();
     let follow_date = $('#promo_fdate').val();
+    let promo_type = $('#promo_type').val();
 
     validateField(status, '#promo_statusCheck');
     validateField(label, '#promo_labelCheck');
     validateField(remark, '#promo_remarkCheck');
     validateField(follow_date, '#promo_fdateCheck');
+    validateField(promo_type, '#promo_typeCheck');
 
     function validateField(value, fieldId) {
         if (value === '') {
@@ -701,6 +779,8 @@ function submitPromotion() {
     let orgin_table = $('#orgin_table').val();
     let status = $('#promo_status').val();
     let label = $('#promo_label').val();
+    let followup_type = $('#followup_type').val();
+    let promo_type = $('#promo_type').val();
     let remark = $('#promo_remark').val();
     let follow_date = $('#promo_fdate').val();
     let args = {
@@ -708,30 +788,37 @@ function submitPromotion() {
         cus_profile_id: cus_profile_id,
         status: status,
         label: label,
+        followup_type: followup_type,
+        promo_type: promo_type,
         remark: remark,
         follow_date: follow_date,
         orgin_table: orgin_table,
     };
+    swalConfirm(
+        "Are you sure?",
+        "Do you want to submit this Promotion?",
+        function () {
+            $.post(
+                'api/customer_data_files/get_existing_data.php',
+                args,
+                function (response) {
+                    if (response == '1') {
+                        swalSuccess('Success', 'Customer Data Added Successfully!');
+                        $('#closeAddPromotionModal').trigger('click');
+                        $('#addPromotion')
+                            .find('.modal-body input')
+                            .not('[readonly]')
+                            .not('#orgin_table')
+                            .val('');
 
-    $.post(
-        'api/customer_data_files/get_existing_data.php',
-        args,
-        function (response) {
-            if (response == '1') {
-                swalSuccess('Success', 'Customer Data Added Successfully!');
-                $('#closeAddPromotionModal').trigger('click');
-                $('#addPromotion')
-                    .find('.modal-body input')
-                    .not('[readonly]')
-                    .not('#orgin_table')
-                    .val('');
-            } else {
-                swalError('Error', 'Failed to add customer data.');
-            }
-        },
-    );
+                        $('#addPromotion').find('select').val('').trigger('change');
+                    } else {
+                        swalError('Error', 'Failed to add customer data.');
+                    }
+                },
+            );
+        })
 }
-
 //////////////////////////////////////// Customer Profile//////////////////////////////////////
 function getFamilyInfoTable() {
     let cus_id = $('#cus_id').val();
@@ -894,10 +981,10 @@ function dataCheckList(aadhar_num, cus_name, cus_mble_no) {
             $.each(response, function (index, val) {
                 $('#name_check').append(
                     "<option value='" +
-                        val.fam_name +
-                        "'>" +
-                        val.fam_name +
-                        '</option>',
+                    val.fam_name +
+                    "'>" +
+                    val.fam_name +
+                    '</option>',
                 );
             });
 
@@ -908,18 +995,18 @@ function dataCheckList(aadhar_num, cus_name, cus_mble_no) {
             );
             $('#aadhar_check').append(
                 '<option value="' +
-                    aadhar_num +
-                    '">' +
-                    aadhar_num +
-                    '</option>',
+                aadhar_num +
+                '">' +
+                aadhar_num +
+                '</option>',
             );
             $.each(response, function (index, val) {
                 $('#aadhar_check').append(
                     "<option value='" +
-                        val.fam_aadhar +
-                        "'>" +
-                        val.fam_aadhar +
-                        '</option>',
+                    val.fam_aadhar +
+                    "'>" +
+                    val.fam_aadhar +
+                    '</option>',
                 );
             });
 
@@ -930,18 +1017,18 @@ function dataCheckList(aadhar_num, cus_name, cus_mble_no) {
             );
             $('#mobile_check').append(
                 '<option value="' +
-                    cus_mble_no +
-                    '">' +
-                    cus_mble_no +
-                    '</option>',
+                cus_mble_no +
+                '">' +
+                cus_mble_no +
+                '</option>',
             );
             $.each(response, function (index, val) {
                 $('#mobile_check').append(
                     "<option value='" +
-                        val.fam_mobile +
-                        "'>" +
-                        val.fam_mobile +
-                        '</option>',
+                    val.fam_mobile +
+                    "'>" +
+                    val.fam_mobile +
+                    '</option>',
                 );
             });
         },
@@ -1200,10 +1287,14 @@ function getBranchDropdown() {
 }
 
 function getLineDropdown() {
+    let currentlySelected = ($('#line').val() || []).map(String);
+    let selectedBranch = $('#branch_name').val() || [];
+
     lineChoices.clearStore();
     $.ajax({
         url: 'api/due_followup/get_line_dropdown.php',
         type: 'POST',
+        data: { branch: selectedBranch },
         dataType: 'json',
         success: function (response) {
             let items = [];
@@ -1211,9 +1302,64 @@ function getLineDropdown() {
                 items.push({
                     value: val.id,
                     label: val.linename,
+                    selected: currentlySelected.includes(String(val.id))
                 });
             });
             lineChoices.setChoices(items, 'value', 'label', true);
-        },
+        }
     });
+}
+
+function submitClosed() {
+    let cus_id = $('#close_cus_id').val();
+    let closed_Sts = $('#closed_Sts').val();
+    let args = { cus_id, closed_Sts };
+    swalConfirm(
+        "Are you sure?",
+        "Do you want to submit this Closed Status?",
+        function () {
+            $.post('api/customer_data_files/submitClosedStatus.php', args, function (response) {
+                if (response.includes('Error')) {
+                    swalError('Warning', response);
+                } else {
+                    swalSuccess('Success', 'Closed Status Updated Successfully!');
+                    $('#closedModal').trigger('click');
+                    closedModal()
+                    $('#addClosedModal').find('.modal-body input').not('[readonly]').not('#orgin_closed_table').val('');
+                    $('#addClosedModal').find('.modal-body select').prop('selectedIndex', 0);
+                }
+            })
+        })
+}
+
+function closedModal() {
+    let orgin_table = $('#orgin_closed_table').val();
+    console.log(orgin_table)
+    if (orgin_table === 'existing') {
+        $("input[name='customer_data'][value='existing_list']")
+            .prop('checked', true)
+            .trigger('click');
+    } else {
+        $("input[name='customer_data'][value='new_list']")
+            .prop('checked', true)
+            .trigger('click');
+        $('#orgin_table').val('');
+    }
+}
+
+function validateClosedAdd() {
+    let response = true;
+    let closed_Sts = $('#closed_Sts').val();
+    validateField(closed_Sts, '#closedStatusCheck')
+    function validateField(value, fieldId) {
+        if (value === '') {
+            response = false;
+            event.preventDefault();
+            $(fieldId).show();
+        } else {
+            $(fieldId).hide();
+        }
+
+    }
+    return response;
 }
