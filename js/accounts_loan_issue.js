@@ -68,15 +68,20 @@ $(document).ready(function () {
             'bank_clr_bank_id': $('#bank_clr_bank_id').val(),
         }
         if (isFormDataValid(loanIssue)) {
-            $.post('api/accounts_files/loan_issue_files/submit_accounts_loan_issue.php', loanIssue, function (response) {
-                if (response == '1') {
-                    swalSuccessOk('Success', 'Loan Issued Successfully');
-                    swapTableAndCreation();
-                    getAccountsLoanIssueTable();
-                } else {
-                    swalError('Warning', 'Loan Issue Failed.');
-                }
-            });
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Loan Issue?",
+                function () {
+                    $.post('api/accounts_files/loan_issue_files/submit_accounts_loan_issue.php', loanIssue, function (response) {
+                        if (response == '1') {
+                            swalSuccessOk('Success', 'Loan Issued Successfully');
+                            swapTableAndCreation();
+                            getAccountsLoanIssueTable();
+                        } else {
+                            swalError('Warning', 'Loan Issue Failed.');
+                        }
+                    });
+                })
         }
 
     });
@@ -180,7 +185,7 @@ $(function () {
 });
 
 function getAccountsLoanIssueTable() {
-    serverSideTable('#loan_issue_table', '', 'api/accounts_files/loan_issue_files/accounts_loan_issue_list.php',"Accounts Loan Issue List");
+    serverSideTable('#loan_issue_table', '', 'api/accounts_files/loan_issue_files/accounts_loan_issue_list.php', "Accounts Loan Issue List");
 }
 
 function personalInfo() {

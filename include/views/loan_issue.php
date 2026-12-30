@@ -467,13 +467,13 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 balance_remark_container" style="display:none">
                                 <div class="form-group">
                                     <label for="disabledInput">Balance Amount </label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="balance_amount" name="balance_amount" readonly tabindex='43'>
+                                    <input type="text" class="form-control" id="balance_amount" name="balance_amount" readonly tabindex='37'>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12" id="bank_container" style="display: none;">
                                 <div class="form-group">
                                     <label for="bank_names">Bank Name</label><span class="text-danger">*</span>
-                                    <select class="form-control" id="bank_names" name="bank_names" tabindex="35">
+                                    <select class="form-control" id="bank_names" name="bank_names" tabindex="38">
                                         <option value="">Select Bank Name</option>
                                     </select>
                                 </div>
@@ -481,7 +481,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="issue_date">Issue Date</label><span class="text-danger">*</span>
-                                    <input type="date" class="form-control" id="issue_date" name="issue_date" tabindex="44" readonly>
+                                    <input type="date" class="form-control" id="issue_date" name="issue_date" tabindex="39" readonly>
                                 </div>
                             </div>
                         </div>
@@ -501,7 +501,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="issue_person"> Issue Person </label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="issue_person" name="issue_person" tabindex="45">
+                                    <select type="text" class="form-control" id="issue_person" name="issue_person" tabindex="39">
                                         <option value=""> Select Issue Person </option>
                                     </select>
                                     <span class="text-danger" style="display: none;" id="cash_guarantor"> Please Select the Name </span>
@@ -510,7 +510,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="issue_relationship">Relationship</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="issue_relationship" id="issue_relationship" tabindex="46" placeholder="Relationship" readonly>
+                                    <input type="text" class="form-control" name="issue_relationship" id="issue_relationship" tabindex="40" placeholder="Relationship" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12" id="finger_hide" style="display:none">
@@ -599,7 +599,7 @@
             </div>
 
             <div class="col-12 mt-3 text-right">
-                <button name="submit_loan_issue" id="submit_loan_issue" class="btn btn-primary" tabindex="46"><span class="icon-check"></span>&nbsp;Submit</button>
+                <button name="submit_loan_issue" id="submit_loan_issue" class="btn btn-primary" tabindex="41"><span class="icon-check"></span>&nbsp;Submit</button>
             </div>
         </div>
     </form>

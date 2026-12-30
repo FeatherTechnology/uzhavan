@@ -177,7 +177,7 @@ $(document).ready(function () {
                 }
 
                 //To set limitations for input fields
-               $('#due_amt_track').off('blur.limit').on('blur.limit', function () {
+                $('#due_amt_track').off('blur.limit').on('blur.limit', function () {
 
                     let value = $(this).val().trim();
                     if (value === '') {
@@ -209,7 +209,7 @@ $(document).ready(function () {
                     $('#pre_close_waiver').trigger('blur');//this will check whether preclosure amount crosses limit
                 });
 
-                $('#int_amt_track').off('blur.limit').on('blur.limit', function  () {
+                $('#int_amt_track').off('blur.limit').on('blur.limit', function () {
                     if (parseInt($(this).val()) > response['payable']) {
                         alert("Enter a Lesser Value");
                         $(this).val("");
@@ -334,6 +334,10 @@ $(document).ready(function () {
         return;
 
     })
+
+    $(document).on('wheel', 'input[type=number]', function (e) {
+        $(this).blur();
+    });
     $(document).on('click', '.return-sub', function () {
 
         let cus_sts_id = $(this).attr('value');
@@ -501,14 +505,19 @@ $(document).ready(function () {
         }
 
         if (isValid) {
-            $.post('api/collection_files/submit_commitment_info.php', commitmentInfo, function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Commitment Info Added Successfully');
-                    $(".closeModal").trigger("click");
-                } else {
-                    swalError('Alert', 'Failed');
-                }
-            });
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Commitment?",
+                function () {
+                    $.post('api/collection_files/submit_commitment_info.php', commitmentInfo, function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Commitment Info Added Successfully');
+                            $(".closeModal").trigger("click");
+                        } else {
+                            swalError('Alert', 'Failed');
+                        }
+                    });
+                })
         }
     });
 
@@ -702,7 +711,6 @@ $(document).ready(function () {
     });
     $('#submit_collection').click(function (event) {
         event.preventDefault();
-        $(this).attr('disabled', true);
         let CusProfileId = $('#cp_id').val();
         let collData = {
             'cp_id': CusProfileId,
@@ -746,30 +754,36 @@ $(document).ready(function () {
         };
 
         if (isFormDataValid(collData)) {
-            $.post('api/collection_files/submit_collection.php', collData, function (response) {
-                console.log("Response from submit_collection:", response);
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Collection?",
+                function () {
+                    $('#submit_collection').prop('disabled', true);
+                    $.post('api/collection_files/submit_collection.php', collData, function (response) {
+                        console.log("Response from submit_collection:", response);
 
-                if (response.result == '1') {
-                    swalSuccess('Success', 'Collection Added Successfully.');
-                } else if (response.result == '2') {
-                    swalError('Error', 'Failed to Insert Collection');
-                } else if (response.result == '3') {
-                    swalSuccess('Success', 'Moved to Closed Successfully.');
-                }
+                        if (response.result == '1') {
+                            swalSuccess('Success', 'Collection Added Successfully.');
+                        } else if (response.result == '2') {
+                            swalError('Error', 'Failed to Insert Collection');
+                        } else if (response.result == '3') {
+                            swalSuccess('Success', 'Moved to Closed Successfully.');
+                        }
 
-                $('#submit_collection').attr('disabled', false);
-                $('#back_to_loan_list').trigger('click');
+                        $('#submit_collection').prop('disabled', false);
+                        $('#back_to_loan_list').trigger('click');
 
-                setTimeout(function () {
-                    if (response.coll_id) {
-                        printCollection(response.coll_id); // Ensure coll_id is passed correctly
-                    }
-                    getSubStatus(CusProfileId); // Call function AFTER ensuring data is updated
-                }, 1000);
+                        setTimeout(function () {
+                            if (response.coll_id) {
+                                printCollection(response.coll_id); // Ensure coll_id is passed correctly
+                            }
+                            getSubStatus(CusProfileId); // Call function AFTER ensuring data is updated
+                        }, 1000);
 
-            }, 'json')
+                    }, 'json')
+                })
         } else {
-            $('#submit_collection').attr('disabled', false);
+            $('#submit_collection').prop('disabled', false);
         }
     }); //submit END.
 
@@ -814,14 +828,19 @@ $(document).ready(function () {
         });
 
         if (isValid) {
-            $.post('api/collection_files/submit_fine_form.php', { fine_cp_id, cus_id, fine_date, fine_purpose, fine_Amnt }, function (response) {
-                if (response == '1') {
-                    swalSuccess('Success', 'Fine Added Successfully.');
-                    getFineFormTable(fine_cp_id);
-                } else {
-                    swalError('Error', 'Failed to Add Fine');
-                }
-            }, 'json');
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Fine?",
+                function () {
+                    $.post('api/collection_files/submit_fine_form.php', { fine_cp_id, cus_id, fine_date, fine_purpose, fine_Amnt }, function (response) {
+                        if (response == '1') {
+                            swalSuccess('Success', 'Fine Added Successfully.');
+                            getFineFormTable(fine_cp_id);
+                        } else {
+                            swalError('Error', 'Failed to Add Fine');
+                        }
+                    }, 'json');
+                })
         }
     })
 
@@ -834,7 +853,7 @@ $(function () {
 
 function getCollectionListTable(collection_status) {
     let params = { 'collection_status': collection_status };
-    serverSideTable('#collection_list_table', params, 'api/collection_files/collection_list.php','Collection List');
+    serverSideTable('#collection_list_table', params, 'api/collection_files/collection_list.php', 'Collection List');
 }
 
 function swapTableAndCreation() {
@@ -957,7 +976,7 @@ function OnLoadFunctions(cus_id, callback) {
                     balAmnt[i] = response['balAmnt'][i]
                 }
 
-                var payable_amt  = response['payable_as_req'];
+                var payable_amt = response['payable_as_req'];
                 $('#payable_amts').val(payable_amt);
                 var pending_sts = pending_arr.join(',');
                 $('#pending_sts').val(pending_sts);
@@ -974,11 +993,11 @@ function OnLoadFunctions(cus_id, callback) {
         var od_sts = $('#od_sts').val()
         var due_nil_sts = $('#due_nil_sts').val()
         var bal_amt = balAmnt;
-        var payable_amts =  $('#payable_amts').val();
+        var payable_amts = $('#payable_amts').val();
         $.ajax({
             //in this file, details gonna fetch by customer ID, Not by req id (Because we need all loans from customer)
             url: 'api/collection_files/collection_loan_list.php',
-            data: { 'cus_id': cus_id, 'pending_sts': pending_sts, 'od_sts': od_sts, 'due_nil_sts': due_nil_sts, 'bal_amt': bal_amt ,'payable_amts' : payable_amts},
+            data: { 'cus_id': cus_id, 'pending_sts': pending_sts, 'od_sts': od_sts, 'due_nil_sts': due_nil_sts, 'bal_amt': bal_amt, 'payable_amts': payable_amts },
             type: 'post',
             dataType: 'json',
             cache: false,
@@ -997,7 +1016,7 @@ function OnLoadFunctions(cus_id, callback) {
                     'action'
                 ];
                 appendDataToTable('#loan_list_table', response, columnMapping);
-                setdtable('#loan_list_table',"Collection Loan List");
+                setdtable('#loan_list_table', "Collection Loan List");
                 //Dropdown in List Screen
                 setDropdownScripts();
                 if (typeof callback === 'function') {
@@ -1133,7 +1152,7 @@ function getFineFormTable(cp_id) {
             'coll_charge'
         ];
         appendDataToTable('#fine_form_table', response, fineColumn);
-        setdtable('#fine_form_table',"Fine Creation List");
+        setdtable('#fine_form_table', "Fine Creation List");
 
         $('#fine_purpose').val('');
         $('#fine_Amnt').val('');
@@ -1254,7 +1273,7 @@ function commitmentChartList(cp_id) {
         ];
 
         appendDataToTable('#commitment_chart_table', response, commitmentColumns);
-        setdtable('#commitment_chart_table',"Commitment Chart List");
+        setdtable('#commitment_chart_table', "Commitment Chart List");
 
     }, 'json');
 }

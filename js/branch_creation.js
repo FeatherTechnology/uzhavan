@@ -1,6 +1,6 @@
 $(document).ready(function () {
     $(document).on('click', '#add_branch, #back_btn', function () {
-        swapTableAndCreation();  
+        swapTableAndCreation();
         getCompanyName();
     });
 
@@ -25,24 +25,30 @@ $(document).ready(function () {
             }
         });
         if (isValid) {
-            $.post('api/branch_creation/submit_branch_creation.php', { company_name, branch_code, branch_name, address, state, district, taluk, place, pincode, email_id, mobile_number, whatsapp, landline, landline_code, branchid }, function (response) {
-                if (response == '2') {
-                    swalSuccess('Success', 'Branch Added Successfully!');
-                } else if (response == '1') {
-                    swalSuccess('Success', 'Branch Updated Successfully!')
-                } else {
-                    swalError('Error', 'Error Occurs!')
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Branch Creation?",
+                function () {
+                    $.post('api/branch_creation/submit_branch_creation.php', { company_name, branch_code, branch_name, address, state, district, taluk, place, pincode, email_id, mobile_number, whatsapp, landline, landline_code, branchid }, function (response) {
+                        if (response == '2') {
+                            swalSuccess('Success', 'Branch Added Successfully!');
+                        } else if (response == '1') {
+                            swalSuccess('Success', 'Branch Updated Successfully!')
+                        } else {
+                            swalError('Error', 'Error Occurs!')
+                        }
+                        $('#branchid').val('');
+                        $('#branch_creation').trigger('reset');
+                        getBranchTable();
+                        swapTableAndCreation();//to change to div to table content.
+
+                    }
+                    )
                 }
-                $('#branchid').val('');
-                $('#branch_creation').trigger('reset');
-                getBranchTable();
-                swapTableAndCreation();//to change to div to table content.
-
-            });
-
+            );
         }
     });
- $(document).on('click', '.branchActionBtn', async function () {
+    $(document).on('click', '.branchActionBtn', async function () {
         var id = $(this).attr('value');
 
         try {
@@ -122,7 +128,7 @@ $(function () {
 
 
 function getBranchTable() {
-    serverSideTable('#branch_create', '', 'api/branch_creation/branch_creation_list.php','Branch List');
+    serverSideTable('#branch_create', '', 'api/branch_creation/branch_creation_list.php', 'Branch List');
 }
 function swapTableAndCreation() {
     if ($('.branch_table_content').is(':visible')) {

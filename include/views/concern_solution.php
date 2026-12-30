@@ -160,7 +160,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="designation">Assign Designation</label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="designation" name="designation" tabindex="14">
+                                    <select type="text" class="form-control" id="designation" name="designation" tabindex="13">
                                         <option value="">Select Assign Designation</option>
                                     </select>
                                 </div>
@@ -186,14 +186,14 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="disabledInput">Solution Date</label>&nbsp;<span class="text-danger">*</span>
-                                    <input type="text" readonly class="form-control" id="solution_date" name="solution_date" tabindex='10'>
+                                    <input type="text" readonly class="form-control" id="solution_date" name="solution_date" tabindex='15'>
                                 </div>
                             </div>
 
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="communication">Communication </label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="communication" name="communication" tabindex="8">
+                                    <select type="text" class="form-control" id="communication" name="communication" tabindex="16">
                                         <option value="">Select Communication</option>
                                         <option value="1">Phone</option>
                                         <option value="2">Direct</option>
@@ -204,13 +204,13 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 con_upload_div" style="display: none;">
                                 <div class="form-group">
                                     <label for="concern_upload"> Upload</label> <span id="upload_edit"></span>
-                                    <input type="file" class="form-control" name="concern_upload" id="concern_upload" tabindex="26">
+                                    <input type="file" class="form-control" name="concern_upload" id="concern_upload" tabindex="17">
                                 </div>
                             </div>
                              <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 location-div" style="display: none;">
                                 <div class="form-group">
                                     <label for="location">Location </label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="location" name="location" tabindex="8">
+                                    <select type="text" class="form-control" id="location" name="location" tabindex="18">
                                         <option value="">Select Location</option>
                                         <option value="1">Office</option>
                                         <option value="2">On Spot</option>
@@ -221,13 +221,13 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="sol_participants">Participants</label><span class="text-danger">*</span>
-                                    <textarea class="form-control" name="sol_participants" id="sol_participants" placeholder="Enter Participants" tabindex="12"></textarea>
+                                    <textarea class="form-control" name="sol_participants" id="sol_participants" placeholder="Enter Participants" tabindex="19"></textarea>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="sol_remark">Solution Remark</label><span class="text-danger">*</span>
-                                    <textarea class="form-control" name="sol_remark" id="sol_remark" placeholder="Enter Remark" tabindex="12"></textarea>
+                                    <textarea class="form-control" name="sol_remark" id="sol_remark" placeholder="Enter Remark" tabindex="20"></textarea>
                                 </div>
                             </div>
 
@@ -240,7 +240,7 @@
             <div class="col-md-12 submit_concern">
                 <div class="text-right">
 
-                    <button type="submit" name="submit_concern_creation" id="submit_concern_creation" class="btn btn-primary" value="Submit" tabindex="16"><span class="icon-check"></span>&nbsp;Submit</button>
+                    <button type="submit" name="submit_concern_creation" id="submit_concern_creation" class="btn btn-primary" value="Submit" tabindex="21"><span class="icon-check"></span>&nbsp;Submit</button>
                 </div>
             </div>
         </div>

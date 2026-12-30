@@ -49,7 +49,6 @@ AND (
     cs.closed_date IS NULL
     OR DATE(cs.closed_date) NOT BETWEEN '$from_date' AND '$to_date'
 )";
-
 if (isset($_POST['search'])) {
     if ($_POST['search'] != "") {
         $query .= " and (anc.areaname LIKE '%" . $_POST['search'] . "%' OR

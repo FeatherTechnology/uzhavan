@@ -94,14 +94,14 @@
                                     <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                                         <div class="form-group">
                                             <label for="aadhar_nums"> Aadhar Number</label><span class="text-danger">*</span>
-                                            <input type="text" class="form-control personal_info_disble" name="aadhar_nums" id="aadhar_nums" tabindex="2" maxlength="14" data-type="adhaar-number" placeholder="Enter Aadhar Number">
+                                            <input type="text" class="form-control personal_info_disble" name="aadhar_nums" id="aadhar_nums" tabindex="1" maxlength="14" data-type="adhaar-number" placeholder="Enter Aadhar Number">
                                             <input type="hidden" id="aadhar_num_upd" name="aadhar_num_upd">
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                                         <div class="form-group">
                                             <label for="auto_gen_cus_id"> Customer ID</label><span class="text-danger">*</span>
-                                            <input type="text" class="form-control personal_info_disble" id="auto_gen_cus_id" name="auto_gen_cus_id" tabindex="1" data-type="adhaar-number" readonly>
+                                            <input type="text" class="form-control personal_info_disble" id="auto_gen_cus_id" name="auto_gen_cus_id" data-type="adhaar-number" readonly>
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
@@ -599,7 +599,7 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="how_to_know">How To Know</label><span class="text-danger">*</span>
-                                        <select class="form-control" id="how_to_know" name="how_to_know" tabindex="29">
+                                        <select class="form-control" id="how_to_know" name="how_to_know" tabindex="34">
                                             <option value="">Select How To Know</option>
                                             <option value="1">Customer Reference</option>
                                             <option value="2">Advertisement</option>
@@ -614,19 +614,19 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 loan_count_div">
                                     <div class="form-group">
                                         <label for="loan_count">Loan Count</label><span class="text-danger">*</span>
-                                        <input type="text" class="form-control" id="loan_count" name="loan_count"  placeholder="Loan Count" tabindex="34" >
+                                        <input type="text" class="form-control" id="loan_count" name="loan_count"  placeholder="Loan Count" tabindex="35" >
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 loan_count_div">
                                     <div class="form-group">
                                         <label for="first_loan_date">First Loan Date</label><span class="text-danger">*</span>
-                                        <input type="date" class="form-control" id="first_loan_date" name="first_loan_date"  placeholder="First Loan Date" tabindex="35" >
+                                        <input type="date" class="form-control" id="first_loan_date" name="first_loan_date"  placeholder="First Loan Date" tabindex="36">
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 loan_count_div">
                                     <div class="form-group">
                                         <label for="travel_with_company">Travel With Company</label><span class="text-danger">*</span>
-                                        <input type="text" class="form-control" id="travel_with_company" name="travel_with_company" disabled tabindex="36" readonly>
+                                        <input type="text" class="form-control" id="travel_with_company" name="travel_with_company" disabled tabindex="37" readonly>
                                     </div>
                                 </div>
                             </div>
@@ -636,44 +636,44 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="monthly_income">Monthly Income</label><span class="text-danger">*</span>
-                                        <input type="text" class="form-control" id="monthly_income" name="monthly_income" placeholder=" Enter Monthly Income" tabindex="37">
+                                        <input type="text" class="form-control" id="monthly_income" name="monthly_income" placeholder=" Enter Monthly Income" tabindex="38">
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="other_income">Other Income</label><span class="text-danger">*</span>
-                                        <input type="text" class="form-control" id="other_income" name="other_income" placeholder="Enter Other Income" tabindex="38">
+                                        <input type="text" class="form-control" id="other_income" name="other_income" placeholder="Enter Other Income" tabindex="39">
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="support_income">Support Income</label><span class="text-danger">*</span>
-                                        <input type="text" class="form-control" id="support_income" name="support_income" placeholder="Enter Support Income" tabindex="39">
+                                        <input type="text" class="form-control" id="support_income" name="support_income" placeholder="Enter Support Income" tabindex="40">
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="commitment">Commitment</label><span class="text-danger">*</span>
-                                        <input type="text" class="form-control" id="commitment" name="commitment" placeholder="Enter Commitment" tabindex="40">
+                                        <input type="text" class="form-control" id="commitment" name="commitment" placeholder="Enter Commitment" tabindex="41">
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="monthly_due_capacity">Monthly Due Capacity</label><span class="text-danger">*</span>
-                                        <input type="text" class="form-control" id="monthly_due_capacity" name="monthly_due_capacity" placeholder="Enter Due Capacity" tabindex="41">
+                                        <input type="text" class="form-control" id="monthly_due_capacity" name="monthly_due_capacity" placeholder="Enter Due Capacity" tabindex="42">
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="cus_limit">Customer Limit</label>
-                                        <input type="text" class="form-control" id="cus_limit" name="cus_limit" placeholder="Customer Limit" disabled tabindex="42">
+                                        <input type="text" class="form-control" id="cus_limit" name="cus_limit" placeholder="Customer Limit" disabled>
                                     </div>
                                 </div>
                             </div>
                             <hr>
                             <div class="row">
                                 <div class="col-12">
-                                    <button type="button" class="btn btn-primary" id="add_cus_label" name="add_cus_label" data-toggle="modal" data-target="#addCusLabel"  style="padding: 5px 35px; float: right;" tabindex="61"><span class="icon-add"></span></button>
+                                    <button type="button" class="btn btn-primary" id="add_cus_label" name="add_cus_label" data-toggle="modal" data-target="#addCusLabel"  style="padding: 5px 35px; float: right;" tabindex="43"><span class="icon-add"></span></button>
                                 </div>
                             </div> <br>
 
@@ -703,7 +703,7 @@
                                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                     <div class="form-group">
                                         <label for="about_cus">About Customer</label>
-                                        <textarea class="form-control" name="about_cus" id="about_cus" placeholder="Enter About Customer" tabindex="43"></textarea>
+                                        <textarea class="form-control" name="about_cus" id="about_cus" placeholder="Enter About Customer" tabindex="44"></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -713,8 +713,8 @@
                     <div class="customer_content" style="display:none;">
                         <div class="col-md-12 ">
                             <div class="text-right">
-                                <button type="submit" name="submit_customer_profile" id="submit_customer_profile" class="btn btn-primary" value="Submit" tabindex="38"><span class="icon-check"></span>&nbsp;Submit</button>
-                                <button type="reset" id="clear_loan" class="btn btn-outline-secondary" tabindex="37">Clear</button>
+                                <button type="submit" name="submit_customer_profile" id="submit_customer_profile" class="btn btn-primary" value="Submit" tabindex="45"><span class="icon-check"></span>&nbsp;Submit</button>
+                                <button type="reset" id="clear_loan" class="btn btn-outline-secondary" tabindex="46">Clear</button>
                             </div>
                         </div>
                     </div>
@@ -1233,7 +1233,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="collection_method">Collection Format</label>&nbsp;<span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="collection_method" name="collection_method" tabindex="45">
+                                    <select type="text" class="form-control" id="collection_method" name="collection_method" tabindex="25">
                                         <option value="">Select Collection Format</option>
                                         <option value="1">BySelf</option>
                                         <option value="2">On Spot</option>
@@ -1257,7 +1257,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="referred_calc">Referred</label><span class="text-danger">*</span>
-                                    <select class="form-control" id="referred_calc" name="referred_calc" tabindex="25">
+                                    <select class="form-control" id="referred_calc" name="referred_calc" tabindex="26">
                                         <option value="">Select Referred</option>
                                         <option value="0">Yes</option>
                                         <option value="1">No</option>
@@ -1267,7 +1267,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="agent_id_calc">Agent Name</label><span class="text-danger">*</span>
-                                    <select class="form-control" id="agent_id_calc" name="agent_id_calc" tabindex="26" disabled>
+                                    <select class="form-control" id="agent_id_calc" name="agent_id_calc" tabindex="27" disabled>
                                         <option value="">Select Agent Name</option>
                                     </select>
                                 </div>
@@ -1275,7 +1275,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="agent_name_calc">Agent ID</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="agent_name_calc" name="agent_name_calc" tabindex="27" readonly>
+                                    <input type="text" class="form-control" id="agent_name_calc" name="agent_name_calc" tabindex="28" readonly>
                                 </div>
                             </div>
                         </div>
@@ -1284,8 +1284,8 @@
                 <!--- -------------------------------------- Other Info END ------------------------------- -->
 
                 <div class="col-12 mt-3 text-right">
-                    <button name="submit_loan_calculation" id="submit_loan_calculation" class="btn btn-primary" tabindex="30"><span class="icon-check"></span>&nbsp;Submit</button>
-                    <button type="reset" id="clear_loan_calc_form" class="btn btn-outline-secondary" tabindex="31">Clear</button>
+                    <button name="submit_loan_calculation" id="submit_loan_calculation" class="btn btn-primary" tabindex="29"><span class="icon-check"></span>&nbsp;Submit</button>
+                    <button type="reset" id="clear_loan_calc_form" class="btn btn-outline-secondary" tabindex="30">Clear</button>
                 </div>
             </div>
         </div>
@@ -1961,7 +1961,7 @@
         <div class="modal-content" style="background-color: white">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLongTitle">Add Cheque Info</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close" tabindex="1" onclick="getChequeInfoTable(); refreshChequeModal();">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"  onclick="getChequeInfoTable(); refreshChequeModal();">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -1973,7 +1973,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="cq_holder_type">Holder Type</label><span class="text-danger">*</span>
-                                    <select class="form-control" name="cq_holder_type" id="cq_holder_type" tabindex="2">
+                                    <select class="form-control" name="cq_holder_type" id="cq_holder_type" tabindex="1">
                                         <option value="">Select Holder Type</option>
                                         <option value="1">Customer</option>
                                         <option value="2">Guarantor</option>
@@ -1984,7 +1984,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 cq_fam_member" style="display:none">
                                 <div class="form-group">
                                     <label for="cq_fam_mem"> Family Member </label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="cq_fam_mem" name="cq_fam_mem" tabindex="3">
+                                    <select type="text" class="form-control" id="cq_fam_mem" name="cq_fam_mem" tabindex="1">
                                         <option value=""> Select Family Member </option>
                                     </select>
                                 </div>
@@ -1992,31 +1992,31 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="cq_holder_name">Holder Name</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="cq_holder_name" name="cq_holder_name" tabindex="4" placeholder="Holder Name" readonly>
+                                    <input type="text" class="form-control" id="cq_holder_name" name="cq_holder_name" tabindex="1" placeholder="Holder Name" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="cq_relationship">Relationship</label>
-                                    <input type="text" class="form-control" name="cq_relationship" id="cq_relationship" tabindex="5" placeholder="Relationship" readonly>
+                                    <input type="text" class="form-control" name="cq_relationship" id="cq_relationship" tabindex="1" placeholder="Relationship" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="cq_bank_name">Bank Name</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="cq_bank_name" name="cq_bank_name" tabindex="6" placeholder="Enter Bank Name">
+                                    <input type="text" class="form-control" id="cq_bank_name" name="cq_bank_name" tabindex="1" placeholder="Enter Bank Name">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="cheque_count">Cheque Count</label><span class="text-danger">*</span>
-                                    <input type="number" class="form-control" name="cheque_count" id="cheque_count" tabindex="7" placeholder="Enter Cheque Count">
+                                    <input type="number" class="form-control" name="cheque_count" id="cheque_count" tabindex="1" placeholder="Enter Cheque Count">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="cq_upload">Upload</label>
-                                    <input type="file" class="form-control cq_upload" name="cq_upload[]" id="cq_upload" tabindex="8" onchange="compressImage(this, 200)" multiple>
+                                    <input type="file" class="form-control cq_upload" name="cq_upload[]" id="cq_upload" tabindex="1" onchange="compressImage(this, 200)" multiple>
                                     <input type="hidden" id="cq_upload_edit">
                                 </div>
                             </div>
@@ -2028,8 +2028,8 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="" style="visibility:hidden"></label><br>
-                                    <button name="submit_cheque_info" id="submit_cheque_info" class="btn btn-primary" tabindex="9"><span class="icon-check"></span>&nbsp;Submit</button>
-                                    <button type="reset" id="clear_cheque_form" class="btn btn-outline-secondary" tabindex="10">Clear</button>
+                                    <button name="submit_cheque_info" id="submit_cheque_info" class="btn btn-primary" tabindex="1"><span class="icon-check"></span>&nbsp;Submit</button>
+                                    <button type="reset" id="clear_cheque_form" class="btn btn-outline-secondary" tabindex="1">Clear</button>
                                 </div>
                             </div>
                         </div>
@@ -2070,7 +2070,7 @@
         <div class="modal-content" style="background-color: white">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLongTitle">Add Document Info</h5>
-                <button type="button" class="close" data-dismiss="modal" tabindex="1" aria-label="Close" onclick="getDocInfoTable();refreshDocModal();">
+                <button type="button" class="close" data-dismiss="modal"  aria-label="Close" onclick="getDocInfoTable();refreshDocModal();">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -2088,7 +2088,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="doc_type">Document Type</label><span class="text-danger">*</span>
-                                    <select class="form-control" name="doc_type" id="doc_type" tabindex="2">
+                                    <select class="form-control" name="doc_type" id="doc_type" tabindex="1">
                                         <option value="">Select Document Type</option>
                                         <option value="1">Original</option>
                                         <option value="2">Xerox</option>
@@ -2098,7 +2098,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="doc_holder_name">Holder Name</label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="doc_holder_name" name="doc_holder_name" tabindex="3">
+                                    <select type="text" class="form-control" id="doc_holder_name" name="doc_holder_name" tabindex="1">
                                         <option value="">Select Holder Name</option>
                                     </select>
                                 </div>
@@ -2106,7 +2106,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="doc_relationship">Relationship</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="doc_relationship" id="doc_relationship" tabindex="4" placeholder="Relationship" readonly>
+                                    <input type="text" class="form-control" name="doc_relationship" id="doc_relationship" tabindex="1" placeholder="Relationship" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
@@ -2118,8 +2118,8 @@
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
-                                    <button name="submit_doc_info" id="submit_doc_info" class="btn btn-primary" tabindex="6" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
-                                    <button type="reset" id="clear_doc_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="7">Clear</button>
+                                    <button name="submit_doc_info" id="submit_doc_info" class="btn btn-primary" tabindex="1" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
+                                    <button type="reset" id="clear_doc_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="1">Clear</button>
                                 </div>
                             </div>
                         </div>
@@ -2159,7 +2159,7 @@
         <div class="modal-content" style="background-color: white">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLongTitle">Add Mortgage Info</h5>
-                <button type="button" class="close" data-dismiss="modal" tabindex="1" aria-label="Close" onclick="getMortInfoTable();refreshMortModal();">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="getMortInfoTable();refreshMortModal();">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -2179,56 +2179,56 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="mort_relationship">Relationship</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="mort_relationship" id="mort_relationship" tabindex="2" placeholder="Relationship" readonly>
+                                    <input type="text" class="form-control" name="mort_relationship" id="mort_relationship" tabindex="1" placeholder="Relationship" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="mort_property_details">Property Details</label><span class="text-danger">*</span>
-                                    <textarea class="form-control" name="mort_property_details" id="mort_property_details" tabindex="3"></textarea>
+                                    <textarea class="form-control" name="mort_property_details" id="mort_property_details" tabindex="1"></textarea>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="mortgage_name">Mortgage Name</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="mortgage_name" id="mortgage_name" tabindex="4" placeholder="Enter Mortgage Name">
+                                    <input type="text" class="form-control" name="mortgage_name" id="mortgage_name" tabindex="1" placeholder="Enter Mortgage Name">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="mort_designation">Designation</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="mort_designation" id="mort_designation" tabindex="5" placeholder="Enter Designation">
+                                    <input type="text" class="form-control" name="mort_designation" id="mort_designation" tabindex="1" placeholder="Enter Designation">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="mortgage_no">Mortgage Number</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="mortgage_no" id="mortgage_no" tabindex="6" placeholder="Mortgage Number">
+                                    <input type="text" class="form-control" name="mortgage_no" id="mortgage_no" tabindex="1" placeholder="Mortgage Number">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="reg_office">Reg Office</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="reg_office" id="reg_office" tabindex="7" placeholder="Reg Office">
+                                    <input type="text" class="form-control" name="reg_office" id="reg_office" tabindex="1" placeholder="Reg Office">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="mortgage_value">Mortgage Value</label><span class="text-danger">*</span>
-                                    <input type="number" class="form-control" name="mortgage_value" id="mortgage_value" tabindex="8" placeholder="Mortgage value">
+                                    <input type="number" class="form-control" name="mortgage_value" id="mortgage_value" tabindex="1" placeholder="Mortgage value">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="mort_upload">Upload</label>
-                                    <input type="file" class="form-control" name="mort_upload" id="mort_upload" onchange="compressImage(this, 200)" tabindex="9">
+                                    <input type="file" class="form-control" name="mort_upload" id="mort_upload" onchange="compressImage(this, 200)" tabindex="1">
                                     <input type="hidden" name="mort_upload_edit" id="mort_upload_edit">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
-                                    <button name="submit_mortgage_info" id="submit_mortgage_info" class="btn btn-primary" tabindex="10" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
-                                    <button type="reset" id="clear_mortgage_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="11">Clear</button>
+                                    <button name="submit_mortgage_info" id="submit_mortgage_info" class="btn btn-primary" tabindex="1" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
+                                    <button type="reset" id="clear_mortgage_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="1">Clear</button>
                                 </div>
                             </div>
                         </div>
@@ -2258,7 +2258,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" data-dismiss="modal" tabindex="12" onclick="getMortInfoTable();refreshMortModal();">Close</button>
+                <button class="btn btn-secondary" data-dismiss="modal" tabindex="1" onclick="getMortInfoTable();refreshMortModal();">Close</button>
             </div>
         </div>
     </div>
@@ -2271,7 +2271,7 @@
         <div class="modal-content" style="background-color: white">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLongTitle">Add Endorsement Info</h5>
-                <button type="button" class="close" data-dismiss="modal" tabindex="1" aria-label="Close" onclick="getEndorsementInfoTable();refreshEndorsementModal();">
+                <button type="button" class="close" data-dismiss="modal"  aria-label="Close" onclick="getEndorsementInfoTable();refreshEndorsementModal();">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -2283,7 +2283,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="owner_name">Owner</label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="owner_name" name="owner_name" tabindex="2">
+                                    <select type="text" class="form-control" id="owner_name" name="owner_name" tabindex="1">
                                         <option value="">Select Proof Of</option>
                                     </select>
                                 </div>
@@ -2291,25 +2291,25 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="owner_relationship">Relationship</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="owner_relationship" id="owner_relationship" tabindex="3" placeholder="Relationship" readonly>
+                                    <input type="text" class="form-control" name="owner_relationship" id="owner_relationship" tabindex="1" placeholder="Relationship" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="vehicle_details">Vehicle Details</label><span class="text-danger">*</span>
-                                    <textarea class="form-control" id="vehicle_details" name="vehicle_details" tabindex="4"></textarea>
+                                    <textarea class="form-control" id="vehicle_details" name="vehicle_details" tabindex="1"></textarea>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="endorsement_name">Endorsement Name</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="endorsement_name" id="endorsement_name" tabindex="5" placeholder="Enter Endorsement Name">
+                                    <input type="text" class="form-control" name="endorsement_name" id="endorsement_name" tabindex="1" placeholder="Enter Endorsement Name">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="key_original">Key Original</label><span class="text-danger">*</span>
-                                    <select class="form-control" name="key_original" id="key_original" tabindex="6">
+                                    <select class="form-control" name="key_original" id="key_original" tabindex="1">
                                         <option value="">Select Key Original</option>
                                         <option value="YES">YES</option>
                                         <option value="NO">NO</option>
@@ -2319,7 +2319,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="rc_original">RC Original</label><span class="text-danger">*</span>
-                                    <select class="form-control" name="rc_original" id="rc_original" tabindex="7">
+                                    <select class="form-control" name="rc_original" id="rc_original" tabindex="1">
                                         <option value="">Select RC Original</option>
                                         <option value="YES">YES</option>
                                         <option value="NO">NO</option>
@@ -2329,14 +2329,14 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="endorsement_upload"> Upload</label>
-                                    <input type="file" class="form-control" id="endorsement_upload" name="endorsement_upload" onchange="compressImage(this, 200)" tabindex="8">
+                                    <input type="file" class="form-control" id="endorsement_upload" name="endorsement_upload" onchange="compressImage(this, 200)" tabindex="1">
                                     <input type="hidden" id="endorsement_upload_edit">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <button name="submit_endorsement" id="submit_endorsement" class="btn btn-primary" tabindex="9" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
-                                    <button type="reset" id="clear_endorsement_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="10">Clear</button>
+                                    <button type="reset" id="clear_endorsement_form" class="btn btn-outline-secondary" style="margin-top: 18px;"tabindex="1">Clear</button>
                                 </div>
                             </div>
                         </div>
@@ -2364,7 +2364,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" data-dismiss="modal" tabindex="11" onclick="getEndorsementInfoTable();refreshEndorsementModal();">Close</button>
+                <button class="btn btn-secondary" data-dismiss="modal" tabindex="1" onclick="getEndorsementInfoTable();refreshEndorsementModal();">Close</button>
             </div>
         </div>
     </div>
@@ -2377,7 +2377,7 @@
         <div class="modal-content" style="background-color: white">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLongTitle">Add Gold</h5>
-                <button type="button" class="close" data-dismiss="modal" tabindex="1" onclick="getGoldInfoTable();refreshGoldModal()">
+                <button type="button" class="close" data-dismiss="modal" onclick="getGoldInfoTable();refreshGoldModal()">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -2395,25 +2395,25 @@
                             <div class="col-sm-4 col-md-4 col-lg-4">
                                 <div class="form-group">
                                     <label for="gold_purity">Purity</label><span class="text-danger">*&nbsp;&nbsp;(Carat)</span>
-                                    <input type="text" class="form-control" name="gold_purity" id="gold_purity" tabindex="2" placeholder="Enter Purity">
+                                    <input type="text" class="form-control" name="gold_purity" id="gold_purity" tabindex="1" placeholder="Enter Purity">
                                 </div>
                             </div>
                             <div class="col-sm-4 col-md-4 col-lg-4">
                                 <div class="form-group">
                                     <label for="gold_weight">Weight</label><span class="text-danger">*&nbsp;&nbsp;(Grams)</span>
-                                    <input type="number" class="form-control" name="gold_weight" id="gold_weight" tabindex="3" placeholder="Enter Weight">
+                                    <input type="number" class="form-control" name="gold_weight" id="gold_weight" tabindex="1" placeholder="Enter Weight">
                                 </div>
                             </div>
                             <div class="col-sm-4 col-md-4 col-lg-4">
                                 <div class="form-group">
                                     <label for="gold_value">Value</label><span class="text-danger">*&nbsp;&nbsp;(Rupees)</span>
-                                    <input type="number" class="form-control" name="gold_value" id="gold_value" tabindex="4" placeholder="Enter Value">
+                                    <input type="number" class="form-control" name="gold_value" id="gold_value" tabindex="1" placeholder="Enter Value">
                                 </div>
                             </div>
                             <div class="col-sm-4 col-md-4 col-lg-4">
                                 <div class="form-group">
-                                    <button name="submit_gold_info" id="submit_gold_info" class="btn btn-primary" tabindex="5" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
-                                    <button type="reset" id="clear_gold_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="6">Clear</button>
+                                    <button name="submit_gold_info" id="submit_gold_info" class="btn btn-primary" tabindex="1" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
+                                    <button type="reset" id="clear_gold_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="1">Clear</button>
                                 </div>
                             </div>
                         </div>

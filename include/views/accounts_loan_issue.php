@@ -401,19 +401,19 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="issue_date">Issue Date</label><span class="text-danger">*</span>
-                                    <input type="date" class="form-control" id="issue_date" name="issue_date" tabindex="44" readonly>
+                                    <input type="date" class="form-control" id="issue_date" name="issue_date" tabindex="36" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="issue_person"> Issue Person </label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="issue_person" name="issue_person" tabindex="45" readonly>
+                                    <input type="text" class="form-control" id="issue_person" name="issue_person" tabindex="37" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="issue_relationship">Relationship</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="issue_relationship" id="issue_relationship" tabindex="46" placeholder="Relationship" readonly>
+                                    <input type="text" class="form-control" name="issue_relationship" id="issue_relationship" tabindex="38" placeholder="Relationship" readonly>
                                 </div>
                             </div>
                         </div>
@@ -484,19 +484,19 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 checque" style="display:none">
                                 <div class="form-group">
                                     <label for="">Cheque number</label><span class="text-danger">*</span>
-                                    <input type="number" class="form-control" id="chequeno" name="chequeno" tabindex="37">
+                                    <input type="number" class="form-control" id="chequeno" name="chequeno" tabindex="39">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 checque" style="display:none">
                                 <div class="form-group">
                                     <label for="">Cheque Value</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="chequeValue" name="chequeValue" tabindex="38">
+                                    <input type="text" class="form-control" id="chequeValue" name="chequeValue" tabindex="40">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 checque" style="display:none">
                                 <div class="form-group">
                                     <label for="">Cheque Remark</label>
-                                    <input type="text" class="form-control" id="chequeRemark" name="chequeRemark" tabindex="39">
+                                    <input type="text" class="form-control" id="chequeRemark" name="chequeRemark" tabindex="41">
                                 </div>
                             </div>
                         </div>
@@ -505,35 +505,35 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 transaction" style="display:none">
                                 <div class="form-group">
                                     <label for="disabledInput">Transaction ID</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="transaction_id" name="transaction_id" tabindex="40">
+                                    <input type="text" class="form-control" id="transaction_id" name="transaction_id" tabindex="42">
                                     <span class="text-danger" style="display: none;" id="transact_id"> Please Enter Transaction ID </span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 transaction" style="display:none">
                                 <div class="form-group">
                                     <label for="disabledInput">Transaction Date</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="trans_date" name="trans_date" readonly tabindex="41">
+                                    <input type="text" class="form-control" id="trans_date" name="trans_date" readonly tabindex="43">
                                     <span class="text-danger" style="display: none;" id="transact_date"> Please Enter Transaction Date </span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 transaction" style="display:none">
                                 <div class="form-group">
                                     <label for="disabledInput">Transaction Value </label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="transaction_value" name="transaction_value" tabindex="41">
+                                    <input type="text" class="form-control" id="transaction_value" name="transaction_value" tabindex="44">
                                     <span class="text-danger" style="display: none;" id="transact_val"> Please Enter Transaction Value </span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 transaction" style="display:none">
                                 <div class="form-group">
                                     <label for="disabledInput">Transaction Remark </label>
-                                    <input type="text" class="form-control" id="transaction_remark" name="transaction_remark" tabindex="42">
+                                    <input type="text" class="form-control" id="transaction_remark" name="transaction_remark" tabindex="45">
                                     <span class="text-danger" style="display: none;" id="transact_remark"> Please Enter Transaction Remark </span>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 balance" style="display:none">
                                 <div class="form-group">
                                     <label for="disabledInput">Balance Amount </label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" id="balance_amount" name="balance_amount" readonly tabindex='43'>
+                                    <input type="text" class="form-control" id="balance_amount" name="balance_amount" readonly tabindex='46'>
                                 </div>
                             </div>
                         </div>
@@ -545,7 +545,7 @@
             </div>
 
             <div class="col-12 mt-3 text-right">
-                <button name="submit_accounts_loan_issue" id="submit_accounts_loan_issue" class="btn btn-primary" tabindex="46"><span class="icon-check"></span>&nbsp;Submit</button>
+                <button name="submit_accounts_loan_issue" id="submit_accounts_loan_issue" class="btn btn-primary" tabindex="47"><span class="icon-check"></span>&nbsp;Submit</button>
             </div>
         </div>
     </form>

@@ -37,18 +37,23 @@ $(document).ready(function () {
         } else {
             if (linename != '') {
                 if (isValid) {
-                    $.post('api/area_creation_files/submit_line_name.php', { linename, branch_id, id }, function (response) {
-                        if (response == '1') {
-                            swalSuccess('Success', 'Line Added Successfully!');
-                        } else if (response == '0') {
-                            swalSuccess('Success', 'Line Updated Successfully!');
-                        } else if (response == '2') {
-                            swalError('Warning', 'Line Name Already Exists!');
-                        }
+                    swalConfirm(
+                        "Are you sure?",
+                        "Do you want to submit this Line?",
+                        function () {
+                            $.post('api/area_creation_files/submit_line_name.php', { linename, branch_id, id }, function (response) {
+                                if (response == '1') {
+                                    swalSuccess('Success', 'Line Added Successfully!');
+                                } else if (response == '0') {
+                                    swalSuccess('Success', 'Line Updated Successfully!');
+                                } else if (response == '2') {
+                                    swalError('Warning', 'Line Name Already Exists!');
+                                }
 
-                        getLineNameTable();
-                    }, 'json');
-                    clearLineNameFields(); //To Clear All Fields in line name creation.
+                                getLineNameTable();
+                            }, 'json');
+                            clearLineNameFields(); //To Clear All Fields in line name creation.
+                        })
                 }
 
             }
@@ -90,20 +95,26 @@ $(document).ready(function () {
         } else {
             if (areaname != '' && status != '' && status != null) {
                 if (isValid) {
-                    $.post('api/area_creation_files/submit_area_name.php', { areaname, status, branch_id, id }, function (response) {
-                        if (response == '1') {
-                            swalSuccess('Success', 'Area Added Successfully!');
-                        } else if (response == '0') {
-                            swalSuccess('Success', 'Area Updated Successfully!');
-                        } else if (response == '2') {
-                            swalError('Warning', 'Area Name Already Exists!');
-                        } else if (response == '3') {
-                            swalError('Access Denied', 'Used in Area Creation.');
-                        }
+                    swalConfirm(
+                        "Are you sure?",
+                        "Do you want to submit this Area Name?",
+                        function () {
+                            $.post('api/area_creation_files/submit_area_name.php', { areaname, status, branch_id, id }, function (response) {
+                                if (response == '1') {
+                                    swalSuccess('Success', 'Area Added Successfully!');
+                                } else if (response == '0') {
+                                    swalSuccess('Success', 'Area Updated Successfully!');
+                                } else if (response == '2') {
+                                    swalError('Warning', 'Area Name Already Exists!');
+                                } else if (response == '3') {
+                                    swalError('Access Denied', 'Used in Area Creation.');
+                                }
 
-                        getAreaNameTable();
-                    }, 'json');
-                    clearAreaNameFields();
+                                getAreaNameTable();
+                            }, 'json');
+                            clearAreaNameFields();
+                        }
+                    )
                 }
 
             }
@@ -148,22 +159,28 @@ $(document).ready(function () {
         if (isValid && isMultiSelectValid) {
 
             /////////////////////////// submit page AJAX /////////////////////////////////////
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Area Creation?",
+                function () {
 
-            $.post('api/area_creation_files/submit_area_creation.php', { branch_id, line_id, area_id, area_name2, id }, function (response) {
+                    $.post('api/area_creation_files/submit_area_creation.php', { branch_id, line_id, area_id, area_name2, id }, function (response) {
 
-                if (response === '2') {
-                    swalSuccess('Success', 'Area Added Successfully!');
-                } else if (response === '1') {
-                    swalSuccess('Success', 'Area Updated Successfully!');
-                } else {
-                    swalError('Error', 'Error Occurred!');
+                        if (response === '2') {
+                            swalSuccess('Success', 'Area Added Successfully!');
+                        } else if (response === '1') {
+                            swalSuccess('Success', 'Area Updated Successfully!');
+                        } else {
+                            swalError('Error', 'Error Occurred!');
+                        }
+
+                        $('#area_creation').trigger('reset');
+                        // getAreaCreationTable();
+                        swapTableAndCreation();//to change to div to table content.
+
+                    });
                 }
-
-                $('#area_creation').trigger('reset');
-                // getAreaCreationTable();
-                swapTableAndCreation();//to change to div to table content.
-
-            });
+            )
             /////////////////////////// submit page AJAX END/////////////////////////////////////
         }
     });
@@ -243,7 +260,7 @@ function getAreaCreationTable() {
             'action'
         ];
         appendDataToTable('#area_creation_table', response, columnMapping);
-        setdtable('#area_creation_table',"Area Creation List");
+        setdtable('#area_creation_table', "Area Creation List");
     }, 'json');
 }
 
@@ -306,7 +323,7 @@ function getLineNameTable() {
                 "action"
             ]
             appendDataToTable('#line_creation_table', response, lineNameColumn);
-            setdtable('#line_creation_table',"Line Creation List");
+            setdtable('#line_creation_table', "Line Creation List");
         }, 'json');
 
     } else {
@@ -346,7 +363,7 @@ function getAreaNameTable() {
     let branch_id = $('#branch_name').val();
     let params = { 'branch_id': branch_id };
     if (branch_id != '') {
-        serverSideTable('#area_name_table', params, 'api/area_creation_files/area_name_list.php','Area Name List');
+        serverSideTable('#area_name_table', params, 'api/area_creation_files/area_name_list.php', 'Area Name List');
     } else {
         swalError('Warning', 'Kindly Select the Branch Name');
     }

@@ -69,18 +69,24 @@ $(document).ready(function () {
 
         if (loanCategoryName != '') {
             if (isValid) {
-                $.post('api/loan_category_creation/submit_loan_category.php', { loanCategoryName, id }, function (response) {
-                    if (response == '1') {
-                        swalSuccess('Success', 'Loan Category Added Successfully!');
-                    } else if (response == '0') {
-                        swalSuccess('Success', 'Loan Category Updated Successfully!');
-                    } else if (response == '2') {
-                        swalError('Warning', 'Loan Category Already Exists!');
-                    }
+                swalConfirm(
+                    "Are you sure?",
+                    "Do you want to submit this Loan Category?",
+                    function () {
+                        $.post('api/loan_category_creation/submit_loan_category.php', { loanCategoryName, id }, function (response) {
+                            if (response == '1') {
+                                swalSuccess('Success', 'Loan Category Added Successfully!');
+                            } else if (response == '0') {
+                                swalSuccess('Success', 'Loan Category Updated Successfully!');
+                            } else if (response == '2') {
+                                swalError('Warning', 'Loan Category Already Exists!');
+                            }
 
-                    getLoanCategoryTable();
-                }, 'json');
-                clearLoanCategory(); //To Clear All Fields in Loan Category creation.
+                            getLoanCategoryTable();
+                        }, 'json');
+                        clearLoanCategory(); //To Clear All Fields in Loan Category creation.
+                    }
+                )
             }
 
         }
@@ -132,19 +138,25 @@ $(document).ready(function () {
 
         // if (isFormDataValid(schemeFormData)) {
         if (isValid) {
-            $.post('api/loan_category_creation/submit_scheme.php', schemeFormData, function (response) {
-                if (response == '0') {
-                    swalError('Warning', 'Processing Failed!');
-                } else if (response == '1') {
-                    swalSuccess('Success', 'Scheme Updated Successfully!');
-                } else if (response == '2') {
-                    swalSuccess('Success', 'Scheme Added Successfully!');
-                } else if (response == '3') {
-                    swalError('Access Denied', 'Scheme Already Added.');
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Scheme?",
+                function () {
+                    $.post('api/loan_category_creation/submit_scheme.php', schemeFormData, function (response) {
+                        if (response == '0') {
+                            swalError('Warning', 'Processing Failed!');
+                        } else if (response == '1') {
+                            swalSuccess('Success', 'Scheme Updated Successfully!');
+                        } else if (response == '2') {
+                            swalSuccess('Success', 'Scheme Added Successfully!');
+                        } else if (response == '3') {
+                            swalError('Access Denied', 'Scheme Already Added.');
+                        }
+                        clearSchemeForm();
+                        getSchemeTable();
+                    }, 'json');
                 }
-                clearSchemeForm();
-                getSchemeTable();
-            }, 'json');
+            )
         }
         // }
     });
@@ -244,18 +256,24 @@ $(document).ready(function () {
             }
 
             // Submit form via AJAX
-            $.post('api/loan_category_creation/submit_loan_category_creation.php', formData, function (response) {
-                if (response === '2') {
-                    swalSuccess('Success', 'Loan Category Added Successfully!');
-                } else if (response === '1') {
-                    swalSuccess('Success', 'Loan Category Updated Successfully!');
-                } else {
-                    swalError('Error', 'Error Occurred!');
+            swalConfirm(
+                "Are you sure?",
+                "Do you want to submit this Loan Category Creation?",
+                function () {
+                    $.post('api/loan_category_creation/submit_loan_category_creation.php', formData, function (response) {
+                        if (response === '2') {
+                            swalSuccess('Success', 'Loan Category Added Successfully!');
+                        } else if (response === '1') {
+                            swalSuccess('Success', 'Loan Category Updated Successfully!');
+                        } else {
+                            swalError('Error', 'Error Occurred!');
+                        }
+                        clearLoanCategoryCreationForm();
+                        getLoanCategoryCreationTable();
+                        swapTableAndCreation(); // Change to table content
+                    });
                 }
-                clearLoanCategoryCreationForm();
-                getLoanCategoryCreationTable();
-                swapTableAndCreation(); // Change to table content
-            });
+            )
         }
     });
     function validateLoanCalculationCard() {
@@ -282,11 +300,11 @@ $(document).ready(function () {
 
     function validateLoanSchemeCard() {
         let valid = true;
-        let value=$('#scheme_name').val();
-        if(value === '' || value === null || value === undefined){
-                 $('#scheme_name').closest('.choices').find('.choices__inner').css('border', '1px solid #ff0000');
-                 valid = false;
-        }else{
+        let value = $('#scheme_name').val();
+        if (value === '' || value === null || value === undefined) {
+            $('#scheme_name').closest('.choices').find('.choices__inner').css('border', '1px solid #ff0000');
+            valid = false;
+        } else {
 
             $('#scheme_name').closest('.choices').find('.choices__inner').css('border', '1px solid #cecece');
 
@@ -338,7 +356,7 @@ $(document).ready(function () {
 
 //OnLoad/////
 $(function () {
-    setdtable('#loan_scheme_table',"Scheme List");
+    setdtable('#loan_scheme_table', "Scheme List");
     getLoanCategoryDropdown();
     getLoanCategoryCreationTable();
     getSchemeDropdown();
@@ -353,7 +371,7 @@ function getLoanCategoryCreationTable() {
             'action'
         ];
         appendDataToTable('#loancategory_creation_table', response, columnMapping);
-        setdtable('#loancategory_creation_table',"Loan Category List");
+        setdtable('#loancategory_creation_table', "Loan Category List");
     }, 'json');
 }
 
@@ -380,7 +398,7 @@ function getLoanCategoryTable() {
             "action"
         ]
         appendDataToTable('#loan_category_table', response, loanCategoryColumn);
-        setdtable('#loan_category_table',"Loan Category Creation List");
+        setdtable('#loan_category_table', "Loan Category Creation List");
     }, 'json');
 }
 
@@ -419,7 +437,7 @@ function getSchemeTable() {
             "action"
         ]
         appendDataToTable('#scheme_modal_table', response, schemeColumn);
-        setdtable('#scheme_modal_table',"Scheme Creation List");
+        setdtable('#scheme_modal_table', "Scheme Creation List");
     }, 'json');
 }
 
@@ -445,7 +463,7 @@ function getSchemeListTable(scheme_id) {
 
         appendDataToTable('#loan_scheme_table', response, schemeColumn);
         setTimeout(function () {
-            setdtable('#loan_scheme_table',"Scheme List");
+            setdtable('#loan_scheme_table', "Scheme List");
         }, 0);
     }, 'json');
 }

@@ -122,7 +122,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="concern_to">Concern Against</label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="concern_to" name="concern_to" tabindex="8">
+                                    <select type="text" class="form-control" id="concern_to" name="concern_to" tabindex="11">
                                         <option value="">Select Concern Against</option>
                                     </select>
                                 </div>
@@ -130,14 +130,14 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="con_role"> Role</label>
-                                    <input type="text" class="form-control" id="con_role" name="con_role" tabindex="9" readonly>
+                                    <input type="text" class="form-control" id="con_role" name="con_role" tabindex="12" readonly>
                                 </div>
                             </div>
                             <div class="col-sm-4 col-md-4 col-lg-4">
                                 <div class="form-group">
                                     <label for="concern_subject">Concern Subject</label><span class="text-danger">*</span>
                                     <input type="hidden" id="sub_name_id">
-                                    <select class="form-control" id="concern_subject" name="concern_subject" tabindex="10">
+                                    <select class="form-control" id="concern_subject" name="concern_subject" tabindex="13">
                                         <option value="">Select Concern Subject</option>
                                     </select>
                                 </div>
@@ -145,7 +145,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="con_remark">Concern Remark</label><span class="text-danger">*</span>
-                                    <textarea class="form-control" name="con_remark" id="con_remark" placeholder="Enter Remark" tabindex="12"></textarea>
+                                    <textarea class="form-control" name="con_remark" id="con_remark" placeholder="Enter Remark" tabindex="14"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -161,7 +161,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="designation">Assign Designation</label><span class="text-danger">*</span>
-                                     <select type="text" class="form-control" id="designation" name="designation" tabindex="14">
+                                     <select type="text" class="form-control" id="designation" name="designation" tabindex="15">
                                         <option value="">Select Assign Designation</option>
                                     </select>
                                 </div>
@@ -169,7 +169,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="assign_to">Assign To</label><span class="text-danger">*</span>
-                                    <select type="text" class="form-control" id="assign_to" name="assign_to" tabindex="14">
+                                    <select type="text" class="form-control" id="assign_to" name="assign_to" tabindex="16">
                                         <option value="">Select Assign To</option>
                                     </select>
                                 </div>
@@ -241,7 +241,7 @@
             <div class="col-md-12 submit_concern">
                 <div class="text-right">
 
-                    <button type="submit" name="submit_concern_creation" id="submit_concern_creation" class="btn btn-primary" value="Submit" tabindex="16"><span class="icon-check"></span>&nbsp;Submit</button>
+                    <button type="submit" name="submit_concern_creation" id="submit_concern_creation" class="btn btn-primary" value="Submit" tabindex="17"><span class="icon-check"></span>&nbsp;Submit</button>
                 </div>
             </div>
         </div>

@@ -272,7 +272,7 @@
                             <div class="col-sm-4 col-md-4 col-lg-4">
                                 <div class="form-group">
                                     <label for="sub_status">Sub Status</label><span class="required">*</span>
-                                    <select name="sub_status" id="sub_status" class="form-control" tabindex="2">
+                                    <select name="sub_status" id="sub_status" class="form-control" tabindex="1">
                                         <option value="">Select Sub Status</option>
                                         <option value="1">Consider</option>
                                         <option value="2"> Waiting List </option>
@@ -283,7 +283,7 @@
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12" style="display: none;" id="considerlevel">
                                 <div class="form-group">
                                     <label for="branch"> Consider Level </label> <span class="required">*</span>
-                                    <select type="text" class="form-control" name="closed_Sts_consider" id="closed_Sts_consider">
+                                    <select type="text" class="form-control" name="closed_Sts_consider" id="closed_Sts_consider" tabindex="1">
                                         <option value=""> Select Consider Level </option>
                                         <option value="1"> Bronze </option>
                                         <option value="2"> Silver </option>
@@ -296,7 +296,7 @@
                             <div class="col-sm-4 col-md-4 col-lg-4">
                                 <div class="form-group">
                                     <label for="remark">Remark</label>
-                                    <textarea class="form-control" name="remark" id="remark" tabindex="3" placeholder="Enter Remarks"></textarea>
+                                    <textarea class="form-control" name="remark" id="remark" tabindex="1" placeholder="Enter Remarks"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -305,8 +305,8 @@
 
             </div>
             <div class="modal-footer">
-                <button name="submit_closed_remark" id="submit_closed_remark" class="btn btn-primary" tabindex="4"><span class="icon-check"></span>&nbsp;Submit</button>
-                <button class="btn btn-secondary" data-dismiss="modal" onclick="closeChartsModal()" tabindex="6">Close</button>
+                <button name="submit_closed_remark" id="submit_closed_remark" class="btn btn-primary" tabindex="1"><span class="icon-check"></span>&nbsp;Submit</button>
+                <button class="btn btn-secondary" data-dismiss="modal" onclick="closeChartsModal()" tabindex="1">Close</button>
             </div>
         </div>
     </div>

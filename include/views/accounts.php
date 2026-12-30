@@ -493,8 +493,8 @@ function moneyFormatIndia($num1)
                            
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
-                                    <button name="submit_expenses_creation" id="submit_expenses_creation" class="btn btn-primary" tabindex="14" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
-                                    <button type="reset" id="clear_expenses_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="15">Clear</button>
+                                    <button name="submit_expenses_creation" id="submit_expenses_creation" class="btn btn-primary" tabindex="15" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
+                                    <button type="reset" id="clear_expenses_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="16">Clear</button>
                                 </div>
                             </div>
                         </div>
@@ -603,7 +603,7 @@ function moneyFormatIndia($num1)
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_user_name_div" style="display: none;">
                                 <div class="form-group">
                                     <label for="other_user_name">User Name</label><span class="text-danger">*</span>
-                                    <select class="form-control" name="other_user_name" id="other_user_name" tabindex="11" disabled>
+                                    <select class="form-control" name="other_user_name" id="other_user_name" tabindex="8" disabled>
                                         <option value="">Select User Name</option>
                                     </select>
                                 </div>
@@ -611,7 +611,7 @@ function moneyFormatIndia($num1)
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="cat_type">Type</label><span class="text-danger">*</span>
-                                    <select class="form-control" name="cat_type" id="cat_type" tabindex="8">
+                                    <select class="form-control" name="cat_type" id="cat_type" tabindex="9">
                                         <option value="">Select Type</option>
                                     </select>
                                 </div>
@@ -619,37 +619,37 @@ function moneyFormatIndia($num1)
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="other_ref_id">Reference ID</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="other_ref_id" id="other_ref_id" tabindex="9" readonly>
+                                    <input type="text" class="form-control" name="other_ref_id" id="other_ref_id" tabindex="10" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_trans_div" style="display: none;">
                                 <div class="form-group">
                                     <label for="other_trans_id">Transaction ID</label><span class="text-danger">*</span>
-                                    <input type="text" class="form-control" name="other_trans_id" id="other_trans_id" tabindex="10" >
+                                    <input type="text" class="form-control" name="other_trans_id" id="other_trans_id" tabindex="11" >
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 other_trans_div" style="display: none;">
                                 <div class="form-group">
                                     <label for="other_trans_date">Transaction Date</label><span class="text-danger">*</span>
-                                    <input type="date" class="form-control" name="other_trans_date" id="other_trans_date" tabindex="11" readonly>
+                                    <input type="date" class="form-control" name="other_trans_date" id="other_trans_date" tabindex="12" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="other_amnt">Amount</label><span class="text-danger">*</span>
-                                    <input type="number" class="form-control" name="other_amnt" id="other_amnt" tabindex="12">
+                                    <input type="number" class="form-control" name="other_amnt" id="other_amnt" tabindex="13">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
                                     <label for="other_remark">Remark</label><span class="text-danger">*</span>
-                                    <textarea class="form-control" name="other_remark" id="other_remark" tabindex="13"></textarea>
+                                    <textarea class="form-control" name="other_remark" id="other_remark" tabindex="14"></textarea>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                                 <div class="form-group">
-                                    <button name="submit_other_transaction" id="submit_other_transaction" class="btn btn-primary" tabindex="14" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
-                                    <button type="reset" id="clear_othertransaction_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="15">Clear</button>
+                                    <button name="submit_other_transaction" id="submit_other_transaction" class="btn btn-primary" tabindex="15" style="margin-top: 18px;"><span class="icon-check"></span>&nbsp;Submit</button>
+                                    <button type="reset" id="clear_othertransaction_form" class="btn btn-outline-secondary" style="margin-top: 18px;" tabindex="16">Clear</button>
                                 </div>
                             </div>
                         </div>

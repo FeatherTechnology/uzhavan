@@ -104,6 +104,10 @@ $('#submit_bank_clearance').click(function (event) {
     };
 
     if (isFormDataValid(bcData)) {
+        swalConfirm(
+            "Are you sure?",
+            "Do you want to submit this Bank Clearnace?",
+            function () {
         $.post('api/accounts_files/bank_clearance_files/submit_bank_clearance.php', bcData, function (response) {
             // response is already JSON object
             if (response.status == 'success') {
@@ -116,6 +120,7 @@ $('#submit_bank_clearance').click(function (event) {
                 swalError('Error', response.message || 'Error Occurred while submitting');
             }
         }, 'json');
+    })
 
     } else {
         swalError('Warning', 'Kindly Fill the Mandatory Fields!')

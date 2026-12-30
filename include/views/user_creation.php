@@ -188,7 +188,7 @@
                                         <div class="form-group">
                                             <label for="bank_access">Bank Access</label>
                                             <input type="hidden" id="bank_access_edit_it">
-                                            <select class="form-control" id="bank_access" name="bank_access" tabindex="19" multiple>
+                                            <select class="form-control" id="bank_access" name="bank_access" tabindex="18" multiple>
                                                 <option value="">Select Bank Access</option>
                                             </select>
                                         </div>
@@ -196,7 +196,7 @@
                                      <div class="col-sm-4 col-md-4 col-lg-4">
                                         <div class="form-group">
                                             <label for="bank_cl_up_access">Bank Clearance Upload Access</label>
-                                            <select class="form-control" id="bank_cl_up_access" name="bank_cl_up_access" tabindex="18" >
+                                            <select class="form-control" id="bank_cl_up_access" name="bank_cl_up_access" tabindex="19">
                                                 <option value="">Select Bank Clearance Upload Access</option>
                                                 <option value="1">YES</option>
                                                 <option value="2">NO</option>
@@ -207,7 +207,7 @@
                                         <div class="form-group">
                                             <label for="collection_access">Collection Access</label><span class="text-danger">*</span>
                                             <input type="hidden" id="loan_cat_edit_it">
-                                            <select class="form-control" id="collection_access" name="collection_access" tabindex="17" >
+                                            <select class="form-control" id="collection_access" name="collection_access" tabindex="20">
                                                 <option value="">Select Collection Access</option>
                                                 <option value="1">YES</option>
                                                 <option value="2">NO</option>
@@ -217,7 +217,7 @@
                                     <div class="col-sm-4 col-md-4 col-lg-4">
                                         <div class="form-group">
                                             <label for="download_access">Download Access</label><span class="text-danger">*</span>
-                                            <select class="form-control" id="download_access" name="download_access" tabindex="18" >
+                                            <select class="form-control" id="download_access" name="download_access" tabindex="21">
                                                 <option value="">Select Download Access</option>
                                                 <option value="1">YES</option>
                                                 <option value="2">NO</option>
@@ -227,8 +227,18 @@
                                     <div class="col-sm-4 col-md-4 col-lg-4">
                                         <div class="form-group">
                                             <label for="home_access">Home Access</label><span class="text-danger">*</span>
-                                            <select class="form-control" id="home_access" name="home_access" tabindex="18" >
+                                            <select class="form-control" id="home_access" name="home_access" tabindex="22" >
                                                 <option value="">Select Home Access</option>
+                                                <option value="1">YES</option>
+                                                <option value="2">NO</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4 col-lg-4">
+                                        <div class="form-group">
+                                            <label for="promotion_activity_action_access">Promotion Activity Action Access</label>
+                                            <select class="form-control" id="promotion_activity_action_access" name="promotion_activity_action_access" tabindex="23">
+                                                <option value="">Select Promotion Activity Action Access</option>
                                                 <option value="1">YES</option>
                                                 <option value="2">NO</option>
                                             </select>
@@ -252,8 +262,8 @@
                         <!--- ---------------------- Screen Mapping END  ----------------------------- -->
 
                         <div class="col-12 mt-3 text-right">
-                            <button name="submit_user_creation" id="submit_user_creation" class="btn btn-primary" tabindex="51"><span class="icon-check"></span>&nbsp;Submit</button>
-                            <button type="reset" class="btn btn-outline-secondary" id="reset_btn" tabindex="52">Clear</button>
+                            <button name="submit_user_creation" id="submit_user_creation" class="btn btn-primary" tabindex="85"><span class="icon-check"></span>&nbsp;Submit</button>
+                            <button type="reset" class="btn btn-outline-secondary" id="reset_btn" tabindex="86">Clear</button>
                         </div>
 
                     </div>
